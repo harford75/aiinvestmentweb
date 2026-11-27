@@ -55,18 +55,25 @@ export default function WebGraph({
   highlightIds,
 }: WebGraphProps) {
   const svgRef = useRef<SVGSVGElement | null>(null);
+  const gRef = useRef<SVGGElement | null>(null);
   const [view, setView] = useState<View>({ x: 0, y: 0, k: 0.6 });
+  const viewRef = useRef(view);
+  useEffect(() => {
+    viewRef.current = view;
+  }, [view]);
   const [smooth, setSmooth] = useState(false);
   const [hoverId, setHoverId] = useState<string | null>(null);
   const [dragging, setDragging] = useState(false);
-  const drag = useRef<{
-    pointerId: number;
-    startX: number;
-    startY: number;
-    viewX: number;
-    viewY: number;
-    dist: number;
-  } | null>(null);
+  /** All fingers/cursors currently down, by pointerId, in SVG-local coords. */
+  const pointers = useRef(new Map<number, { x: number; y: number }>());
+  /** Snapshot of the gesture in progress, taken when fingers land or lift. */
+  const gesture = useRef<
+    | { mode: "pan"; startX: number; startY: number; view: View }
+    | { mode: "pinch"; d0: number; midX: number; midY: number; view: View }
+    | null
+  >(null);
+  /** Whether the current gesture started on empty background (for deselect). */
+  const downOnBackground = useRef(false);
   /** Distance of the most recent drag, kept after pointer-up so the click
    *  handler that follows can tell a drag from a genuine click. */
   const lastDragDist = useRef(0);
@@ -147,37 +154,108 @@ export default function WebGraph({
     });
   };
 
+  const localPoint = (e: React.PointerEvent) => {
+    const rect = svgRef.current!.getBoundingClientRect();
+    return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+  };
+
+  /** The transform actually on screen right now. Mid-animation this differs
+   *  from state, so grabbing the web freezes from here instead of snapping
+   *  to the animation's destination. */
+  const freezeView = useCallback((): View => {
+    const g = gRef.current;
+    if (g) {
+      const t = getComputedStyle(g).transform;
+      if (t && t !== "none") {
+        const m = new DOMMatrixReadOnly(t);
+        if (m.a > 0) return { x: m.e, y: m.f, k: m.a };
+      }
+    }
+    return viewRef.current;
+  }, []);
+
+  /** (Re)start the gesture from the fingers currently down, anchored to the
+   *  view as it is at this instant — so adding or lifting a finger mid-move
+   *  never makes the web jump. */
+  const snapshotGesture = useCallback(() => {
+    const pts = [...pointers.current.values()];
+    const base = freezeView();
+    if (pts.length === 1) {
+      gesture.current = {
+        mode: "pan",
+        startX: pts[0].x,
+        startY: pts[0].y,
+        view: base,
+      };
+    } else if (pts.length >= 2) {
+      const [a, b] = pts;
+      gesture.current = {
+        mode: "pinch",
+        d0: Math.max(Math.hypot(a.x - b.x, a.y - b.y), 1),
+        midX: (a.x + b.x) / 2,
+        midY: (a.y + b.y) / 2,
+        view: base,
+      };
+    } else {
+      gesture.current = null;
+    }
+  }, [freezeView]);
+
   const onPointerDown = (e: React.PointerEvent) => {
-    (e.target as Element).setPointerCapture?.(e.pointerId);
-    drag.current = {
-      pointerId: e.pointerId,
-      startX: e.clientX,
-      startY: e.clientY,
-      viewX: view.x,
-      viewY: view.y,
-      dist: 0,
-    };
+    const svg = svgRef.current;
+    if (!svg) return;
+    svg.setPointerCapture?.(e.pointerId);
+    const isFirst = pointers.current.size === 0;
+    pointers.current.set(e.pointerId, localPoint(e));
+    if (isFirst) {
+      downOnBackground.current = e.target === svg;
+      lastDragDist.current = 0;
+    }
     setSmooth(false);
     setDragging(true);
-    lastDragDist.current = 0;
+    snapshotGesture();
   };
 
   const onPointerMove = (e: React.PointerEvent) => {
-    const d = drag.current;
-    if (!d || d.pointerId !== e.pointerId) return;
-    const dx = e.clientX - d.startX;
-    const dy = e.clientY - d.startY;
-    d.dist = Math.max(d.dist, Math.hypot(dx, dy));
-    lastDragDist.current = d.dist;
-    setView((v) => ({ ...v, x: d.viewX + dx, y: d.viewY + dy }));
+    if (!pointers.current.has(e.pointerId)) return;
+    pointers.current.set(e.pointerId, localPoint(e));
+    const g = gesture.current;
+    if (!g) return;
+    if (g.mode === "pan" && pointers.current.size === 1) {
+      const p = pointers.current.get(e.pointerId)!;
+      const dx = p.x - g.startX;
+      const dy = p.y - g.startY;
+      lastDragDist.current = Math.max(
+        lastDragDist.current,
+        Math.hypot(dx, dy),
+      );
+      setView({ k: g.view.k, x: g.view.x + dx, y: g.view.y + dy });
+    } else if (g.mode === "pinch" && pointers.current.size >= 2) {
+      const [a, b] = [...pointers.current.values()];
+      const d = Math.max(Math.hypot(a.x - b.x, a.y - b.y), 1);
+      const midX = (a.x + b.x) / 2;
+      const midY = (a.y + b.y) / 2;
+      const v0 = g.view;
+      const k = Math.min(3.2, Math.max(0.12, v0.k * (d / g.d0)));
+      const wx = (g.midX - v0.x) / v0.k;
+      const wy = (g.midY - v0.y) / v0.k;
+      lastDragDist.current = 999; // a pinch is never a click
+      setView({ k, x: midX - wx * k, y: midY - wy * k });
+    }
   };
 
-  const onPointerUp = (e: React.PointerEvent) => {
-    const d = drag.current;
-    drag.current = null;
-    setDragging(false);
-    if (d && d.dist < 5 && e.target === svgRef.current) {
-      onSelect(null); // clicked empty space
+  const endPointer = (e: React.PointerEvent) => {
+    if (!pointers.current.delete(e.pointerId)) return;
+    if (pointers.current.size === 0) {
+      setDragging(false);
+      gesture.current = null;
+      if (lastDragDist.current < 5 && downOnBackground.current) {
+        onSelect(null); // tapped empty space
+      }
+      downOnBackground.current = false;
+    } else {
+      // A finger remains: re-anchor so the pan continues without a jump.
+      snapshotGesture();
     }
   };
 
@@ -265,7 +343,8 @@ export default function WebGraph({
         onWheel={onWheel}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
-        onPointerUp={onPointerUp}
+        onPointerUp={endPointer}
+        onPointerCancel={endPointer}
         onPointerLeave={() => setHoverId(null)}
       >
         <defs>
@@ -284,8 +363,13 @@ export default function WebGraph({
         </defs>
 
         <g
-          transform={`translate(${view.x},${view.y}) scale(${view.k})`}
-          style={smooth ? { transition: "transform 550ms ease" } : undefined}
+          ref={gRef}
+          style={{
+            transform: `translate(${view.x}px, ${view.y}px) scale(${view.k})`,
+            transformOrigin: "0 0",
+            transformBox: "view-box",
+            transition: smooth ? "transform 550ms ease" : undefined,
+          }}
         >
           {/* edges */}
           {visibleEdges.map((e) => {
@@ -324,7 +408,11 @@ export default function WebGraph({
                 opacity={isDim ? 0.14 : 1}
                 style={{ cursor: "pointer", transition: "opacity 180ms ease" }}
                 onClick={() => nodeClick(n.id)}
-                onMouseEnter={() => setHoverId(n.id)}
+                onMouseEnter={() => {
+                  // No hover churn mid-drag: it makes nodes flicker/dim
+                  // under the finger while panning.
+                  if (pointers.current.size === 0) setHoverId(n.id);
+                }}
                 onMouseLeave={() => setHoverId(null)}
               >
                 {n.kind === "center" && (
