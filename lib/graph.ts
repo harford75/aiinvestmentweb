@@ -1,7 +1,8 @@
 import { CATEGORIES, type Category, type Company } from "./data/categories";
 import { COMPANIES } from "./data/companies";
+import { RESOURCES, type Resource } from "./data/resources";
 
-export type NodeKind = "center" | "category" | "company";
+export type NodeKind = "center" | "category" | "company" | "resource";
 
 export interface GraphNode {
   id: string;
@@ -16,6 +17,7 @@ export interface GraphNode {
   categoryId?: string;
   company?: Company;
   category?: Category;
+  resource?: Resource;
   /** True for companies the signed-in user added themselves. */
   userAdded?: boolean;
 }
@@ -24,7 +26,7 @@ export interface GraphEdge {
   id: string;
   source: string;
   target: string;
-  kind: "spoke" | "membership" | "link";
+  kind: "spoke" | "membership" | "link" | "resource";
 }
 
 export const CENTER_ID = "ai-core";
@@ -125,6 +127,34 @@ export function buildGraph(companies: Company[]): {
     }
   }
 
+  // Resources: the physical foundation, ringing the center. Each links to
+  // the companies that extract, refine, or critically depend on it.
+  for (const resource of RESOURCES) {
+    const node: GraphNode = {
+      id: `res:${resource.id}`,
+      kind: "resource",
+      label: resource.name,
+      sublabel: resource.symbol,
+      color: "#f5d67b",
+      x: 0,
+      y: 0,
+      radius: 13,
+      resource,
+    };
+    nodes.push(node);
+    byId.set(node.id, node);
+    for (const companyId of resource.links) {
+      const target = `co:${companyId}`;
+      if (!byId.has(target)) continue;
+      edges.push({
+        id: `reslink:${resource.id}:${companyId}`,
+        source: node.id,
+        target,
+        kind: "resource",
+      });
+    }
+  }
+
   layoutGraph(nodes);
   return { nodes, edges };
 }
@@ -149,6 +179,14 @@ function layoutGraph(nodes: GraphNode[]): void {
     hubPos.set(hub.id, { x: hub.x, y: hub.y });
   });
 
+  // Resources ring the center — the physical foundation everything draws on.
+  const resources = nodes.filter((n) => n.kind === "resource");
+  resources.forEach((res, i) => {
+    const angle = (i / resources.length) * Math.PI * 2 - Math.PI / 2 + 0.26;
+    res.x = Math.cos(angle) * 208;
+    res.y = Math.sin(angle) * 208;
+  });
+
   // Group companies by category, preserving dataset order.
   const byCat = new Map<string, GraphNode[]>();
   for (const n of nodes) {
@@ -171,8 +209,11 @@ function layoutGraph(nodes: GraphNode[]): void {
     placeArc(outer, hx, hy, outAngle, 185, Math.PI * 1.5);
   }
 
-  // Relaxation: separate overlapping company nodes (hubs/center stay fixed).
-  const companies = nodes.filter((n) => n.kind === "company");
+  // Relaxation: separate overlapping company and resource nodes
+  // (hubs/center stay fixed).
+  const companies = nodes.filter(
+    (n) => n.kind === "company" || n.kind === "resource",
+  );
   for (let iter = 0; iter < 60; iter++) {
     let moved = false;
     for (let i = 0; i < companies.length; i++) {
