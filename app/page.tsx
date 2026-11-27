@@ -7,6 +7,7 @@ import WebGraph from "@/components/web-graph";
 import { useAuth } from "@/lib/auth-context";
 import { CATEGORIES, type Company } from "@/lib/data/categories";
 import { COMPANIES } from "@/lib/data/companies";
+import { RESOURCES } from "@/lib/data/resources";
 import { buildGraph, CENTER_ID } from "@/lib/graph";
 import {
   addUserCompany,
@@ -16,6 +17,36 @@ import {
   saveNote,
   type UserCompanyInput,
 } from "@/lib/store";
+
+/** The supply chain, stage by stage — used by the strip above the web to
+ *  highlight one stretch of the chain at a time. */
+const STAGES: {
+  id: string;
+  label: string;
+  cats: string[];
+  resources?: boolean;
+}[] = [
+  { id: "minerals", label: "Minerals", cats: ["mining"], resources: true },
+  { id: "refining", label: "Refining", cats: ["materials", "manufacturing"] },
+  { id: "chips", label: "Chips", cats: ["chips", "memory", "networking"] },
+  { id: "build", label: "Data Centers", cats: ["construction", "cloud"] },
+  { id: "power", label: "Power", cats: ["energy"] },
+  { id: "models", label: "Models & Data", cats: ["models", "data"] },
+  {
+    id: "apps",
+    label: "Apps & People",
+    cats: [
+      "devtools",
+      "enterprise",
+      "consumer",
+      "training",
+      "robotics",
+      "healthcare",
+      "cybersecurity",
+    ],
+  },
+  { id: "frontier", label: "What's Next", cats: ["frontier"] },
+];
 
 export default function HomePage() {
   const { ready, configured, user } = useAuth();
@@ -29,6 +60,7 @@ export default function HomePage() {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [search, setSearch] = useState("");
   const [categoryFilter, setCategoryFilter] = useState<string | null>(null);
+  const [stageFilter, setStageFilter] = useState<string | null>(null);
   const [fitNonce, setFitNonce] = useState(0);
   const [focus, setFocus] = useState<{ id: string; nonce: number } | null>(null);
   const [showAdd, setShowAdd] = useState(false);
@@ -97,6 +129,15 @@ export default function HomePage() {
       .slice(0, 8);
   }, [search, allCompanies]);
 
+  const resourceMatches = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    if (!q) return [];
+    return RESOURCES.filter(
+      (r) =>
+        r.name.toLowerCase().includes(q) || r.symbol.toLowerCase() === q,
+    ).slice(0, 3);
+  }, [search]);
+
   const jumpTo = useCallback(
     (graphId: string) => {
       setSelectedId(graphId);
@@ -113,17 +154,26 @@ export default function HomePage() {
     [jumpTo],
   );
 
-  // When a category filter is active, non-matching companies are dimmed.
+  // When a category or supply-chain stage filter is active, nodes outside
+  // the selection are dimmed.
   const highlightIds = useMemo(() => {
-    if (!categoryFilter) return null;
-    const set = new Set<string>([CENTER_ID, `cat:${categoryFilter}`]);
+    if (!categoryFilter && !stageFilter) return null;
+    const stage = STAGES.find((s) => s.id === stageFilter);
+    const cats = new Set<string>();
+    if (categoryFilter) cats.add(categoryFilter);
+    if (stage) for (const c of stage.cats) cats.add(c);
+    const set = new Set<string>([CENTER_ID]);
+    for (const c of cats) set.add(`cat:${c}`);
     for (const n of nodes) {
-      if (n.kind === "company" && n.categoryId === categoryFilter) {
+      if (n.kind === "company" && n.categoryId && cats.has(n.categoryId)) {
+        set.add(n.id);
+      }
+      if (n.kind === "resource" && stage?.resources) {
         set.add(n.id);
       }
     }
     return set;
-  }, [categoryFilter, nodes]);
+  }, [categoryFilter, stageFilter, nodes]);
 
   const applyCategoryFilter = (id: string | null) => {
     setCategoryFilter(id);
@@ -176,8 +226,27 @@ export default function HomePage() {
             placeholder="Search companies or tickers…"
             className="w-full rounded-lg border border-white/10 bg-slate-900 px-3.5 py-2 text-sm text-slate-100 placeholder:text-slate-500 focus:border-sky-500/60 focus:outline-none"
           />
-          {searchMatches.length > 0 && (
+          {(searchMatches.length > 0 || resourceMatches.length > 0) && (
             <div className="absolute inset-x-0 top-full z-30 mt-1.5 overflow-hidden rounded-xl border border-white/10 bg-slate-900 shadow-2xl">
+              {resourceMatches.map((r) => (
+                <button
+                  key={r.id}
+                  onClick={() => {
+                    setSearch("");
+                    setCategoryFilter(null);
+                    setStageFilter(null);
+                    jumpTo(`res:${r.id}`);
+                  }}
+                  className="flex w-full items-center gap-2.5 px-3.5 py-2 text-left text-sm text-slate-200 transition hover:bg-white/5"
+                >
+                  <span className="inline-block h-2 w-2 shrink-0 rotate-45 bg-[#f5d67b]" />
+                  <span className="font-medium">{r.name}</span>
+                  <span className="text-xs text-slate-500">{r.symbol}</span>
+                  <span className="ml-auto hidden text-xs text-slate-500 sm:block">
+                    Resource
+                  </span>
+                </button>
+              ))}
               {searchMatches.map((c) => {
                 const cat = CATEGORIES.find((x) => x.id === c.category);
                 return (
@@ -230,8 +299,8 @@ export default function HomePage() {
 
         <span className="ml-auto hidden text-xs text-slate-500 md:block">
           {allCompanies.length} companies · {publicCount} public ·{" "}
-          {allCompanies.length - publicCount} private · {CATEGORIES.length}{" "}
-          layers
+          {allCompanies.length - publicCount} private · {RESOURCES.length}{" "}
+          resources · {CATEGORIES.length} layers
         </span>
 
         {canContribute ? (
@@ -248,6 +317,35 @@ export default function HomePage() {
           >
             Sign in to add companies
           </a>
+        )}
+      </div>
+
+      {/* ------------------------------------------------ supply-chain strip */}
+      <div className="relative z-10 flex items-center gap-1 overflow-x-auto border-b border-white/10 bg-slate-950/60 px-3 py-1.5 sm:px-5">
+        <span className="mr-1 shrink-0 text-[11px] font-semibold tracking-wider text-slate-500 uppercase">
+          Supply chain
+        </span>
+        {STAGES.map((s, i) => (
+          <span key={s.id} className="flex shrink-0 items-center gap-1">
+            {i > 0 && <span className="text-slate-600">→</span>}
+            <button
+              onClick={() =>
+                setStageFilter(stageFilter === s.id ? null : s.id)
+              }
+              className={
+                stageFilter === s.id
+                  ? "rounded-full bg-sky-600 px-2.5 py-1 text-xs font-semibold whitespace-nowrap text-white"
+                  : "rounded-full border border-white/10 px-2.5 py-1 text-xs whitespace-nowrap text-slate-300 transition hover:bg-white/5"
+              }
+            >
+              {s.label}
+            </button>
+          </span>
+        ))}
+        {stageFilter && (
+          <span className="ml-2 hidden shrink-0 text-[11px] text-slate-500 lg:block">
+            Showing one stretch of the chain — tap the stage again to clear
+          </span>
         )}
       </div>
 
