@@ -74,6 +74,10 @@ export default function WebGraph({
   >(null);
   /** Whether the current gesture started on empty background (for deselect). */
   const downOnBackground = useRef(false);
+  /** Node the current gesture started on, if any — selection happens on
+   *  pointer-up because capturing the pointer to the SVG (needed for
+   *  reliable dragging) retargets the click event away from the node. */
+  const downNodeId = useRef<string | null>(null);
   /** Distance of the most recent drag, kept after pointer-up so the click
    *  handler that follows can tell a drag from a genuine click. */
   const lastDragDist = useRef(0);
@@ -249,19 +253,18 @@ export default function WebGraph({
     if (pointers.current.size === 0) {
       setDragging(false);
       gesture.current = null;
-      if (lastDragDist.current < 5 && downOnBackground.current) {
-        onSelect(null); // tapped empty space
+      if (lastDragDist.current < 5) {
+        // A tap, not a drag: select the node it started on, or clear the
+        // selection when it started on empty background.
+        if (downNodeId.current) onSelect(downNodeId.current);
+        else if (downOnBackground.current) onSelect(null);
       }
+      downNodeId.current = null;
       downOnBackground.current = false;
     } else {
       // A finger remains: re-anchor so the pan continues without a jump.
       snapshotGesture();
     }
-  };
-
-  const nodeClick = (id: string) => {
-    if (lastDragDist.current >= 5) return; // it was a pan, not a click
-    onSelect(id);
   };
 
   const zoomBy = (factor: number) => {
@@ -417,7 +420,9 @@ export default function WebGraph({
                 transform={`translate(${n.x},${n.y})`}
                 opacity={isDim ? 0.14 : 1}
                 style={{ cursor: "pointer", transition: "opacity 180ms ease" }}
-                onClick={() => nodeClick(n.id)}
+                onPointerDown={() => {
+                  downNodeId.current = n.id;
+                }}
                 onMouseEnter={() => {
                   // No hover churn mid-drag: it makes nodes flicker/dim
                   // under the finger while panning.
