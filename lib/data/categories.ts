@@ -192,4 +192,54 @@ export const CATEGORIES: Category[] = [
       "Investors watch this layer because security budgets are among the most durable in enterprise IT, and AI both expands the threat surface (more to defend) and consolidates spending toward the largest platforms.",
     color: "#f87171",
   },
+  {
+    id: "mining",
+    name: "Mining & Raw Materials",
+    tagline: "Digging the lithium, copper, rare earths and uranium AI is built from.",
+    description:
+      "Every chip, battery and data center starts as rock. This layer extracts the physical inputs of the AI age: lithium and graphite for batteries, copper for wiring, rare earths for magnets, uranium for nuclear power, and the ultra-pure quartz that becomes silicon. Mines take a decade to permit and build, so supply cannot respond quickly to AI demand.",
+    investmentAngle:
+      "Investors watch this layer because it is the slowest-moving link in the chain: AI demand can double in a year, but a new mine takes 7–15 years. That mismatch creates price spikes, government stockpiling and strategic deals between miners and tech companies.",
+    color: "#d4a017",
+  },
+  {
+    id: "materials",
+    name: "Materials & Refining",
+    tagline: "Refining raw rock into the ultra-pure materials fabs and batteries need.",
+    description:
+      "Ore is useless until it is refined to extreme purity. This layer turns quartz into polysilicon and wafers, brine into battery-grade lithium chemicals, and bauxite residue into gallium — plus the industrial gases and chemicals every fab breathes. Refining capacity, much of it concentrated in China, is one of the chain's tightest chokepoints.",
+    investmentAngle:
+      "Investors watch this layer because purity is a moat: a handful of suppliers worldwide can hit semiconductor-grade specifications, and export controls on refined materials (gallium, germanium, graphite) have already shown how quickly this layer can become geopolitical leverage.",
+    color: "#7dd3fc",
+  },
+  {
+    id: "construction",
+    name: "Data Center Construction",
+    tagline: "The contractors who physically build the AI factories.",
+    description:
+      "Before a single GPU is installed, someone has to pour the concrete, raise the steel and wire a building that draws as much power as a small city. This layer is the general contractors, electrical and mechanical specialists who build data centers — a trade where experienced crews and electrical gear, not land, are the scarce inputs.",
+    investmentAngle:
+      "Investors watch this layer because construction backlogs are a real-time gauge of the AI build-out, and because skilled electrical labor is a genuine bottleneck: the public contractors here report multi-year backlogs tied directly to data-center demand.",
+    color: "#a3e635",
+  },
+  {
+    id: "frontier",
+    name: "Frontier — What's Next",
+    tagline: "Photonics, new chip architectures, fusion and quantum — the next S-curves.",
+    description:
+      "The cutting edge beyond today's stack: chips that compute with light instead of electrons, optical links that replace copper inside the data center, transformer-only silicon, fusion power, and quantum computers. Most of these companies are private and pre-revenue at scale — this is the layer that decides what the web looks like in five years.",
+    investmentAngle:
+      "Investors watch this layer because today's bottlenecks (copper interconnects, power, memory bandwidth) are exactly what these companies attack. Exposure is mostly indirect — through the public partners, backers and acquirers connected to them on the web.",
+    color: "#c084fc",
+  },
+  {
+    id: "training",
+    name: "Training & Workforce",
+    tagline: "The people who train the models — and the companies training people on AI.",
+    description:
+      "AI runs on human expertise twice over: experts (doctors, lawyers, coders, PhDs) are hired to teach and grade frontier models, and millions of workers need training to use AI in their jobs. This layer covers the expert-training marketplaces, the data-workforce firms, and the platforms upskilling the workforce.",
+    investmentAngle:
+      "Investors watch this layer because as models absorb textbook knowledge, the scarce input becomes expert human judgment — the price of an hour of a specialist's time to train AI has become a closely watched signal — while enterprise AI adoption creates a vast, durable market for workforce training.",
+    color: "#fda4af",
+  },
 ];

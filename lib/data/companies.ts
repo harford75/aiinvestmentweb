@@ -1562,6 +1562,594 @@ COMPANIES.push(
   },
 );
 
+COMPANIES.push(
+  // ---------------------------------------------------------- Mining & Raw Materials
+  {
+    id: "albemarle",
+    name: "Albemarle",
+    ticker: "ALB",
+    category: "mining",
+    description:
+      "The world's largest lithium producer, with brine operations in Chile and Nevada and hard-rock supply from Australia, converting raw lithium into battery-grade chemicals.",
+    role: "The benchmark Western lithium producer.",
+    investmentAngle:
+      "Watched as the purest large-cap lithium exposure: its results swing with the lithium price, making it a live gauge of battery-material cycles.",
+    links: ["ganfeng", "sqm", "tesla"],
+  },
+  {
+    id: "sqm",
+    name: "SQM",
+    ticker: "SQM",
+    category: "mining",
+    description:
+      "Chilean producer that evaporates lithium-rich brine from the Salar de Atacama — among the lowest-cost lithium sources on earth — alongside iodine and specialty fertilizers.",
+    role: "Low-cost brine lithium giant.",
+    investmentAngle:
+      "Watched for the economics of brine versus hard-rock lithium and for Chilean resource policy, which directly shapes its expansion rights.",
+    links: ["albemarle", "ganfeng", "tesla"],
+  },
+  {
+    id: "rio-tinto",
+    name: "Rio Tinto",
+    ticker: "RIO",
+    category: "mining",
+    description:
+      "One of the world's largest miners — iron ore, copper and aluminum at scale — now expanding aggressively into lithium (including the Rincon brine project) and producing gallium as a by-product of alumina refining.",
+    role: "Diversified mining major moving into battery metals.",
+    investmentAngle:
+      "Watched because its copper growth and lithium entry make it a one-stock cross-section of the electrification supply chain, with the balance sheet to fund decade-long projects.",
+    links: ["bhp", "freeport-mcmoran", "albemarle"],
+  },
+  {
+    id: "bhp",
+    name: "BHP",
+    ticker: "BHP",
+    category: "mining",
+    description:
+      "The world's largest mining company by market value: iron ore, copper (including Escondida, the biggest copper mine), nickel and potash across Australia and the Americas.",
+    role: "The mining industry's bellwether.",
+    investmentAngle:
+      "Watched because its copper and nickel exposure ties it directly to electrification demand, and its capital-allocation discipline sets the tone for the whole sector.",
+    links: ["rio-tinto", "freeport-mcmoran", "vale"],
+  },
+  {
+    id: "freeport-mcmoran",
+    name: "Freeport-McMoRan",
+    ticker: "FCX",
+    category: "mining",
+    description:
+      "The largest publicly traded copper producer, running Grasberg in Indonesia and major US mines in Arizona — the metal backbone of grids, data centers and EVs.",
+    role: "The copper pure-play among the majors.",
+    investmentAngle:
+      "Watched as the market's favorite copper proxy: its US production also makes it a direct beneficiary of any policy favoring domestic critical-mineral supply.",
+    links: ["rio-tinto", "bhp", "quanta-services", "vertiv"],
+  },
+  {
+    id: "mp-materials",
+    name: "MP Materials",
+    ticker: "MP",
+    category: "mining",
+    description:
+      "Owns Mountain Pass in California — the only producing rare-earth mine in the US — and is building out separation and magnet manufacturing, including a landmark supply partnership with the US Department of Defense and Apple.",
+    role: "The centerpiece of the non-China rare-earth supply chain.",
+    investmentAngle:
+      "Watched because it is the test case for whether the West can rebuild rare-earth processing and magnet capacity at commercial scale.",
+    links: ["lynas", "apple", "tesla"],
+  },
+  {
+    id: "lynas",
+    name: "Lynas Rare Earths",
+    ticker: "LYSCF",
+    category: "mining",
+    description:
+      "Australian miner and the largest rare-earth producer outside China, mining at Mt Weld and separating elements in Malaysia, with a US processing facility under construction in Texas.",
+    role: "The Western world's other rare-earth pillar.",
+    investmentAngle:
+      "Watched alongside MP Materials as the duopoly of non-China rare-earth supply — its pricing and expansion decisions shape magnet availability for motors and robotics.",
+    links: ["mp-materials", "apple"],
+  },
+  {
+    id: "cameco",
+    name: "Cameco",
+    ticker: "CCJ",
+    category: "mining",
+    description:
+      "One of the world's largest uranium producers, mining high-grade ore in Saskatchewan and holding a stake in Westinghouse, the reactor technology company.",
+    role: "The leading Western uranium supplier.",
+    investmentAngle:
+      "Watched as the primary public proxy for the nuclear revival: its long-term contract book shows exactly how utilities and tech-backed buyers are pricing future uranium.",
+    links: ["constellation-energy", "oklo", "nuscale", "terrapower"],
+  },
+  {
+    id: "glencore",
+    name: "Glencore",
+    ticker: "GLNCY",
+    category: "mining",
+    description:
+      "Swiss-based mining and trading giant: a top producer of cobalt (from Congo and Canada), copper, nickel and zinc, and one of the largest commodity traders on earth.",
+    role: "Dominant cobalt producer and metals trading hub.",
+    investmentAngle:
+      "Watched because its trading arm sees physical metal flows before almost anyone, and its cobalt position makes it central to battery supply debates.",
+    links: ["vale", "bhp", "umicore"],
+  },
+  {
+    id: "vale",
+    name: "Vale",
+    ticker: "VALE",
+    category: "mining",
+    description:
+      "Brazilian mining major best known for iron ore, with a large base-metals business producing nickel and copper in Canada and Indonesia for batteries and industry.",
+    role: "Iron-ore giant with a major battery-metals arm.",
+    investmentAngle:
+      "Watched for its nickel and copper growth plans, which would make it one of the largest non-Indonesian suppliers of battery-grade nickel.",
+    links: ["glencore", "bhp", "tesla"],
+  },
+  {
+    id: "nouveau-monde",
+    name: "Nouveau Monde Graphite",
+    ticker: "NMG",
+    category: "mining",
+    description:
+      "Canadian company developing the Matawinie graphite mine and a battery-materials plant in Québec to supply North American anode production, with offtake agreements from major automakers and cell makers.",
+    role: "North America's flagship graphite project.",
+    investmentAngle:
+      "Watched as the test of whether a Western graphite-to-anode chain can be built to compete with China's — small today, strategically outsized.",
+    links: ["tesla", "rio-tinto"],
+  },
+  // ---------------------------------------------------------- Materials & Refining
+  {
+    id: "linde",
+    name: "Linde",
+    ticker: "LIN",
+    category: "materials",
+    description:
+      "The world's largest industrial-gas company, supplying the nitrogen, oxygen, hydrogen and specialty gases — including helium — that semiconductor fabs and steel, chemical and energy plants consume in bulk.",
+    role: "The gas supplier every fab depends on.",
+    investmentAngle:
+      "Watched because fabs sign decades-long on-site gas contracts, making Linde a quiet, recurring-revenue toll road on chip capacity wherever it is built.",
+    links: ["air-liquide", "air-products", "tsmc"],
+  },
+  {
+    id: "air-liquide",
+    name: "Air Liquide",
+    ticker: "AIQUY",
+    category: "materials",
+    description:
+      "French industrial-gas major and Linde's chief rival, with a deep electronics business supplying carrier and specialty gases to fabs across Asia, Europe and the US.",
+    role: "Industrial-gas duopolist with a strong chip franchise.",
+    investmentAngle:
+      "Watched for the same fab-toll-road logic as Linde, plus its hydrogen build-out for energy transition and data-center-adjacent demand.",
+    links: ["linde", "air-products", "tsmc"],
+  },
+  {
+    id: "air-products",
+    name: "Air Products",
+    ticker: "APD",
+    category: "materials",
+    description:
+      "US industrial-gas company strong in hydrogen and helium — it operates major helium production and the world's largest helium storage cavern — and in gases for electronics manufacturing.",
+    role: "Helium and hydrogen specialist.",
+    investmentAngle:
+      "Watched because helium shortages repeatedly bite chip production, and Air Products sits on strategic helium infrastructure few can replicate.",
+    links: ["linde", "air-liquide", "tsmc"],
+  },
+  {
+    id: "entegris",
+    name: "Entegris",
+    ticker: "ENTG",
+    category: "materials",
+    description:
+      "Supplies the ultrapure chemicals, filtration systems and containers fabs use to keep wafers uncontaminated — at leading-edge nodes, a single particle can ruin a chip worth thousands of dollars.",
+    role: "Purity gatekeeper for advanced fabs.",
+    investmentAngle:
+      "Watched because contamination control gets harder — and more valuable — with every node shrink; its products are consumed per wafer, tying it to fab utilization worldwide.",
+    links: ["applied-materials", "lam-research", "tsmc"],
+  },
+  {
+    id: "shin-etsu",
+    name: "Shin-Etsu Chemical",
+    ticker: "SHECY",
+    category: "materials",
+    description:
+      "Japanese chemical giant and the world's largest maker of silicon wafers — the polished discs on which all chips are built — plus PVC and semiconductor materials.",
+    role: "The leading wafer supplier to the chip industry.",
+    investmentAngle:
+      "Watched because wafer supply is an oligopoly: pricing and capacity decisions at Shin-Etsu and its one big rival ripple through every fab's costs.",
+    links: ["tsmc", "globalfoundries", "hemlock"],
+  },
+  {
+    id: "hemlock",
+    name: "Hemlock Semiconductor",
+    ticker: "Private",
+    category: "materials",
+    description:
+      "Michigan-based producer of hyper-pure polysilicon — the refined silicon feedstock melted into ingots for chips and solar panels — owned by Corning and Shin-Etsu interests.",
+    role: "A cornerstone of US polysilicon supply.",
+    investmentAngle:
+      "Private; watched because polysilicon capacity outside China is scarce, and Hemlock anchors the American end of the quartz-to-chip chain.",
+    links: ["shin-etsu", "corning", "tsmc"],
+  },
+  {
+    id: "quartz-corp",
+    name: "The Quartz Corp",
+    ticker: "Private",
+    category: "materials",
+    description:
+      "Joint venture mining and refining the high-purity quartz of Spruce Pine, North Carolina — the deposit that supplies most of the world's semiconductor-grade quartz, essential for the crucibles used to grow silicon crystals.",
+    role: "Guardian of the chip industry's most famous chokepoint.",
+    investmentAngle:
+      "Private; watched since the 2024 hurricane shutdown of Spruce Pine showed the entire global chip industry depends on this one district's output.",
+    links: ["asml", "tsmc", "applied-materials"],
+  },
+  {
+    id: "umicore",
+    name: "Umicore",
+    ticker: "UMICY",
+    category: "materials",
+    description:
+      "Belgian materials company that refines and recycles specialty metals — a leading Western refiner of germanium and cobalt, and a major recycler of battery and electronic metals.",
+    role: "The West's specialty-metal refiner and recycler.",
+    investmentAngle:
+      "Watched because refining — not mining — is the West's scarcest capability for several critical materials, and Umicore is one of the few firms that has it.",
+    links: ["glencore", "ganfeng", "vale"],
+  },
+  {
+    id: "ganfeng",
+    name: "Ganfeng Lithium",
+    ticker: "GNENF",
+    category: "materials",
+    description:
+      "China's largest lithium compounds producer, refining brine and hard-rock lithium into battery-grade hydroxide and carbonate, with mining stakes across Argentina, Australia and Mexico.",
+    role: "The refining hub of the lithium chain.",
+    investmentAngle:
+      "Watched because it embodies China's refining dominance: Western miners dig the rock, but Ganfeng and its peers turn much of it into usable battery material.",
+    links: ["albemarle", "sqm", "umicore", "tesla"],
+  },
+  {
+    id: "corning",
+    name: "Corning",
+    ticker: "GLW",
+    category: "materials",
+    description:
+      "Inventor of low-loss optical fiber and a leader in glass science; its fiber and connectivity products wire data centers together, and its materials appear in semiconductor and display manufacturing.",
+    role: "The glass inside the AI network.",
+    investmentAngle:
+      "Watched because AI data centers consume fiber at unprecedented rates — Corning's optical segment has become a direct read on cluster build-outs.",
+    links: ["hemlock", "coherent", "lumentum", "entegris"],
+  },
+);
+
+COMPANIES.push(
+  // ---------------------------------------------------------- Data Center Construction
+  {
+    id: "turner-construction",
+    name: "Turner Construction",
+    ticker: "Private",
+    category: "construction",
+    description:
+      "The largest general contractor in the US and one of the most active data-center builders, running hyperscale projects for cloud providers across North America.",
+    role: "America's biggest builder, deep in data centers.",
+    investmentAngle:
+      "Private (owned by Germany's Hochtief/ACS); watched because its project pipeline is a ground-level indicator of how fast AI capacity is actually being built.",
+    links: ["dpr-construction", "holder-construction", "emcor"],
+  },
+  {
+    id: "dpr-construction",
+    name: "DPR Construction",
+    ticker: "Private",
+    category: "construction",
+    description:
+      "Employee-owned builder specializing in technically complex projects — mission-critical data centers are a core market, alongside life-science and advanced-tech facilities.",
+    role: "Mission-critical construction specialist.",
+    investmentAngle:
+      "Private; watched because specialist builders with proven data-center crews can name their price in a market short on experienced teams.",
+    links: ["turner-construction", "mortenson", "rosendin"],
+  },
+  {
+    id: "holder-construction",
+    name: "Holder Construction",
+    ticker: "Private",
+    category: "construction",
+    description:
+      "Atlanta-based contractor that has built data centers since the 1990s and is consistently ranked among the top mission-critical builders in the US.",
+    role: "Veteran data-center general contractor.",
+    investmentAngle:
+      "Private; watched as part of the small club of GCs the hyperscalers trust with nine-figure builds — membership in that club is the moat.",
+    links: ["turner-construction", "hitt-contracting", "equinix"],
+  },
+  {
+    id: "mortenson",
+    name: "Mortenson",
+    ticker: "Private",
+    category: "construction",
+    description:
+      "Family-owned builder active in data centers, renewable energy and sports facilities, known for prefabrication and modular construction methods that speed up delivery.",
+    role: "Builder pushing modular, faster data-center delivery.",
+    investmentAngle:
+      "Private; watched because speed-to-power is the industry's obsession, and modular methods are one of the few levers that compress schedules.",
+    links: ["dpr-construction", "je-dunn", "quanta-services"],
+  },
+  {
+    id: "hitt-contracting",
+    name: "HITT Contracting",
+    ticker: "Private",
+    category: "construction",
+    description:
+      "Contractor headquartered in Northern Virginia — the world's largest data-center market — where mission-critical work is a signature specialty.",
+    role: "Home-turf builder in Data Center Alley.",
+    investmentAngle:
+      "Private; watched because its home market, Loudoun County, hosts the densest concentration of data centers on the planet.",
+    links: ["holder-construction", "turner-construction", "digital-realty"],
+  },
+  {
+    id: "emcor",
+    name: "EMCOR Group",
+    ticker: "EME",
+    category: "construction",
+    description:
+      "The largest US electrical and mechanical contractor: it wires and pipes the buildings — including the power distribution and cooling systems at the heart of data centers.",
+    role: "The electricians and mechanics of the build-out.",
+    investmentAngle:
+      "Watched because it is the most direct public play on the scarcest input in data-center construction: licensed electrical labor. Its backlog tracks hyperscaler building directly.",
+    links: ["quanta-services", "comfort-systems", "rosendin", "vertiv"],
+  },
+  {
+    id: "comfort-systems",
+    name: "Comfort Systems USA",
+    ticker: "FIX",
+    category: "construction",
+    description:
+      "Mechanical contractor specializing in HVAC and modular building systems, heavily exposed to data centers and semiconductor fabs, where cooling and clean environments are the product.",
+    role: "Cooling and mechanical-systems contractor.",
+    investmentAngle:
+      "Watched as a second public window on the same skilled-labor bottleneck as EMCOR, with extra leverage to fab and data-center cooling demand.",
+    links: ["emcor", "vertiv", "rosendin"],
+  },
+  {
+    id: "rosendin",
+    name: "Rosendin",
+    ticker: "Private",
+    category: "construction",
+    description:
+      "One of the largest employee-owned electrical contractors in the US, wiring hyperscale data centers and renewable projects, and a leader in prefabricated electrical assemblies.",
+    role: "Electrical specialist for hyperscale builds.",
+    investmentAngle:
+      "Private; watched because electrical scope is the long pole in data-center schedules — switchgear and electricians decide opening dates.",
+    links: ["emcor", "dpr-construction", "quanta-services"],
+  },
+  {
+    id: "je-dunn",
+    name: "JE Dunn Construction",
+    ticker: "Private",
+    category: "construction",
+    description:
+      "Kansas City-based national builder with a growing mission-critical practice, building data centers across the Midwest's emerging power-rich markets.",
+    role: "National builder riding the Midwest data-center wave.",
+    investmentAngle:
+      "Private; watched because construction is following cheap power inland, and regional champions like JE Dunn capture that shift first.",
+    links: ["mortenson", "turner-construction", "microsoft"],
+  },
+  // ---------------------------------------------------------- Frontier — What's Next
+  {
+    id: "lightmatter",
+    name: "Lightmatter",
+    ticker: "Private",
+    category: "frontier",
+    description:
+      "Builds photonic interconnects and computing systems that move data with light instead of electrons, attacking the bandwidth and energy wall that copper links are hitting inside AI clusters.",
+    role: "Photonics pioneer for post-copper AI clusters.",
+    investmentAngle:
+      "Private; watched because if interconnect becomes the binding constraint on cluster size, photonic links are the leading candidate to break it — and the hyperscalers are its test customers.",
+    links: ["celestial-ai", "ayar-labs", "nvidia"],
+  },
+  {
+    id: "ayar-labs",
+    name: "Ayar Labs",
+    ticker: "Private",
+    category: "frontier",
+    description:
+      "Makes optical I/O chiplets — tiny lasers-and-fiber interfaces that sit in the same package as a processor, letting chips talk to each other over light at far lower energy per bit.",
+    role: "Optical I/O for the chiplet era.",
+    investmentAngle:
+      "Private; watched because co-packaged optics is on every major chipmaker's roadmap, and Ayar is the furthest along in shipping the technology.",
+    links: ["lightmatter", "celestial-ai", "intel"],
+  },
+  {
+    id: "celestial-ai",
+    name: "Celestial AI",
+    ticker: "Private",
+    category: "frontier",
+    description:
+      "Develops a 'photonic fabric' that uses light to connect accelerators and memory, aiming to break the memory-bandwidth limits that cap today's AI systems.",
+    role: "Photonic fabric for memory-starved AI systems.",
+    investmentAngle:
+      "Private; watched because memory bandwidth — not raw compute — is the constraint it targets, and it has drawn investment and acquisition interest from the largest chip companies.",
+    links: ["ayar-labs", "lightmatter", "broadcom"],
+  },
+  {
+    id: "etched",
+    name: "Etched",
+    ticker: "Private",
+    category: "frontier",
+    description:
+      "Designs Sohu, a chip hard-wired to run only transformer models — betting that specializing silicon for the single dominant AI architecture beats general-purpose GPUs on cost per token.",
+    role: "The transformer-only silicon bet.",
+    investmentAngle:
+      "Private; watched as the purest expression of the specialization thesis: if transformers remain the architecture, a chip that does nothing else could undercut everyone.",
+    links: ["nvidia", "tenstorrent", "d-matrix"],
+  },
+  {
+    id: "enfabrica",
+    name: "Enfabrica",
+    ticker: "Private",
+    category: "frontier",
+    description:
+      "Builds networking chips and systems designed to connect GPUs across racks as if they were one machine — its founder team's work underpins much of modern hyperscale networking.",
+    role: "Scale-out networking for giant clusters.",
+    investmentAngle:
+      "Private (acquired by NVIDIA in 2025 in a licensing-and-talent deal); watched because it shows where the platform owners see the next bottleneck: the fabric between racks.",
+    links: ["nvidia", "astera-labs", "arista"],
+  },
+  {
+    id: "sima-ai",
+    name: "SiMa.ai",
+    ticker: "Private",
+    category: "frontier",
+    description:
+      "Makes chips and software for running AI at the edge — in cameras, robots, vehicles and industrial machines — where power and latency rule out the cloud.",
+    role: "Edge-AI silicon for the physical world.",
+    investmentAngle:
+      "Private; watched because physical AI needs intelligence on-device, and the edge market rewards efficiency over peak performance — a different race than the data center's.",
+    links: ["arm", "qualcomm"],
+  },
+  {
+    id: "psiquantum",
+    name: "PsiQuantum",
+    ticker: "Private",
+    category: "frontier",
+    description:
+      "Building a fault-tolerant quantum computer using photons — manufactured, strikingly, in conventional semiconductor fabs — with government-backed sites in Australia and Chicago.",
+    role: "Quantum computing built like a chip business.",
+    investmentAngle:
+      "Private; watched because its fab-based approach ties quantum's future directly to this web's manufacturing layer, and its backers include both governments and major tech investors.",
+    links: ["ionq", "nvidia", "globalfoundries"],
+  },
+  {
+    id: "ionq",
+    name: "IonQ",
+    ticker: "IONQ",
+    category: "frontier",
+    description:
+      "The leading pure-play public quantum-computing company, building trapped-ion systems sold through the major clouds, with a roadmap toward fault-tolerant machines and quantum networking.",
+    role: "The public face of quantum computing.",
+    investmentAngle:
+      "Watched as the market's quantum benchmark: pre-scale revenue but treated as an option on the next computing platform after AI accelerators.",
+    links: ["psiquantum", "microsoft", "amazon"],
+  },
+  {
+    id: "commonwealth-fusion",
+    name: "Commonwealth Fusion Systems",
+    ticker: "Private",
+    category: "frontier",
+    description:
+      "MIT spinout building SPARC, a compact fusion reactor using high-temperature superconducting magnets, aiming to prove net-energy fusion and then sell power plants — with a first grid-scale plant planned in Virginia.",
+    role: "Fusion's front-runner for the 2030s grid.",
+    investmentAngle:
+      "Private; watched because its backers include the hyperscalers' ecosystem, and a working fusion plant would rewrite the power-bottleneck story that dominates this web.",
+    links: ["microsoft", "alphabet", "oklo"],
+  },
+  // ---------------------------------------------------------- Training & Workforce
+  {
+    id: "mercor",
+    name: "Mercor",
+    ticker: "Private",
+    category: "training",
+    description:
+      "A marketplace that recruits and vets experts — doctors, lawyers, engineers, PhDs — and pays them to train and evaluate frontier AI models for the major labs.",
+    role: "The expert-labor exchange of the AI labs.",
+    investmentAngle:
+      "Private; watched because it created a new labor market almost overnight: the hourly price of expert judgment for model training is now a tracked input cost of frontier AI.",
+    links: ["invisible-technologies", "turing", "openai"],
+  },
+  {
+    id: "invisible-technologies",
+    name: "Invisible Technologies",
+    ticker: "Private",
+    category: "training",
+    description:
+      "Runs large managed workforces that clean, label and evaluate training data and model outputs for AI labs and enterprises, coordinating thousands of specialists worldwide.",
+    role: "Managed human workforce behind the models.",
+    investmentAngle:
+      "Private; watched as one of the largest employers of the hidden workforce of AI — its scale shows how much human labor still sits inside 'automated' systems.",
+    links: ["mercor", "scale-ai", "openai"],
+  },
+  {
+    id: "turing",
+    name: "Turing",
+    ticker: "Private",
+    category: "training",
+    description:
+      "Matches vetted software engineers and researchers with AI labs and tech companies, and increasingly supplies the coding experts whose work becomes training data for coding models.",
+    role: "Engineering talent network feeding AI development.",
+    investmentAngle:
+      "Private; watched because coding ability is the capability labs race hardest on, making the market for elite engineers' training hours strategically important.",
+    links: ["mercor", "invisible-technologies", "anthropic"],
+  },
+  {
+    id: "prolific",
+    name: "Prolific",
+    ticker: "Private",
+    category: "training",
+    description:
+      "Provides vetted human participants for research and AI evaluation — the people who rate model answers, take part in studies and supply the human feedback signals models are tuned with.",
+    role: "Human-feedback infrastructure for AI research.",
+    investmentAngle:
+      "Private; watched because human preference data is a required ingredient of every aligned model, and demand for trustworthy, non-bot participants keeps rising.",
+    links: ["mercor", "scale-ai"],
+  },
+  {
+    id: "coursera",
+    name: "Coursera",
+    ticker: "COUR",
+    category: "training",
+    description:
+      "Online learning platform whose AI courses, certificates and degrees — from universities and tech companies — have become a standard route for workers reskilling into AI-era jobs.",
+    role: "Mass upskilling platform for the AI workforce.",
+    investmentAngle:
+      "Watched because enterprise AI adoption creates training budgets: Coursera's enterprise segment shows how much employers will pay to make their workforce AI-capable.",
+    links: ["udemy", "alphabet", "microsoft"],
+  },
+  {
+    id: "udemy",
+    name: "Udemy",
+    ticker: "UDMY",
+    category: "training",
+    description:
+      "Marketplace of practitioner-taught courses with a large enterprise business; its catalog of AI and data courses is a real-time index of what skills employers are buying.",
+    role: "Practitioner marketplace for job skills.",
+    investmentAngle:
+      "Watched as a read on the skills economy: surges in AI-course demand on Udemy precede and mirror enterprise adoption waves.",
+    links: ["coursera", "servicenow"],
+  },
+  // ---------------------------------------------------------- Additions: Energy & Cloud
+  {
+    id: "terrapower",
+    name: "TerraPower",
+    ticker: "Private",
+    category: "energy",
+    description:
+      "Bill Gates-founded nuclear company building the Natrium reactor — a sodium-cooled design with built-in molten-salt energy storage — with its first plant under construction in Wyoming.",
+    role: "Advanced-reactor developer pairing nuclear with storage.",
+    investmentAngle:
+      "Private; watched because its storage-coupled design targets exactly what data centers need — firm power that can flex — and it is among the furthest advanced-reactor projects in the US.",
+    links: ["cameco", "oklo", "nuscale", "microsoft"],
+  },
+  {
+    id: "x-energy",
+    name: "X-energy",
+    ticker: "Private",
+    category: "energy",
+    description:
+      "Developer of the Xe-100, a helium-cooled high-temperature gas reactor, with a first deployment planned at a Dow chemical site and an agreement to supply power for Amazon's data centers.",
+    role: "SMR developer with industrial and hyperscaler customers.",
+    investmentAngle:
+      "Private; watched because its Amazon agreement made it one of the first SMR firms with a named hyperscaler customer and a multi-reactor ambition.",
+    links: ["cameco", "terrapower", "amazon"],
+  },
+  {
+    id: "applied-digital",
+    name: "Applied Digital",
+    ticker: "APLD",
+    category: "cloud",
+    description:
+      "Designs, builds and operates data centers purpose-built for AI workloads, leasing large campuses to hyperscalers and AI clouds — a developer-operator hybrid rather than a traditional landlord.",
+    role: "Build-and-lease AI data-center developer.",
+    investmentAngle:
+      "Watched because its long-term hyperscaler leases show how the REIT model is mutating for AI: development risk in exchange for contracted, credit-backed revenue.",
+    links: ["equinix", "digital-realty", "coreweave", "vertiv"],
+  },
+);
+
 /**
  * Investment themes: educational groupings of the web into the strategies
  * investors commonly use to think about AI exposure. Grouping only — these
@@ -1623,5 +2211,29 @@ export const THEMES: Theme[] = [
       "Whoever owns the phone, the feed and the search box owns the customer. This theme groups the consumer platforms and AI-native challengers fighting for the hundreds of millions of daily AI users.",
     categoryIds: ["consumer"],
     companyIds: ["meta", "apple"],
+  },
+  {
+    id: "beneath-the-stack",
+    name: "Beneath the Stack — The Supply Chain",
+    description:
+      "Before there is a model there is a mine, a refinery and a construction site. This theme follows the physical supply chain under the AI stack: the miners who dig the metals, the refiners who purify them, and the contractors who build the data centers — the slowest, most capital-intensive layers, where supply takes years to respond.",
+    categoryIds: ["mining", "materials", "construction"],
+    companyIds: ["quanta-services", "vertiv", "emcor"],
+  },
+  {
+    id: "whats-next",
+    name: "What's Next — The Frontier",
+    description:
+      "The technologies attacking today's bottlenecks: light-based interconnects for when copper runs out, transformer-only chips, quantum computers built in chip fabs, and fusion power. Mostly private today — the public exposure runs through their partners and backers elsewhere on the web.",
+    categoryIds: ["frontier"],
+    companyIds: ["tenstorrent", "d-matrix", "cerebras", "oklo", "nuscale"],
+  },
+  {
+    id: "human-layer",
+    name: "The Human Layer — Training People & Models",
+    description:
+      "AI needs people twice: experts to teach the models, and training for the millions of workers whose jobs change. This theme groups the expert-training marketplaces, the data workforce, and the platforms upskilling employees — the layer where labor, not silicon, is the scarce input.",
+    categoryIds: ["training", "data"],
+    companyIds: ["scale-ai", "surge-ai"],
   },
 ];
