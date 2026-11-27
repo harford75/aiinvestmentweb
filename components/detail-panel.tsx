@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { CATEGORIES, type Company } from "@/lib/data/categories";
+import { RESOURCES } from "@/lib/data/resources";
 import { CENTER_ID, type GraphNode } from "@/lib/graph";
 
 interface DetailPanelProps {
@@ -22,6 +23,7 @@ interface DetailPanelProps {
 export function noteKeyFor(node: GraphNode): string {
   if (node.kind === "company") return node.company!.id;
   if (node.kind === "category") return `category:${node.categoryId}`;
+  if (node.kind === "resource") return `resource:${node.resource!.id}`;
   return "center";
 }
 
@@ -46,9 +48,10 @@ export default function DetailPanel({
           Explore the web
         </h2>
         <p className="mt-3 text-sm leading-relaxed text-slate-400">
-          Every point on the web is a company or a layer of the AI stack.
-          Click any point to see what it does, where it sits, who it is
-          connected to — and why investors watch it.
+          Every point on the web is a company, a layer of the AI stack, or
+          one of the natural resources (the gold diamonds) the stack is
+          built from. Click any point to see what it does, where it sits,
+          who it is connected to — and why investors watch it.
         </p>
         <div className="mt-5 space-y-1.5">
           {CATEGORIES.map((c) => (
@@ -127,12 +130,31 @@ export default function DetailPanel({
         color: node.color,
       });
     }
+  } else if (node.kind === "resource") {
+    for (const linkId of node.resource!.links) {
+      const target = companies.find((c) => c.id === linkId);
+      if (target) {
+        const tc = CATEGORIES.find((c) => c.id === target.category);
+        connections.push({
+          id: `co:${target.id}`,
+          label: `${target.name} · ${target.ticker}`,
+          color: tc?.color ?? "#94a3b8",
+        });
+      }
+    }
   } else {
     for (const cat of CATEGORIES) {
       connections.push({
         id: `cat:${cat.id}`,
         label: cat.name,
         color: cat.color,
+      });
+    }
+    for (const r of RESOURCES) {
+      connections.push({
+        id: `res:${r.id}`,
+        label: `${r.name} (${r.symbol})`,
+        color: "#f5d67b",
       });
     }
   }
@@ -151,14 +173,21 @@ export default function DetailPanel({
                 ? "The whole stack"
                 : node.kind === "category"
                   ? "Layer of the stack"
-                  : node.userAdded
-                    ? "Your company"
-                    : "Company"}
+                  : node.kind === "resource"
+                    ? "Resource — the physical foundation"
+                    : node.userAdded
+                      ? "Your company"
+                      : "Company"}
             </span>
           </div>
           <h2 className="mt-2 text-xl leading-tight font-bold text-slate-50">
             {node.kind === "center" ? "Artificial Intelligence" : node.label}
           </h2>
+          {node.kind === "resource" && (
+            <p className="mt-1 text-sm font-medium text-slate-400">
+              Symbol: {node.resource!.symbol} · Natural resource
+            </p>
+          )}
           {node.kind === "company" && (
             <p className="mt-1 text-sm font-medium text-slate-400">
               {node.company!.ticker === "Private"
@@ -183,10 +212,14 @@ export default function DetailPanel({
           <>
             <p className="text-slate-300">
               Artificial intelligence is not one company or one product — it
-              is a stack of interlocking industries: chips, factories, power,
-              data, models and the software built on top. This web maps the
-              whole thing, so you can see who supplies whom, who competes
-              with whom, and where the bottlenecks sit.
+              is a stack of interlocking industries that starts in the
+              ground: minerals and the miners who dig them, the refiners,
+              the contractors who build the data centers, then chips,
+              power, data, models and the software built on top. The gold
+              diamonds ringing the center are the natural resources the
+              whole stack draws on. This web maps the whole thing, so you
+              can see who supplies whom, who competes with whom, and where
+              the bottlenecks sit.
             </p>
             <Section title="How to use this web">
               Follow the spokes from the center to each layer, then follow
@@ -207,6 +240,21 @@ export default function DetailPanel({
           </>
         )}
 
+        {node.kind === "resource" && node.resource && (
+          <>
+            <p className="text-slate-300">{node.resource.description}</p>
+            <Section title="Why it matters for AI">{node.resource.role}</Section>
+            <Section title="Investment angle">
+              {node.resource.investmentAngle}
+            </Section>
+            <p className="text-xs text-slate-500">
+              The connections below are the companies that extract, refine, or
+              critically depend on this resource — follow them to trace the
+              supply chain in both directions.
+            </p>
+          </>
+        )}
+
         {node.kind === "company" && node.company && (
           <>
             <p className="text-slate-300">{node.company.description}</p>
@@ -214,6 +262,31 @@ export default function DetailPanel({
             <Section title="Investment angle">
               {node.company.investmentAngle}
             </Section>
+            {(() => {
+              const deps = RESOURCES.filter((r) =>
+                r.links.includes(node.company!.id),
+              );
+              if (deps.length === 0) return null;
+              return (
+                <div>
+                  <h3 className="mb-2 text-[11px] font-semibold tracking-wider text-slate-500 uppercase">
+                    Resources it depends on
+                  </h3>
+                  <div className="flex flex-wrap gap-1.5">
+                    {deps.map((r) => (
+                      <button
+                        key={r.id}
+                        onClick={() => onJump(`res:${r.id}`)}
+                        className="inline-flex items-center gap-1.5 rounded-full border border-[#f5d67b]/25 bg-[#f5d67b]/5 px-2.5 py-1 text-xs text-amber-100/90 transition hover:border-[#f5d67b]/50 hover:bg-[#f5d67b]/10"
+                      >
+                        <span className="inline-block h-1.5 w-1.5 rotate-45 bg-[#f5d67b]" />
+                        {r.name} ({r.symbol})
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              );
+            })()}
             {node.userAdded && (
               <div className="rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-xs text-slate-400">
                 You added this company to your web. It is only visible to

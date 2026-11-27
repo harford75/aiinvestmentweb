@@ -299,7 +299,14 @@ export default function WebGraph({
   };
 
   const edgeOpacity = (e: GraphEdge): number => {
-    const base = e.kind === "spoke" ? 0.45 : e.kind === "membership" ? 0.32 : 0.1;
+    const base =
+      e.kind === "spoke"
+        ? 0.45
+        : e.kind === "membership"
+          ? 0.32
+          : e.kind === "resource"
+            ? 0.3
+            : 0.1;
     if (activeSet) {
       const touches = e.source === activeId || e.target === activeId;
       const inside = activeSet.has(e.source) && activeSet.has(e.target);
@@ -318,6 +325,7 @@ export default function WebGraph({
       return "#f8fafc";
     }
     if (e.kind === "spoke") return "#7d8aa5";
+    if (e.kind === "resource") return "#f5d67b";
     if (e.kind === "membership") {
       return nodeById.get(e.target)?.color ?? "#64748b";
     }
@@ -383,7 +391,9 @@ export default function WebGraph({
                 x2={b.x}
                 y2={b.y}
                 stroke={edgeStroke(e)}
-                strokeWidth={e.kind === "spoke" ? 1.4 : 1}
+                strokeWidth={
+                  e.kind === "spoke" ? 1.4 : e.kind === "resource" ? 1.1 : 1
+                }
                 opacity={edgeOpacity(e)}
               />
             );
@@ -426,22 +436,48 @@ export default function WebGraph({
                     className={n.kind === "center" ? "aiw-pulse" : undefined}
                   />
                 )}
-                <circle
-                  r={n.radius}
-                  fill={n.kind === "company" ? n.color : "#0b1220"}
-                  stroke={n.color}
-                  strokeWidth={n.kind === "company" ? 1 : 2.4}
-                  filter={
-                    n.kind !== "company" || isActive
-                      ? "url(#aiw-glow)"
-                      : undefined
-                  }
-                  style={
-                    isActive
-                      ? { stroke: "#ffffff", strokeWidth: 2 }
-                      : undefined
-                  }
-                />
+                {n.kind === "resource" ? (
+                  <>
+                    <polygon
+                      points={`0,${-(n.radius + 6)} ${n.radius + 6},0 0,${n.radius + 6} ${-(n.radius + 6)},0`}
+                      fill={n.color}
+                      opacity={0.13}
+                    />
+                    <polygon
+                      points={`0,${-n.radius} ${n.radius},0 0,${n.radius} ${-n.radius},0`}
+                      fill="#171106"
+                      stroke={n.color}
+                      strokeWidth={isActive ? 2.2 : 1.4}
+                      filter="url(#aiw-glow)"
+                    />
+                    <text
+                      textAnchor="middle"
+                      dominantBaseline="central"
+                      fontSize={n.sublabel && n.sublabel.length > 2 ? 8 : 10.5}
+                      fontWeight={800}
+                      fill={n.color}
+                    >
+                      {n.sublabel}
+                    </text>
+                  </>
+                ) : (
+                  <circle
+                    r={n.radius}
+                    fill={n.kind === "company" ? n.color : "#0b1220"}
+                    stroke={n.color}
+                    strokeWidth={n.kind === "company" ? 1 : 2.4}
+                    filter={
+                      n.kind !== "company" || isActive
+                        ? "url(#aiw-glow)"
+                        : undefined
+                    }
+                    style={
+                      isActive
+                        ? { stroke: "#ffffff", strokeWidth: 2 }
+                        : undefined
+                    }
+                  />
+                )}
                 {n.kind === "center" && (
                   <text
                     textAnchor="middle"
