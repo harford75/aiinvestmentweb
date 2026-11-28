@@ -707,13 +707,13 @@ COMPANIES.push(
   {
     id: "anthropic",
     name: "Anthropic",
-    ticker: "Private",
+    ticker: "ANT",
     category: "models",
     description:
-      "Maker of the Claude model family, founded by former OpenAI researchers with a focus on AI safety. Amazon is its primary cloud partner; Google is a major backer.",
-    role: "The leading independent frontier lab besides OpenAI.",
+      "Maker of the Claude model family, founded by former OpenAI researchers with a focus on AI safety. Amazon is its primary cloud partner; Google is a major backer. It went public on Nasdaq in November 2026, pricing its IPO at $83 a share.",
+    role: "The leading independent frontier lab besides OpenAI — now a public company.",
     investmentAngle:
-      "Private, but its cloud deals move public stocks: Amazon's and Alphabet's stakes, and its enormous compute purchases, are tracked as signals of the model race.",
+      "Its IPO made it the first pure-play frontier lab with a public ticker, so its valuation, cash burn and roughly $1 trillion of data-center commitments are now tracked daily as a sentiment gauge for the whole AI trade. Amazon's and Alphabet's stakes still link its fortunes to the hyperscalers.",
     links: ["amazon", "alphabet", "nvidia", "scale-ai"],
   },
   {
