@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import Quiz from "@/components/quiz";
 import LessonGate from "@/components/lesson-gate";
+import LessonCompleteButton from "@/components/lesson-complete";
 import { LESSONS, type LessonBlock } from "@/lib/data/lessons";
 
 export function generateStaticParams() {
@@ -167,6 +168,8 @@ export default async function LessonPage({
             <Block key={i} block={block} />
           ))}
         </div>
+
+        <LessonCompleteButton lessonNumber={lesson.number} />
 
         <div className="mt-12 border-t border-white/10 pt-6">
           {next ? (
