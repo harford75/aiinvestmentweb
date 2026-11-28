@@ -575,11 +575,12 @@ const Scene = memo(function Scene({
                 fontWeight={800}
                 fill={n.color}
               >
-                {n.label
-                  .split(" ")
-                  .map((w) => w[0])
-                  .slice(0, 2)
-                  .join("")}
+                {n.sublabel ??
+                  n.label
+                    .split(" ")
+                    .map((w) => w[0])
+                    .slice(0, 2)
+                    .join("")}
               </text>
             )}
             {showLabel && (

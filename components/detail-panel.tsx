@@ -190,9 +190,10 @@ export default function DetailPanel({
           )}
           {node.kind === "company" && (
             <p className="mt-1 text-sm font-medium text-slate-400">
-              {node.company!.ticker === "Private"
-                ? "Privately held"
-                : `Ticker: ${node.company!.ticker}`}
+              {node.company!.status ??
+                (node.company!.ticker === "Private"
+                  ? "Privately held"
+                  : `Ticker: ${node.company!.ticker}`)}
               {" · "}
               {CATEGORIES.find((c) => c.id === node.company!.category)?.name}
             </p>
