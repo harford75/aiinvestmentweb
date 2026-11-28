@@ -69,6 +69,7 @@ export function buildGraph(companies: Company[]): {
       id: `cat:${cat.id}`,
       kind: "category",
       label: cat.name,
+      sublabel: cat.icon,
       color: cat.color,
       x: 0,
       y: 0,
