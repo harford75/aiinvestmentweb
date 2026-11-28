@@ -21,6 +21,8 @@ export interface Category {
   investmentAngle: string;
   /** Hex color used for the hub node and its companies. */
   color: string;
+  /** Unique two-letter code drawn inside the hub node on the map. */
+  icon: string;
 }
 
 export interface Company {
@@ -28,6 +30,11 @@ export interface Company {
   name: string;
   /** Exchange ticker, or "Private" for non-public companies. */
   ticker: string;
+  /**
+   * Optional ownership status for companies that no longer trade on their
+   * own (e.g. "Acquired by IBM — Mar 2026"). Shown instead of a ticker.
+   */
+  status?: string;
   /** Category id from CATEGORIES. */
   category: string;
   /** What the company does (1–2 sentences). */
@@ -61,6 +68,7 @@ export const CATEGORIES: Category[] = [
     investmentAngle:
       "Investors watch this layer because accelerator demand sets the pace for the whole industry, and a small number of designers capture most of the value. Design wins and software ecosystems (like CUDA) create durable moats.",
     color: "#fbbf24",
+    icon: "CH",
   },
   {
     id: "manufacturing",
@@ -71,6 +79,7 @@ export const CATEGORIES: Category[] = [
     investmentAngle:
       "Investors watch this layer because leading-edge capacity is scarce and concentrated: one foundry makes most advanced AI chips, and one company makes the EUV machines every advanced fab needs. That scarcity is a classic bottleneck.",
     color: "#94a3b8",
+    icon: "MF",
   },
   {
     id: "memory",
@@ -81,6 +90,7 @@ export const CATEGORIES: Category[] = [
     investmentAngle:
       "Investors watch this layer because HBM supply has repeatedly gated how many accelerators can ship. Memory is historically cyclical, so the shift toward contracted, AI-driven HBM demand is a structural story investors track closely.",
     color: "#a78bfa",
+    icon: "HM",
   },
   {
     id: "networking",
@@ -91,6 +101,7 @@ export const CATEGORIES: Category[] = [
     investmentAngle:
       "Investors watch this layer because as clusters grow, spending shifts from chips alone to the fabric connecting them — networking content per cluster keeps rising, benefiting switch, optics and connectivity specialists.",
     color: "#22d3ee",
+    icon: "NW",
   },
   {
     id: "cloud",
@@ -101,6 +112,7 @@ export const CATEGORIES: Category[] = [
     investmentAngle:
       "Investors watch this layer because cloud providers commit the enormous capital budgets that fund the entire stack below them. Their capex guidance is one of the most closely followed numbers in the AI trade.",
     color: "#60a5fa",
+    icon: "CL",
   },
   {
     id: "energy",
@@ -111,6 +123,7 @@ export const CATEGORIES: Category[] = [
     investmentAngle:
       "Investors watch this layer because power availability — not chips — increasingly decides where and how fast AI capacity can be built. Utilities, equipment makers and cooling specialists have become core AI infrastructure names.",
     color: "#fb923c",
+    icon: "EN",
   },
   {
     id: "models",
@@ -121,6 +134,7 @@ export const CATEGORIES: Category[] = [
     investmentAngle:
       "Investors watch this layer because model capability drives demand for everything underneath it — and because the labs' fundraising, partnerships and compute commitments move the stocks of their cloud and chip suppliers.",
     color: "#f472b6",
+    icon: "FM",
   },
   {
     id: "data",
@@ -131,6 +145,7 @@ export const CATEGORIES: Category[] = [
     investmentAngle:
       "Investors watch this layer because proprietary, well-organized data is one of the few durable advantages in AI — the 'data moat' idea. Labeling and evaluation also grow more valuable as models shift from training to real-world deployment.",
     color: "#34d399",
+    icon: "DA",
   },
   {
     id: "devtools",
@@ -141,6 +156,7 @@ export const CATEGORIES: Category[] = [
     investmentAngle:
       "Investors watch this layer because whichever tools become standard in AI development can grow with every application built on top of them — though they also track how much value the big platforms absorb into their own offerings.",
     color: "#818cf8",
+    icon: "DV",
   },
   {
     id: "enterprise",
@@ -151,6 +167,7 @@ export const CATEGORIES: Category[] = [
     investmentAngle:
       "Investors watch this layer because these vendors already own the customer relationship and the workflow — if AI features raise prices or seat counts, the revenue shows up here first. Palantir-style platforms are watched as a gauge of real enterprise AI spending.",
     color: "#2dd4bf",
+    icon: "EA",
   },
   {
     id: "consumer",
@@ -161,6 +178,7 @@ export const CATEGORIES: Category[] = [
     investmentAngle:
       "Investors watch this layer because consumer attention is the top of the funnel for the whole industry — and because distribution (phones, search, social feeds) may matter as much as model quality in deciding who captures consumer AI revenue.",
     color: "#fb7185",
+    icon: "CA",
   },
   {
     id: "robotics",
@@ -171,6 +189,7 @@ export const CATEGORIES: Category[] = [
     investmentAngle:
       "Investors watch this layer because the addressable market — labor — is enormous, and because advances in models have visibly accelerated robot capability. Timelines are the key debate: the technology works in demos years before it works at scale.",
     color: "#e879f9",
+    icon: "RB",
   },
   {
     id: "healthcare",
@@ -181,6 +200,7 @@ export const CATEGORIES: Category[] = [
     investmentAngle:
       "Investors watch this layer because AI can compress decade-long, billion-dollar drug development timelines, and because healthcare data is heavily regulated — creating moats for whoever proves their platform works in the clinic.",
     color: "#4ade80",
+    icon: "HC",
   },
   {
     id: "cybersecurity",
@@ -191,6 +211,7 @@ export const CATEGORIES: Category[] = [
     investmentAngle:
       "Investors watch this layer because security budgets are among the most durable in enterprise IT, and AI both expands the threat surface (more to defend) and consolidates spending toward the largest platforms.",
     color: "#f87171",
+    icon: "CY",
   },
   {
     id: "mining",
@@ -201,6 +222,7 @@ export const CATEGORIES: Category[] = [
     investmentAngle:
       "Investors watch this layer because it is the slowest-moving link in the chain: AI demand can double in a year, but a new mine takes 7–15 years. That mismatch creates price spikes, government stockpiling and strategic deals between miners and tech companies.",
     color: "#d4a017",
+    icon: "MN",
   },
   {
     id: "materials",
@@ -211,6 +233,7 @@ export const CATEGORIES: Category[] = [
     investmentAngle:
       "Investors watch this layer because purity is a moat: a handful of suppliers worldwide can hit semiconductor-grade specifications, and export controls on refined materials (gallium, germanium, graphite) have already shown how quickly this layer can become geopolitical leverage.",
     color: "#7dd3fc",
+    icon: "MT",
   },
   {
     id: "construction",
@@ -221,6 +244,7 @@ export const CATEGORIES: Category[] = [
     investmentAngle:
       "Investors watch this layer because construction backlogs are a real-time gauge of the AI build-out, and because skilled electrical labor is a genuine bottleneck: the public contractors here report multi-year backlogs tied directly to data-center demand.",
     color: "#a3e635",
+    icon: "CT",
   },
   {
     id: "frontier",
@@ -231,6 +255,7 @@ export const CATEGORIES: Category[] = [
     investmentAngle:
       "Investors watch this layer because today's bottlenecks (copper interconnects, power, memory bandwidth) are exactly what these companies attack. Exposure is mostly indirect — through the public partners, backers and acquirers connected to them on the web.",
     color: "#c084fc",
+    icon: "FR",
   },
   {
     id: "training",
@@ -241,5 +266,6 @@ export const CATEGORIES: Category[] = [
     investmentAngle:
       "Investors watch this layer because as models absorb textbook knowledge, the scarce input becomes expert human judgment — the price of an hour of a specialist's time to train AI has become a closely watched signal — while enterprise AI adoption creates a vast, durable market for workforce training.",
     color: "#fda4af",
+    icon: "TR",
   },
 ];

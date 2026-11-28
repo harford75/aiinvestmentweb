@@ -732,13 +732,14 @@ COMPANIES.push(
     id: "xai",
     name: "xAI",
     ticker: "Private",
+    status: "Subsidiary of SpaceX (SPCX)",
     category: "models",
     description:
-      "Elon Musk's AI lab, builder of the Grok models and the Colossus supercomputer in Memphis — one of the fastest large GPU cluster buildouts ever attempted.",
-    role: "Fast-scaling frontier lab tied to the Musk ecosystem (X, Tesla).",
+      "Elon Musk's AI lab, builder of the Grok models and the Colossus supercomputer in Memphis — one of the fastest large GPU cluster buildouts ever attempted. SpaceX acquired xAI in a $1.25 trillion merger, and SpaceX has since gone public, making xAI a subsidiary of a public company.",
+    role: "Frontier lab inside SpaceX.",
     investmentAngle:
-      "Private, but its breakneck GPU purchases are a visible driver of NVIDIA demand and of power deals in Tennessee.",
-    links: ["nvidia", "oracle", "tesla"],
+      "No longer a standalone private bet: xAI sits inside SpaceX (SPCX), so its GPU buildout — still a visible driver of NVIDIA demand and Tennessee power deals — is part of a public company's story now.",
+    links: ["spacex", "nvidia", "oracle", "tesla"],
   },
   {
     id: "mistral",
@@ -941,14 +942,15 @@ COMPANIES.push(
   {
     id: "confluent",
     name: "Confluent",
-    ticker: "CFLT",
+    ticker: "Private",
+    status: "Acquired by IBM — Mar 2026",
     category: "devtools",
     description:
-      "Commercial platform built on Apache Kafka for real-time data streaming — the pipes that feed live data into AI applications and agents.",
-    role: "Real-time data streaming infrastructure.",
+      "Commercial platform built on Apache Kafka for real-time data streaming — the pipes that feed live data into AI applications and agents. IBM completed its acquisition of Confluent on March 17, 2026, and the CFLT ticker no longer trades.",
+    role: "Real-time data streaming infrastructure, now inside IBM.",
     investmentAngle:
-      "Watched because AI agents need fresh data, not yesterday's batch files; streaming adoption is a leading indicator of production AI.",
-    links: ["databricks", "snowflake", "microsoft"],
+      "No longer independently traded: exposure to Confluent's streaming business now runs through IBM (IBM), which bought it to feed live data into its AI platform.",
+    links: ["ibm", "databricks", "snowflake", "microsoft"],
   },
   {
     id: "langchain",
@@ -2093,7 +2095,7 @@ COMPANIES.push(
     ticker: "COUR",
     category: "training",
     description:
-      "Online learning platform whose AI courses, certificates and degrees — from universities and tech companies — have become a standard route for workers reskilling into AI-era jobs.",
+      "Online learning platform whose AI courses, certificates and degrees — from universities and tech companies — have become a standard route for workers reskilling into AI-era jobs. It absorbed rival Udemy in a merger completed in May 2026, consolidating the online-learning market.",
     role: "Mass upskilling platform for the AI workforce.",
     investmentAngle:
       "Watched because enterprise AI adoption creates training budgets: Coursera's enterprise segment shows how much employers will pay to make their workforce AI-capable.",
@@ -2102,13 +2104,14 @@ COMPANIES.push(
   {
     id: "udemy",
     name: "Udemy",
-    ticker: "UDMY",
+    ticker: "Private",
+    status: "Merged into Coursera — May 2026",
     category: "training",
     description:
-      "Marketplace of practitioner-taught courses with a large enterprise business; its catalog of AI and data courses is a real-time index of what skills employers are buying.",
-    role: "Practitioner marketplace for job skills.",
+      "Marketplace of practitioner-taught courses with a large enterprise business; its catalog of AI and data courses is a real-time index of what skills employers are buying. Coursera completed its merger with Udemy on May 11, 2026, and UDMY no longer trades as its own stock.",
+    role: "Practitioner course marketplace, now part of Coursera.",
     investmentAngle:
-      "Watched as a read on the skills economy: surges in AI-course demand on Udemy precede and mirror enterprise adoption waves.",
+      "No longer independently traded: Udemy's business now reports inside Coursera (COUR), which absorbed its catalog and enterprise customer base.",
     links: ["coursera", "servicenow"],
   },
   // ---------------------------------------------------------- Additions: Energy & Cloud
@@ -2155,6 +2158,35 @@ COMPANIES.push(
  * investors commonly use to think about AI exposure. Grouping only — these
  * are NOT recommendations.
  */
+
+// ---------------------------------------------------------- Ownership updates
+COMPANIES.push(
+  {
+    id: "ibm",
+    name: "IBM",
+    ticker: "IBM",
+    category: "enterprise",
+    description:
+      "Enterprise technology giant behind the watsonx AI platform and a major hybrid-cloud vendor. It closed its acquisition of Confluent in March 2026, folding real-time data streaming into its AI stack.",
+    role: "Enterprise AI platform — and Confluent's parent company.",
+    investmentAngle:
+      "Watched as the enterprise incumbent play: watsonx, Red Hat and now Confluent give IBM the data plumbing that production AI agents run on.",
+    links: ["confluent", "microsoft", "oracle"],
+  },
+  {
+    id: "spacex",
+    name: "SpaceX",
+    ticker: "SPCX",
+    category: "frontier",
+    description:
+      "Elon Musk's rocket and satellite company — Falcon rockets, the Starlink constellation, and, since its $1.25 trillion merger with xAI, owner of the Grok models and the Colossus supercomputers. Its June 2026 IPO was the largest in history.",
+    role: "Space and satellite giant — and now a frontier AI owner.",
+    investmentAngle:
+      "Watched as a combined space + AI infrastructure company: Starlink cash flows fund xAI's compute buildout, and SPCX is the public way to own Grok's parent.",
+    links: ["xai", "nvidia", "tesla"],
+  },
+);
+
 export const THEMES: Theme[] = [
   {
     id: "picks-and-shovels",
@@ -2233,7 +2265,7 @@ export const THEMES: Theme[] = [
     name: "The Human Layer — Training People & Models",
     description:
       "AI needs people twice: experts to teach the models, and training for the millions of workers whose jobs change. This theme groups the expert-training marketplaces, the data workforce, and the platforms upskilling employees — the layer where labor, not silicon, is the scarce input.",
-    categoryIds: ["training", "data"],
-    companyIds: ["scale-ai", "surge-ai"],
+    categoryIds: ["training"],
+    companyIds: ["scale-ai", "surge-ai", "labelbox", "innodata"],
   },
 ];
