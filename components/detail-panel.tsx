@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
 import { CATEGORIES, type Company } from "@/lib/data/categories";
 import { RESOURCES } from "@/lib/data/resources";
 import { CENTER_ID, type GraphNode } from "@/lib/graph";
@@ -9,37 +8,16 @@ import { CENTER_ID, type GraphNode } from "@/lib/graph";
 interface DetailPanelProps {
   node: GraphNode | null;
   companies: Company[];
-  notes: Record<string, string>;
-  onSaveNote: (nodeKey: string, note: string) => void;
   onJump: (graphNodeId: string) => void;
   onClose: () => void;
-  onDeleteCompany: (companyId: string) => void;
-  /** Whether the visitor may add notes/companies (signed in, or local demo mode). */
-  canContribute: boolean;
-  authConfigured: boolean;
-}
-
-/** The key notes are stored under for a graph node. */
-export function noteKeyFor(node: GraphNode): string {
-  if (node.kind === "company") return node.company!.id;
-  if (node.kind === "category") return `category:${node.categoryId}`;
-  if (node.kind === "resource") return `resource:${node.resource!.id}`;
-  return "center";
 }
 
 export default function DetailPanel({
   node,
   companies,
-  notes,
-  onSaveNote,
   onJump,
   onClose,
-  onDeleteCompany,
-  canContribute,
-  authConfigured,
 }: DetailPanelProps) {
-  const [draft, setDraft] = useState<string | null>(null);
-  const [confirmDelete, setConfirmDelete] = useState(false);
 
   if (!node) {
     return (
@@ -81,10 +59,6 @@ export default function DetailPanel({
       </aside>
     );
   }
-
-  const noteKey = noteKeyFor(node);
-  const savedNote = notes[noteKey] ?? "";
-  const noteValue = draft ?? savedNote;
 
   const connections: { id: string; label: string; color: string }[] = [];
   if (node.kind === "company") {
@@ -175,9 +149,7 @@ export default function DetailPanel({
                   ? "Layer of the stack"
                   : node.kind === "resource"
                     ? "Resource — the physical foundation"
-                    : node.userAdded
-                      ? "Your company"
-                      : "Company"}
+                    : "Company"}
             </span>
           </div>
           <h2 className="mt-2 text-xl leading-tight font-bold text-slate-50">
@@ -288,35 +260,6 @@ export default function DetailPanel({
                 </div>
               );
             })()}
-            {node.userAdded && (
-              <div className="rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-xs text-slate-400">
-                You added this company to your web. It is only visible to
-                you.
-                {confirmDelete ? (
-                  <span className="mt-2 flex gap-2">
-                    <button
-                      onClick={() => onDeleteCompany(node.company!.id)}
-                      className="rounded-md bg-red-500/20 px-2.5 py-1 font-semibold text-red-300 transition hover:bg-red-500/30"
-                    >
-                      Confirm remove
-                    </button>
-                    <button
-                      onClick={() => setConfirmDelete(false)}
-                      className="rounded-md border border-white/15 px-2.5 py-1 transition hover:bg-white/5"
-                    >
-                      Keep it
-                    </button>
-                  </span>
-                ) : (
-                  <button
-                    onClick={() => setConfirmDelete(true)}
-                    className="mt-2 block font-semibold text-red-300/90 underline"
-                  >
-                    Remove from my web
-                  </button>
-                )}
-              </div>
-            )}
           </>
         )}
 
@@ -341,51 +284,6 @@ export default function DetailPanel({
           </div>
         </div>
 
-        <div>
-          <h3 className="mb-2 text-[11px] font-semibold tracking-wider text-slate-500 uppercase">
-            Your notes
-          </h3>
-          {canContribute ? (
-            <>
-              <textarea
-                value={noteValue}
-                onChange={(e) => setDraft(e.target.value)}
-                rows={3}
-                placeholder="Add your own note on this point of the web…"
-                className="w-full rounded-lg border border-white/10 bg-slate-900 px-3 py-2 text-sm text-slate-200 placeholder:text-slate-600 focus:border-sky-500/60 focus:outline-none"
-              />
-              {draft !== null && draft !== savedNote && (
-                <button
-                  onClick={() => {
-                    onSaveNote(noteKey, draft);
-                    setDraft(null);
-                  }}
-                  className="mt-2 rounded-lg bg-sky-600 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-sky-500"
-                >
-                  Save note
-                </button>
-              )}
-              {savedNote && draft === null && (
-                <p className="mt-1.5 text-[11px] text-slate-500">
-                  Saved — only you can see your notes.
-                </p>
-              )}
-            </>
-          ) : (
-            <p className="text-xs text-slate-500">
-              <Link href="/login" className="text-sky-400 underline">
-                Sign in
-              </Link>{" "}
-              to add your own notes and companies to the web.
-            </p>
-          )}
-          {!authConfigured && canContribute && (
-            <p className="mt-1.5 text-[11px] text-slate-600">
-              Accounts are not configured on this deployment yet, so notes
-              are saved in this browser only.
-            </p>
-          )}
-        </div>
       </div>
     </aside>
   );

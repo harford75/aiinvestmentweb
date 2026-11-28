@@ -63,15 +63,15 @@ export default function AuthForm({ mode }: { mode: "login" | "signup" }) {
       </h1>
       <p className="mt-2 text-sm leading-relaxed text-slate-400">
         {isSignup
-          ? "An account lets you add your own companies to the web and keep notes on any point of it — synced across your devices."
-          : "Sign in to see your own companies and notes on the web."}
+          ? "An account lets you continue the AI 101 course past Lesson 5 — the first five lessons are free for everyone, and an account unlocks the rest as new lessons arrive."
+          : "Sign in to continue AI 101 past Lesson 5 and pick up right where you left off."}
       </p>
 
       {!configured && (
         <p className="mt-4 rounded-lg border border-amber-400/20 bg-amber-400/5 px-3.5 py-2.5 text-xs leading-relaxed text-amber-200/80">
           Accounts are not switched on for this deployment yet (no Supabase
-          project is connected). Everything on the web works without an
-          account — companies and notes you add are saved in this browser.
+          project is connected). The web and the first five AI 101 lessons
+          work without an account.
         </p>
       )}
 
