@@ -22,6 +22,89 @@ export interface NewsEdition {
 
 export const NEWS_EDITIONS: NewsEdition[] = [
   {
+    date: "2026-11-28",
+    label: "Saturday, November 28, 2026",
+    items: [
+      {
+        headline:
+          "South Korea broke ground on GS Group's 2.4-gigawatt AI data center in Donghae, with total costs estimated up to $89.8 billion including chips.",
+        web: "Cloud & Data Centers + Chips (NVDA) + Memory — demand up; a new gigawatt-scale buyer for GPUs, memory and power in Asia.",
+        source: { name: "Seoul Economic Daily", url: "https://en.sedaily.com/business/2026/11/28/gs-breaks-ground-on-ai-data-center-in-donghae-up-to-120" },
+        date: "Nov 28",
+      },
+      {
+        headline:
+          "AI stocks rallied Friday to close Wall Street's best week since spring, with the S&P 500 up 5.6% for the week and Micron and Marvell up over 7%.",
+        web: "Whole web — sentiment up after a steep selloff; Chips (MU, MRVL, NVDA) and Anthropic (ANT) led the rebound, volatility risk stays high.",
+        source: { name: "Investopedia", url: "https://www.investopedia.com/stock-market-today-dow-jones-s-and-p-500-nasdaq-11272026-12283022" },
+        date: "Nov 27",
+      },
+      {
+        headline:
+          "The FCC conditionally authorized SpaceX's Starmind network of up to 1 million orbital AI data-center satellites, with first deployment by 2033.",
+        web: "SpaceX (SPCX) + Chips (NVDA Rubin) + Frontier — a new orbital compute layer; long-dated demand up, execution risk very high.",
+        source: { name: "TechCrunch", url: "https://techcrunch.com/2026/11/25/fcc-approves-spacex-plan-to-put-ai-data-centers-in-space/" },
+        date: "Nov 25",
+      },
+      {
+        headline:
+          "Bloomberg found Nvidia's banned Blackwell GB300 rack installed in a Shanghai data center, identified by serial number in loan filings.",
+        web: "Chips (NVDA) — export-control enforcement risk up; diversion via intermediaries is now documented, not just suspected.",
+        source: { name: "Parallax Nexus", url: "https://parallaxnexus.com/ai/nvidia-top-ai-rack-turns-up-in-shanghai-loan-filings" },
+        date: "Nov 27",
+      },
+      {
+        headline:
+          "OpenAI countersued Apple in California, alleging trade-secret theft and coercion of shared suppliers for its AI device.",
+        web: "Foundation Models (OpenAI) + Apple (AAPL) — the former partners are now rivals in AI hardware; legal and supplier risk up for both.",
+        source: { name: "DailyAI", url: "https://dailyai.com/2026/11/dailyai-briefing-openai-countersues-apple-plus-4-more/" },
+        date: "Nov 27",
+      },
+      {
+        headline:
+          "Staff at Anthropic and OpenAI reportedly doubt whether their most capable unreleased models can be released safely, per Axios.",
+        web: "Foundation Models (Anthropic, OpenAI) — release-delay risk up; frontier capability may stay internal longer than markets expect.",
+        source: { name: "CASRAI", url: "https://casrai.org/news/ai-staff-doubt-unreleased-models-safe-release-openai-anthropic" },
+        date: "Nov 24",
+      },
+      {
+        headline:
+          "OpenAI began alpha testing Private Inference, keeping prompts encrypted during processing for selected enterprise customers.",
+        web: "Foundation Models (OpenAI) + Enterprise AI — privacy unlocks finance, healthcare and legal demand; confidential-compute capacity becomes a bottleneck.",
+        source: { name: "Dataconomy", url: "https://dataconomy.com/2026/11/26/openai-tests-encrypted-private-inference-with-select/" },
+        date: "Nov 26",
+      },
+      {
+        headline:
+          "A Critical Minerals Institute review ranked copper first among five minerals under pressure from AI, ahead of silicon, indium, gallium and germanium.",
+        web: "Resources (Copper, Gallium, Germanium) + Rio Tinto (RIO) — bottleneck tighter; AWS is already tracing copper to a specific Arizona mine.",
+        source: { name: "InvestorNews", url: "https://investornews.com/critical-minerals-rare-earths/the-five-critical-minerals-under-pressure-from-ai/" },
+        date: "Nov 27",
+      },
+      {
+        headline:
+          "SAP is considering cutting at least 10,000 jobs, about 9% of its workforce, in an AI-first restructuring, Bloomberg reported.",
+        web: "Enterprise AI (SAP) — AI restructuring deepens at the largest enterprise software firms; execution and labour-negotiation risk up.",
+        source: { name: "Calcalist Tech", url: "https://www.calcalistech.com/ctechnews/article/al8iwkfjx" },
+        date: "Nov 26",
+      },
+      {
+        headline:
+          "The MCP project patched eight security vulnerabilities in Anthropic's reference servers, six of them in mcp-server-git.",
+        web: "Agents + Cybersecurity AI (Anthropic) — the agent layer is now an attack surface; security spending and patching urgency up.",
+        source: { name: "Claude Digest", url: "https://www.claudedigest.com/posts/f9ae09e1-f14d-41d0-9565-04bf67547af1" },
+        date: "Nov 27",
+      },
+      {
+        headline:
+          "Apple removed MiniMax's Talkie companion app, with about 11 million monthly users, from the App Store worldwide over child-safety reports.",
+        web: "Consumer AI + Apple (AAPL) — platform gatekeeping and child-safety regulation risk up for companion apps.",
+        source: { name: "9to5Mac", url: "https://9to5mac.com/2026/11/25/apple-pulls-popular-chinese-ai-chatbot-from-the-app-store-amid-child-safety-concerns/" },
+        date: "Nov 25",
+      },
+    ],
+  },
+  {
     date: "2026-11-27",
     label: "Friday, November 27, 2026",
     items: [
