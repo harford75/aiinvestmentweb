@@ -1,22 +1,12 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import AddCompanyForm from "@/components/add-company-form";
 import DetailPanel from "@/components/detail-panel";
 import WebGraph from "@/components/web-graph";
-import { useAuth } from "@/lib/auth-context";
-import { CATEGORIES, type Company } from "@/lib/data/categories";
+import { CATEGORIES } from "@/lib/data/categories";
 import { COMPANIES } from "@/lib/data/companies";
 import { RESOURCES } from "@/lib/data/resources";
 import { buildGraph, CENTER_ID } from "@/lib/graph";
-import {
-  addUserCompany,
-  deleteUserCompany,
-  loadNotes,
-  loadUserCompanies,
-  saveNote,
-  type UserCompanyInput,
-} from "@/lib/store";
 
 /** The supply chain, stage by stage — used by the strip above the web to
  *  highlight one stretch of the chain at a time. */
@@ -49,46 +39,17 @@ const STAGES: {
 ];
 
 export default function HomePage() {
-  const { ready, configured, user } = useAuth();
-  const userId = user?.id ?? null;
-  // Contributing (notes + own companies) is possible when signed in, or in
-  // local demo mode when no Supabase project is configured at all.
-  const canContribute = Boolean(user) || !configured;
-
-  const [userCompanies, setUserCompanies] = useState<Company[]>([]);
-  const [notes, setNotes] = useState<Record<string, string>>({});
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [search, setSearch] = useState("");
   const [categoryFilter, setCategoryFilter] = useState<string | null>(null);
   const [stageFilter, setStageFilter] = useState<string | null>(null);
   const [fitNonce, setFitNonce] = useState(0);
   const [focus, setFocus] = useState<{ id: string; nonce: number } | null>(null);
-  const [showAdd, setShowAdd] = useState(false);
   const [showLegend, setShowLegend] = useState(false);
   const deepLinkHandled = useRef(false);
 
-  // ------------------------------------------------------------ data loading
-  useEffect(() => {
-    if (!ready) return;
-    let cancelled = false;
-    void (async () => {
-      const [companies, loadedNotes] = await Promise.all([
-        loadUserCompanies(userId),
-        loadNotes(userId),
-      ]);
-      if (cancelled) return;
-      setUserCompanies(companies);
-      setNotes(loadedNotes);
-    })();
-    return () => {
-      cancelled = true;
-    };
-  }, [ready, userId]);
-
-  const allCompanies = useMemo(
-    () => [...COMPANIES, ...userCompanies],
-    [userCompanies],
-  );
+  // The web is curated: exactly the built-in companies, nothing user-added.
+  const allCompanies = COMPANIES;
 
   const { nodes, edges } = useMemo(
     () => buildGraph(allCompanies),
@@ -179,38 +140,6 @@ export default function HomePage() {
     setCategoryFilter(id);
     setFitNonce((n) => n + 1);
   };
-
-  // ------------------------------------------------------------ mutations
-  const handleSaveNote = useCallback(
-    (nodeKey: string, note: string) => {
-      setNotes((prev) => {
-        const next = { ...prev };
-        if (note.trim()) next[nodeKey] = note;
-        else delete next[nodeKey];
-        return next;
-      });
-      void saveNote(userId, nodeKey, note);
-    },
-    [userId],
-  );
-
-  const handleAddCompany = useCallback(
-    async (input: UserCompanyInput): Promise<Company> => {
-      const created = await addUserCompany(userId, input);
-      setUserCompanies((prev) => [...prev, created]);
-      return created;
-    },
-    [userId],
-  );
-
-  const handleDeleteCompany = useCallback(
-    async (companyId: string) => {
-      await deleteUserCompany(userId, companyId);
-      setUserCompanies((prev) => prev.filter((c) => c.id !== companyId));
-      setSelectedId(null);
-    },
-    [userId],
-  );
 
   const selectedNode = selectedId ? (nodeById.get(selectedId) ?? null) : null;
   const publicCount = COMPANIES.filter((c) => c.ticker !== "Private").length;
@@ -305,22 +234,6 @@ export default function HomePage() {
           {allCompanies.length - publicCount} private · {RESOURCES.length}{" "}
           resources · {CATEGORIES.length} layers
         </span>
-
-        {canContribute ? (
-          <button
-            onClick={() => setShowAdd(true)}
-            className="rounded-lg bg-sky-600 px-3.5 py-2 text-sm font-semibold text-white transition hover:bg-sky-500"
-          >
-            + Add a company
-          </button>
-        ) : (
-          <a
-            href="/login"
-            className="rounded-lg border border-sky-500/40 px-3.5 py-2 text-sm font-semibold text-sky-300 transition hover:bg-sky-500/10"
-          >
-            Sign in to add companies
-          </a>
-        )}
       </div>
 
       {/* ------------------------------------------------ supply-chain strip */}
@@ -395,13 +308,8 @@ export default function HomePage() {
           key={selectedNode?.id ?? "none"}
           node={selectedNode}
           companies={allCompanies}
-          notes={notes}
-          onSaveNote={handleSaveNote}
           onJump={jumpTo}
           onClose={() => setSelectedId(null)}
-          onDeleteCompany={handleDeleteCompany}
-          canContribute={canContribute}
-          authConfigured={configured}
         />
       </div>
 
@@ -412,35 +320,6 @@ export default function HomePage() {
         security.
       </footer>
 
-      {/* ------------------------------------------------ add-company modal */}
-      {showAdd && (
-        <div
-          className="fixed inset-0 z-50 flex items-end justify-center bg-black/70 p-0 backdrop-blur-sm sm:items-center sm:p-6"
-          onClick={() => setShowAdd(false)}
-        >
-          <div
-            className="max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-t-2xl border border-white/10 bg-slate-950 p-5 shadow-2xl sm:rounded-2xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <h2 className="text-lg font-bold text-slate-50">
-              Add a company to your web
-            </h2>
-            <p className="mt-1 mb-4 text-sm text-slate-400">
-              It will appear on the web in its layer, linked to the companies
-              you connect it to — visible only to you.
-            </p>
-            <AddCompanyForm
-              companies={allCompanies}
-              onAdd={handleAddCompany}
-              onDone={(id) => {
-                setShowAdd(false);
-                if (id) jumpToCompany(id);
-              }}
-              onCancel={() => setShowAdd(false)}
-            />
-          </div>
-        </div>
-      )}
     </div>
   );
 }
