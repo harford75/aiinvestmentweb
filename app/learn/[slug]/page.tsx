@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import Quiz from "@/components/quiz";
+import LessonGate from "@/components/lesson-gate";
 import { LESSONS, type LessonBlock } from "@/lib/data/lessons";
 
 export function generateStaticParams() {
@@ -133,6 +134,7 @@ export default async function LessonPage({
           ← AI 101 course home
         </Link>
 
+        <LessonGate lessonNumber={lesson.number}>
         <p className="mt-6 text-xs font-semibold tracking-wider text-sky-300 uppercase">
           Lesson {lesson.number} · ~{lesson.minutes} minutes
         </p>
@@ -217,6 +219,7 @@ export default async function LessonPage({
           Educational only — this course explains how AI works; it is not
           financial advice.
         </p>
+        </LessonGate>
       </div>
     </div>
   );
