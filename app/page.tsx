@@ -217,6 +217,9 @@ export default function HomePage() {
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
+      <h1 className="sr-only">
+        AI Investment Web — the interactive map of the AI industry
+      </h1>
       {/* ------------------------------------------------ toolbar */}
       <div className="relative z-20 flex flex-wrap items-center gap-2 border-b border-white/10 bg-slate-950/85 px-3 py-2 sm:px-5">
         <div className="relative w-full max-w-xs">
