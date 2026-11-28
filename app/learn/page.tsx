@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { COURSE_BLURB, COURSE_SYLLABUS, COURSE_TITLE, GLOSSARY, LESSONS } from "@/lib/data/lessons";
+import { CompletedTag } from "@/components/lesson-complete";
 
 export const metadata: Metadata = {
   title: "Learn AI — AI 101 Course — AI Investment Web",
@@ -44,6 +45,7 @@ export default function LearnPage() {
                   </p>
                   <p className="shrink-0 text-xs text-slate-500">
                     ~{lesson.minutes} minutes
+                    <CompletedTag lessonNumber={lesson.number} />
                     {lesson.number > 5 && (
                       <span className="ml-2 rounded-full border border-sky-400/30 px-2 py-0.5 text-[10px] font-semibold text-sky-300">
                         Sign in required
