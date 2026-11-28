@@ -97,7 +97,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (!supabase) {
         return {
           error:
-            "Accounts are not configured on this deployment yet. You can still explore the full web and add companies and notes — they are saved in this browser.",
+            "Accounts are not configured on this deployment yet, so sign-up isn't available here. The web and the first five AI 101 lessons are open to everyone.",
           needsConfirmation: false,
         };
       }
