@@ -26,7 +26,7 @@ export default function NewsPage() {
             <h2 className="text-sm font-semibold tracking-wider text-sky-300 uppercase">
               Latest — {latest.label}
             </h2>
-            <ol className="mt-4 space-y-4">
+            <ul className="mt-4 space-y-4">
               {latest.items.map((item, i) => (
                 <li
                   key={i}
@@ -44,9 +44,21 @@ export default function NewsPage() {
                     </span>
                     {item.web}
                   </p>
+                  <p className="mt-1 text-[11px] text-slate-500">
+                    Source:{" "}
+                    <a
+                      href={item.source.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="underline decoration-slate-600 underline-offset-2 transition hover:text-slate-300"
+                    >
+                      {item.source.name}
+                    </a>{" "}
+                    · {item.date}
+                  </p>
                 </li>
               ))}
-            </ol>
+            </ul>
           </section>
         )}
 
@@ -60,7 +72,7 @@ export default function NewsPage() {
                 <h3 className="text-base font-semibold text-white">
                   {edition.label}
                 </h3>
-                <ol className="mt-3 space-y-3">
+                <ul className="mt-3 space-y-3">
                   {edition.items.map((item, i) => (
                     <li
                       key={i}
@@ -78,9 +90,21 @@ export default function NewsPage() {
                         </span>
                         {item.web}
                       </p>
+                      <p className="mt-0.5 text-[11px] text-slate-600">
+                        Source:{" "}
+                        <a
+                          href={item.source.url}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="underline decoration-slate-700 underline-offset-2 transition hover:text-slate-400"
+                        >
+                          {item.source.name}
+                        </a>{" "}
+                        · {item.date}
+                      </p>
                     </li>
                   ))}
-                </ol>
+                </ul>
               </div>
             ))}
           </section>
