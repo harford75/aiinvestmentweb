@@ -65,6 +65,7 @@ export default function SiteHeader() {
       <nav className="ml-2 flex items-center gap-1 sm:ml-4">
         {navLink("/", "The Web")}
         {navLink("/strategies", "Strategies")}
+        {navLink("/news", "News")}
       </nav>
 
       <div className="ml-auto flex items-center gap-2">
