@@ -250,6 +250,217 @@ export const LESSONS: Lesson[] = [
     ],
     nextTitle: "How a Model Is Trained — Data, Chips, and the Data-Center Bill",
   },
+  {
+    slug: "lesson-2-how-a-model-is-trained",
+    number: 2,
+    title: "How a Model Is Trained — Data, Chips, and the Data-Center Bill",
+    subtitle:
+      "Lesson 1 ended with billions of knobs being nudged. This lesson follows one real training run from raw internet text to a finished chatbot — and adds up what it costs in data, chips, electricity, and people.",
+    minutes: 30,
+    objectives: [
+      "Walk through the stages of training a big model, in order",
+      "Explain where training data comes from — and why it can't be used raw",
+      "Say what a GPU does that a normal computer chip can't, and why training takes thousands of them",
+      "Explain fine-tuning and RLHF — how a raw text predictor becomes a helpful chatbot",
+      "Roughly size the bill for a frontier training run, and name who can afford to pay it",
+    ],
+    blocks: [
+      { type: "part", title: "The recipe, start to finish", minutes: 4 },
+      {
+        type: "p",
+        text: "Training a frontier AI model is less like writing software and more like running an industrial process — part refinery, part power plant, part school. Every big model you've heard of went through the same five stages:",
+      },
+      {
+        type: "list",
+        items: [
+          "**Gather the data** — trillions of words and images, collected from books, websites, code, and licensed sources.",
+          "**Clean it** — filter out duplicates, junk, and the worst of the internet.",
+          "**Pre-train** — the long, expensive phase from Lesson 1: guess, check, nudge, billions of times, until the knobs encode the patterns of language and the world.",
+          "**Fine-tune** — teach the raw model to follow instructions, using examples of good answers.",
+          "**Align it** — have humans rank its answers, and nudge it toward the ones people prefer. Then test it, and ship it.",
+        ],
+      },
+      {
+        type: "p",
+        text: "Stages 1–3 make a **base model**: a raw prediction engine. Stages 4–5 are what turn it into the assistant you actually talk to. Keep that split in mind — most of the money is in stage 3, and most of the personality is in stages 4 and 5.",
+      },
+      { type: "part", title: "Step 1 — The data: you are what you read", minutes: 6 },
+      {
+        type: "p",
+        text: "A big language model trains on **trillions of words** — more text than a person could read in a hundred thousand lifetimes. It comes from wherever text exists at scale: public web pages, digitized books, Wikipedia, news archives, computer code from public repositories, and data licensed from publishers. The exact recipe is one of the industry's closest secrets, because data quality is a real competitive edge.",
+      },
+      {
+        type: "p",
+        text: "But you cannot just pour the raw internet into the machine. The raw internet is full of duplicate pages, spam, garbled text, and genuinely awful material. Train on it as-is and you get a model that has learned all of that too. So before training, the data goes through an industrial cleaning line: deduplication (the same page copied to 400 sites counts once), quality filters that keep well-written text and drop junk, and screens that remove personal information and the most toxic content. Teams consistently find that *cleaner* data beats *more* data.",
+      },
+      {
+        type: "term",
+        term: "Dataset",
+        definition:
+          "The full collection of examples a model is trained on. For a frontier language model, the pre-training dataset runs to trillions of tokens — and its exact contents are a trade secret.",
+      },
+      {
+        type: "p",
+        text: "Two fights live inside this step. The first is legal: much of that text was written by people who never agreed to train AI, which is why publishers and authors are suing AI companies over copyright — the outcome will shape what data costs. The second is human: later training stages need examples that only people can make — good answers written by hand, rankings of which answer is better, expert demonstrations. Armies of contractors do that work, much of it coordinated by companies most people have never heard of.",
+      },
+      {
+        type: "map",
+        text: "This step is a whole economy on the map. The Data layer (Scale AI, Surge AI, Labelbox, Innodata) and the Training & Workforce layer (Mercor, Invisible Technologies, Turing, Prolific) sell exactly this: cleaned data and human judgment, by the hour, at industrial scale. When a headline says a lab signed a nine-figure data deal, this is what it bought.",
+      },
+      { type: "part", title: "Step 2 — The chips: why GPUs run the world", minutes: 6 },
+      {
+        type: "p",
+        text: "Your laptop's main chip — the CPU — is like a few brilliant chefs in a kitchen: each one can handle almost any order, in sequence, very fast. Training an AI model doesn't need brilliance in sequence. It needs the *same simple math operation* — mostly multiplication and addition on huge grids of numbers — performed billions of times at once.",
+      },
+      {
+        type: "p",
+        text: "That is what a **GPU** is built for. A GPU is more like ten thousand line cooks, each doing one simple thing, all at the same time. Graphics chips ended up running AI by happy accident: drawing 3D game worlds turned out to require the same kind of parallel math as nudging billions of knobs. When researchers noticed this around 2012, AI progress took off — the hardware already existed, built for gamers.",
+      },
+      {
+        type: "term",
+        term: "GPU",
+        definition:
+          "Graphics Processing Unit — a chip with thousands of small cores that do simple math in parallel. Originally for video games; now the engine of AI training and inference. NVIDIA's are the industry standard.",
+      },
+      {
+        type: "p",
+        text: "One GPU is nowhere near enough. A frontier training run links **tens of thousands of GPUs** together with ultra-fast cables so they behave like a single giant computer, splitting the guessing-and-nudging across all of them. The chips also need special high-speed memory (called HBM) sitting right next to them, feeding them numbers fast enough — the memory is so important it's often the bottleneck, and its own supply crunch.",
+      },
+      {
+        type: "p",
+        text: "Why does one company — NVIDIA — supply most of them? Two reasons: its chips are excellent, and its software (called CUDA) is what a generation of AI researchers learned to build on. Switching away means rewriting your tools. That's a moat made of habit as much as silicon, and it's why the whole industry watches NVIDIA's earnings like a weather report.",
+      },
+      {
+        type: "map",
+        text: "Follow the chip on the map: GPUs are designed in the Chips layer (NVIDIA, AMD), manufactured almost entirely by one company in the Chip Manufacturing layer (TSMC), fed by HBM from the Memory layer (SK hynix, Micron, Samsung), and built from materials in the Materials and Mining layers you met in the supply-chain walkthrough. A GPU is the whole web, condensed into a card the size of a paperback.",
+      },
+      { type: "part", title: "Step 3 — The training run: a factory that runs for months", minutes: 6 },
+      {
+        type: "p",
+        text: "Put the data and the chips together and you get a **training run**: tens of thousands of GPUs in one building (or a few connected buildings), all working on the same model, 24 hours a day, for weeks to months. Engineers watch one number above all — the **loss**, the model's average wrongness. A healthy run shows the loss falling steadily, like a plane descending. When it spikes, something went wrong and everyone gets paged.",
+      },
+      {
+        type: "term",
+        term: "Loss",
+        definition:
+          "The score of how wrong the model's predictions are, measured during training. Training is the process of driving the loss down — the lower the loss, the better the model predicts.",
+      },
+      {
+        type: "p",
+        text: "At this scale, things break constantly. With tens of thousands of machines running flat-out, a component fails every few hours. So the run saves **checkpoints** — full snapshots of all the knobs — and when hardware dies, the run restarts from the last checkpoint instead of from zero. A meaningful share of the engineering genius in AI labs is not the model design; it's keeping this factory running without losing weeks of work.",
+      },
+      {
+        type: "p",
+        text: "And it eats. A large training cluster draws **tens of megawatts** of electricity continuously — on the order of a small city's worth — and nearly all of it becomes heat that has to be removed, which is why cooling and water are layers on the map too. The newest AI campuses are measured in *gigawatts*, and their builders negotiate directly with power companies and nuclear plants. When you read that a tech giant signed a 20-year deal with a nuclear station, a training run is what the power is for.",
+      },
+      { type: "part", title: "Step 4 — From raw model to chatbot: fine-tuning and RLHF", minutes: 5 },
+      {
+        type: "p",
+        text: "When pre-training ends, you do not have ChatGPT. You have a base model: a phenomenal text predictor that will continue *any* text in the style it began — including continuing your question with more questions, or finishing your email in the voice of a pirate, because that's what the text statistically suggests. It has knowledge and skill, but no manners and no job description.",
+      },
+      {
+        type: "p",
+        text: "**Fine-tuning** gives it the job. Trainers write tens of thousands of examples — a question, then the ideal helpful answer — and the model trains a little more, just on those. It learns the *shape* of being an assistant: answer the question, don't ramble, use a helpful tone. Same guess-check-nudge process, tiny dataset, huge behavioral effect.",
+      },
+      {
+        type: "term",
+        term: "Fine-tuning",
+        definition:
+          "A second, smaller round of training that adapts a base model to a specific job or style — for example, turning a raw text predictor into a helpful assistant, using examples of the desired behavior.",
+      },
+      {
+        type: "p",
+        text: "Then comes the step that made modern chatbots feel different: **RLHF — Reinforcement Learning from Human Feedback**. Human raters are shown several of the model's answers to the same prompt and rank them: this one is helpful, that one is evasive, that one is unsafe. The model is then nudged — the same knob-turning as always — toward producing more of what raters preferred. Repeat this millions of times and the model's “personality” emerges: helpful, cautious, polite. That personality is not programmed. It is *trained in*, by human preference, one ranking at a time.",
+      },
+      {
+        type: "term",
+        term: "RLHF",
+        definition:
+          "Reinforcement Learning from Human Feedback. People rank the model's answers; the model is adjusted to favor what people ranked higher. This is the main technique that turns a base model into a well-behaved assistant — and a big reason the Training & Workforce layer exists.",
+      },
+      {
+        type: "p",
+        text: "RLHF is also where the arguments live. Whose preferences? Ranked by whom, under what instructions? Two labs can start from similar base models and ship assistants with noticeably different judgment, because their human feedback differed. The base model is physics; the alignment is culture.",
+      },
+      { type: "part", title: "The bill, added up", minutes: 3 },
+      {
+        type: "p",
+        text: "Now total it. A single frontier training run costs, by widely reported estimates, **well over $100 million** in computing alone — and the all-in program behind a flagship model (the failed runs, the experiments, the staff, the data deals, the building) runs far higher. The line items:",
+      },
+      {
+        type: "list",
+        items: [
+          "**Chips** — tens of thousands of GPUs at roughly a luxury car each, plus the HBM memory and networking to connect them.",
+          "**Power and cooling** — tens of megawatts for months, and the systems to keep it all from melting.",
+          "**The building** — data centers built by the construction layer, at a cost that now rivals the chips inside them.",
+          "**People** — a small number of very expensive researchers, and a large number of data workers doing labeling and ranking.",
+          "**Data** — licensing deals with publishers and data providers, a cost that is rising as courts weigh in.",
+        ],
+      },
+      {
+        type: "p",
+        text: "That bill explains the shape of the whole industry. Only a handful of organizations on Earth can write it — which is why frontier AI is concentrated in a few labs backed by Microsoft, Google, Amazon, and Meta-sized balance sheets, and why everyone else builds *on top of* their models instead of training their own. And remember from Lesson 1: training is only the down payment. Every question anyone ever asks the finished model costs a little more electricity in inference, forever.",
+      },
+      {
+        type: "map",
+        text: "Step back and the training run is the demand engine for the entire web. One lab deciding to train a bigger model becomes orders for miners, chip fabs, memory makers, construction firms, utilities, and data labelers — six layers deep before a single user types a prompt. That's the “beneath the stack” idea you'll meet in the Strategies section: the chatbot is the tip; the training bill is the iceberg.",
+      },
+      { type: "part", title: "Check yourself", minutes: 0 },
+      {
+        type: "quiz",
+        question: "Why are GPUs used to train AI models instead of ordinary computer chips (CPUs)?",
+        options: [
+          "GPUs are simply cheaper per chip",
+          "Training needs huge amounts of simple math done in parallel, and a GPU has thousands of cores doing exactly that",
+          "CPUs cannot store enough data",
+          "GPUs were designed specifically for AI from the start",
+        ],
+        answer: 1,
+        explanation:
+          "A CPU is a few brilliant chefs working in sequence; a GPU is thousands of line cooks working at once. Training is parallel math at enormous scale — and GPUs only ended up here because video games needed the same trick first.",
+      },
+      {
+        type: "quiz",
+        question: "Why can't a lab just train on the raw internet as-is?",
+        options: [
+          "The files are too large to download",
+          "It's full of duplicates, junk, and harmful material — the model would learn all of that too, so the data must be cleaned and filtered first",
+          "Websites block AI companies completely",
+          "The model can only learn from printed books",
+        ],
+        answer: 1,
+        explanation:
+          "You are what you read. Deduplication, quality filtering, and removing personal and toxic content happen before training — and teams find cleaner data beats more data.",
+      },
+      {
+        type: "quiz",
+        question: "What does RLHF actually do?",
+        options: [
+          "It connects the model to live human operators who answer for it",
+          "It compresses the model so it runs on a phone",
+          "Humans rank the model's answers, and the model is nudged toward producing more of what they preferred",
+          "It translates the model into other languages",
+        ],
+        answer: 2,
+        explanation:
+          "Reinforcement Learning from Human Feedback trains in the assistant's manners — helpful, cautious, polite — one human ranking at a time. The base model is physics; the alignment is culture.",
+      },
+      {
+        type: "quiz",
+        question: "A base model, fresh out of pre-training, is best described as…",
+        options: [
+          "A finished chatbot, ready to ship",
+          "A powerful text predictor with knowledge and skill, but no manners or job description yet",
+          "A search engine with a chat box attached",
+          "An empty system that knows nothing until fine-tuning",
+        ],
+        answer: 1,
+        explanation:
+          "Pre-training gives it the patterns of language and the world. Fine-tuning and RLHF come afterward to shape it into an assistant — most of the money is in pre-training, most of the personality is in those later stages.",
+      },
+    ],
+    nextTitle: "Talking to the Machine — Prompts, Context, and Chatbots",
+  },
 ];
 
 // Key terms from all published lessons, for the course glossary on /learn.
@@ -301,5 +512,41 @@ export const GLOSSARY: { term: string; definition: string; lesson: number }[] = 
     definition:
       "Narrow AI is excellent at one kind of task — everything that exists today. General AI (human-level at everything) is still hypothetical.",
     lesson: 1,
+  },
+  {
+    term: "Dataset",
+    definition:
+      "The full collection of examples a model is trained on. A frontier model's pre-training dataset runs to trillions of tokens, and its contents are a trade secret.",
+    lesson: 2,
+  },
+  {
+    term: "GPU",
+    definition:
+      "Graphics Processing Unit — a chip with thousands of small cores doing simple math in parallel. Built for games, now the engine of AI training and inference.",
+    lesson: 2,
+  },
+  {
+    term: "Pre-training",
+    definition:
+      "The long, expensive first training phase: a model learns the patterns of language and the world from a giant dataset. Produces a base model.",
+    lesson: 2,
+  },
+  {
+    term: "Loss",
+    definition:
+      "The score of how wrong a model's predictions are during training. Training is the process of driving the loss down.",
+    lesson: 2,
+  },
+  {
+    term: "Fine-tuning",
+    definition:
+      "A second, smaller round of training that adapts a base model to a specific job or style, using examples of the desired behavior.",
+    lesson: 2,
+  },
+  {
+    term: "RLHF",
+    definition:
+      "Reinforcement Learning from Human Feedback. People rank the model's answers; the model is adjusted to favor what they ranked higher. It trains in the assistant's manners.",
+    lesson: 2,
   },
 ];
