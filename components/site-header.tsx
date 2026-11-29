@@ -12,7 +12,7 @@ export default function SiteHeader() {
   const navLink = (href: string, label: string) => (
     <Link
       href={href}
-      className={`rounded-lg px-3 py-1.5 text-sm whitespace-nowrap transition ${
+      className={`flex-1 rounded-lg px-2 py-1.5 text-center text-[13px] whitespace-nowrap transition sm:flex-none sm:px-3 sm:text-sm ${
         pathname === href
           ? "bg-white/10 font-semibold text-white"
           : "text-slate-300 hover:bg-white/5 hover:text-white"
@@ -53,7 +53,7 @@ export default function SiteHeader() {
           </svg>
         </span>
         <span className="leading-tight">
-          <span className="block text-[15px] font-bold tracking-tight text-white">
+          <span className="block text-[13px] font-bold tracking-tight whitespace-nowrap text-white sm:text-[15px]">
             AI Investment Web
           </span>
           <span className="hidden text-[10.5px] text-slate-500 sm:block">
@@ -90,7 +90,7 @@ export default function SiteHeader() {
                 await signOut();
                 router.refresh();
               }}
-              className="rounded-lg border border-white/15 px-3 py-1.5 text-sm whitespace-nowrap text-slate-200 transition hover:bg-white/5"
+              className="rounded-lg border border-white/15 px-2.5 py-1.5 text-[13px] whitespace-nowrap text-slate-200 transition hover:bg-white/5 sm:px-3 sm:text-sm"
             >
               Sign out
             </button>
@@ -99,13 +99,13 @@ export default function SiteHeader() {
           <>
             <Link
               href="/login"
-              className="rounded-lg px-3 py-1.5 text-sm whitespace-nowrap text-slate-200 transition hover:bg-white/5"
+              className="rounded-lg px-2 py-1.5 text-[13px] whitespace-nowrap text-slate-200 transition hover:bg-white/5 sm:px-3 sm:text-sm"
             >
               Sign in
             </Link>
             <Link
               href="/signup"
-              className="rounded-lg bg-sky-600 px-3 py-1.5 text-sm font-semibold whitespace-nowrap text-white transition hover:bg-sky-500"
+              className="rounded-lg bg-sky-600 px-2.5 py-1.5 text-[13px] font-semibold whitespace-nowrap text-white transition hover:bg-sky-500 sm:px-3 sm:text-sm"
             >
               Create account
             </Link>
