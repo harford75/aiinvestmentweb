@@ -22,6 +22,82 @@ export interface NewsEdition {
 
 export const NEWS_EDITIONS: NewsEdition[] = [
   {
+    date: "2026-11-29",
+    label: "Sunday, November 29, 2026",
+    items: [
+      {
+        headline:
+          "Nvidia told Dell and Super Micro to pause AI server shipments to Malaysia, Singapore, Thailand and Indonesia under the new US licensing rule, stalling Southeast Asian data-center loans.",
+        web: "Chips (NVDA, DELL, SMCI) + Cloud & Data Centers — export-control bottleneck tighter; Southeast Asia demand delayed, not lost.",
+        source: { name: "AltcoinDaily", url: "https://altcoindaily.co/nvidia-tells-partners-to-pause-ai-server-shipments-to-four-southeast-asian-markets/" },
+        date: "Nov 29",
+      },
+      {
+        headline:
+          "AI stocks had their best week since April 2025 — S&P 500 up 5.6% — but the selloff had marked down builders like Nvidia and Micron, not AI-revenue firms.",
+        web: "Whole web — sentiment up, repricing risk stays; Chips (NVDA, MU) and leveraged builders (CRWV, NBIS) remain most volatile.",
+        source: { name: "Paladin Equity Capital", url: "https://www.paladinequitycapital.com/publications/weekly-outlook-2026-11-29" },
+        date: "Nov 29",
+      },
+      {
+        headline:
+          "Nonprofits sued OpenAI, Anthropic, Google, Meta and SpaceX's AI division in San Francisco seeking to halt further frontier model development.",
+        web: "Foundation Models (OpenAI, Anthropic, GOOGL, META, SPCX) — legal risk up; a halt is unlikely but litigation now targets development itself.",
+        source: { name: "DailyFoxNews (Reuters)", url: "https://dailyfoxnews.com/news/69454/openai-google-anthropic-hit-with-lawsuit-seeking-halt-to-frontier-ai-development" },
+        date: "Nov 29",
+      },
+      {
+        headline:
+          "A UK Commons committee gave Anthropic until December 4 to hand over the unredacted METR safety report, after METR said most of its most informative evidence was redacted.",
+        web: "Foundation Models (Anthropic) — transparency and regulation risk up; METR found AI accelerating Anthropic's own R&D about 2x.",
+        source: { name: "AI Weekly", url: "https://aiweekly.co/alerts/uk-committee-gives-anthropic-a-week-to-unredact-metr-report" },
+        date: "Nov 27",
+      },
+      {
+        headline:
+          "Stripe said Black Friday was the busiest day yet for AI shopping agents, with volume 36% above the prior record, spending up 95% week over week, and single purchases over $10,000.",
+        web: "Agents + Consumer AI — agentic commerce demand up; one-third of agent shoppers were first-timers, retail was the top category.",
+        source: { name: "The Decoder", url: "https://the-decoder.com/some-shoppers-let-ai-agents-spend-more-than-10000-on-black-friday-stripe-data-shows/" },
+        date: "Nov 28",
+      },
+      {
+        headline:
+          "BMI said AI data-center demand has driven critical minerals prices up 44.8% since November 2022, though its AI Minerals Index fell 3.2% since late October.",
+        web: "Resources (Copper, Gallium, Germanium, Indium, Tantalum) — long-term bottleneck tighter, short-term prices track AI-stock sentiment.",
+        source: { name: "TNGlobal (BMI)", url: "https://technode.global/2026/11/27/ai-data-center-boom-drives-44-8-percent-surge-in-critical-minerals-prices-since-2022-bmi/" },
+        date: "Nov 27",
+      },
+      {
+        headline:
+          "42 attorneys general moved to block bankrupt Character.AI's December 1 auction of private chats from over 21 million US accounts, including 2.1 million minors.",
+        web: "Consumer AI — privacy and child-safety risk up; companion-app data is now a liability in any sale or bankruptcy.",
+        source: { name: "Minnesota Attorney General", url: "https://www.ag.state.mn.us/Office/Communications/2026/11/23_CharacterAI.asp" },
+        date: "Nov 23",
+      },
+      {
+        headline:
+          "CrowdStrike agreed to acquire Zscaler in a $43.9 billion all-stock deal, the largest cybersecurity acquisition ever.",
+        web: "Cybersecurity AI (CRWD, ZS) — consolidation up; AI threats are driving endpoint and network security together.",
+        source: { name: "TechCrunch", url: "https://techcrunch.com/2026/11/23/crowdstrike-to-acquire-zscaler-for-44-billion/" },
+        date: "Nov 23",
+      },
+      {
+        headline:
+          "OpenAI launched Shirudo with Cisco and OpenWorks for small businesses, while Anthropic launched Claude Ship and put Skills over MCP into public beta.",
+        web: "Agents + Enterprise AI (OpenAI, Anthropic, CSCO) — agent tooling demand up; both labs are pushing agents into real workflows.",
+        source: { name: "Medium — Tibor Blaho", url: "https://medium.com/@btibor91/the-week-in-openai-and-anthropic-news-vp-vnp-shirudo-claude-ship-openworks-week-48-2026-5bcd7fedf390" },
+        date: "Nov 29",
+      },
+      {
+        headline:
+          "Google DeepMind launched Humanity's First Exam on Kaggle, testing whether frontier models reliably answer basic text and image questions every time.",
+        web: "Foundation Models (GOOGL) + Multimodal — reliability, not raw capability, becomes the benchmark; enterprise adoption risk is consistency.",
+        source: { name: "SXF Brief (Google DeepMind)", url: "https://sxf.si/brief/" },
+        date: "Nov 29",
+      },
+    ],
+  },
+  {
     date: "2026-11-28",
     label: "Saturday, November 28, 2026",
     items: [
