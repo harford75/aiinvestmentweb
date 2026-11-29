@@ -649,6 +649,192 @@ export const LESSONS: Lesson[] = [
     ],
     nextTitle: "AI That Sees and Hears — Images, Video, and Voice",
   },
+  {
+    slug: "lesson-4-ai-that-sees-and-hears",
+    number: 4,
+    title: "AI That Sees and Hears — Images, Video, and Voice",
+    subtitle:
+      "So far, the machine has only read and written words. Now it opens its eyes and ears — the same prediction trick from Lesson 1, pointed at pictures, sounds, and moving images.",
+    minutes: 30,
+    objectives: [
+      "Explain what a multimodal model is — one system taking in text, images, and sound together",
+      "Describe how AI reads a picture, and where vision meets the physical world",
+      "Say how diffusion turns a written description into an image",
+      "Trace a voice conversation from your speech to the model's spoken answer",
+      "Explain why video is the hardest sense — and why realistic no longer means real",
+    ],
+    blocks: [
+      { type: "part", title: "One machine, many senses: multimodal models", minutes: 5 },
+      {
+        type: "p",
+        text: "Everything in the first three lessons was text: tokens in, tokens out. But the prediction trick never actually cared about words. It works on numbers — and anything that can be turned into numbers can be fed to the same kind of model. An image is chopped into small patches and converted, patch by patch, into numbers. A sound is sliced into thin pieces and converted the same way. Suddenly “what comes next” works for pictures and audio too.",
+      },
+      {
+        type: "term",
+        term: "Multimodal",
+        definition:
+          "A model that works with more than one kind of input — text, images, audio — converting them all into numbers it can process together. “Multi” for the many senses, “modal” for each kind of input.",
+      },
+      {
+        type: "p",
+        text: "What this means in practice: you can show the chatbot a photo of the inside of your fridge and ask what you could cook. Screenshot an error message and ask what it means. Paste a chart and ask what it's claiming. The image lands on the same desk as your words — Lesson 3's context window, now with pictures on it. That is also why photos aren't free: a single image can take up as much of the desk as hundreds or thousands of words of text.",
+      },
+      {
+        type: "map",
+        text: "Multimodality is the current frontier race in the Models layer — OpenAI, Google, and Anthropic all ship flagships that take text, images, and audio in one conversation, and “natively multimodal” (trained on the senses together from the start, rather than having them bolted on later) is a headline selling point. Underneath, it is Lesson 2's bill again: more kinds of data, bigger training runs, more GPUs.",
+      },
+      { type: "part", title: "Seeing: how AI reads a picture", minutes: 6 },
+      {
+        type: "p",
+        text: "AI vision is older than the chatbots. For a decade before ChatGPT, **computer vision** systems learned narrow visual jobs: labeling photos (cat, stop sign, tumor), finding faces in a crowd, reading license plates, spotting defects on a factory line. That is Lesson 1's narrow AI at its best — superhuman at one visual task, blind to everything else.",
+      },
+      {
+        type: "term",
+        term: "Computer vision",
+        definition:
+          "AI that interprets images and video — identifying objects, reading text, tracking movement. Joined to a language model, it stops just labeling pictures and starts answering questions about them.",
+      },
+      {
+        type: "p",
+        text: "The new step is vision joined to language. A modern model doesn't just tag a photo; it discusses it. It reads the handwriting on a whiteboard, turns a screenshot of a table back into a table, explains a meme, describes a room to someone who can't see it. Show it a rash, a lease, or your kid's homework and it will give you a fluent, confident reading.",
+      },
+      {
+        type: "p",
+        text: "Fluent and confident — hold onto both words. It reads images the way it reads text: plausibly. It can miscount the chairs in a photo, misread small print, and describe objects that aren't there — hallucination, now with pictures. Excellent for a first look and a fast summary. Risky as the only look, especially where the details are the whole point.",
+      },
+      {
+        type: "map",
+        text: "Vision is where AI leaves the screen and enters the physical world. On the map, Tesla is the famous bet: its cars drive using cameras and vision models instead of laser sensors. Amazon's warehouses run on machines that see shelves, boxes, and hands. Every camera feeding a model is also a data source — which is why the companies with the most cameras hold a training advantage that money alone can't quickly buy.",
+      },
+      { type: "part", title: "Making pictures: how AI generates images", minutes: 7 },
+      {
+        type: "p",
+        text: "Then the trick learned to run in reverse. Type “a lighthouse at dawn, in the style of a woodcut print,” and seconds later the picture exists. The engine behind most image generators is a technique called **diffusion** — and once you see how it works, the results stop looking like magic and start looking inevitable.",
+      },
+      {
+        type: "term",
+        term: "Diffusion",
+        definition:
+          "The technique behind most AI image generation. In training, the model watches pictures dissolve into static and learns to reverse the process. To generate, it starts from pure static and removes the noise step by step, guided by your words, until a picture remains.",
+      },
+      {
+        type: "p",
+        text: "Think of it as sculpting. The model starts with a block of television static and carves away everything that doesn't match your description — a little more lighthouse, a little less static — dozens of small passes, until what remains is the image. During training it learned what to carve by studying millions of photos paired with captions, which is why style words work: the captions taught it what “woodcut print” looks like.",
+      },
+      {
+        type: "p",
+        text: "Those scraped photo-and-caption pairs are also why the lawsuits started — artists found their own work, and sometimes their own names, inside the training data. That fight is Lesson 6 material. The craft facts belong here: early generators were easy to spot (extra fingers, melted text, waxy skin), and those tells are fading fast. Current models spell short words correctly and can keep the same character consistent across a series of pictures. And the economics are pure Lesson 2: train once for millions, then serve images for fractions of a cent each.",
+      },
+      {
+        type: "map",
+        text: "Image generation is a three-way fight on the map. The labs — OpenAI's image tools inside ChatGPT, Google's inside Gemini — bundle it into the chatbot you already use. The specialist is Midjourney, the artists' favorite, selling taste and style. And Adobe's Firefly sells the third thing: safety — trained on licensed images, so a business can put the output in an ad without legal fear. Same technology, three different bets: convenience, craft, and liability.",
+      },
+      { type: "part", title: "Hearing and speaking: the voice pipeline", minutes: 6 },
+      {
+        type: "p",
+        text: "A voice conversation with AI is usually three specialists in a trench coat. First, **speech recognition** transcribes your voice into text. The language model — Lessons 1 through 3, unchanged — reads the text and composes an answer. Then text-to-speech turns that answer back into a spoken voice. You experience one person who hears you. Underneath, it's a relay race.",
+      },
+      {
+        type: "term",
+        term: "Speech recognition",
+        definition:
+          "Software that converts spoken words into text — the ears of every voice assistant. Modern systems transcribe dozens of languages at close to human accuracy, which quietly made meetings, lectures, and voicemails searchable text.",
+      },
+      {
+        type: "p",
+        text: "The ears got good first. OpenAI's Whisper, released in 2022 and given away free, transcribes speech in nearly a hundred languages well enough that it's now buried inside thousands of products you'll never know use it. The voice half caught up after: synthetic voices that breathe, pause, laugh, and stress the right word — and that can be cloned from a short recording of a real person. Remember the cloning. The next part won't let you forget it.",
+      },
+      {
+        type: "p",
+        text: "Why does voice mode feel so different from typing? Speed and tone. A conversation dies if each reply takes three seconds, so the whole loop — hear, think, speak — has to close in well under one. The newest models skip the relay and process audio directly, which is why they can hear impatience in your voice and answer in a whisper. It's also the most expensive way to talk to a model: the meter from Lesson 2 runs hot the whole time you're chatting.",
+      },
+      {
+        type: "map",
+        text: "Voice has its own specialists on the map — ElevenLabs is the name to know, selling synthetic and cloned voices to audiobook publishers, game studios, and call centers — while the labs fold voice into their flagship chatbots. The money story is the telephone: millions of jobs answering phones sit exactly where this technology is aimed, which makes voice one of the clearest “AI does a human task end-to-end” stories on the entire web — and a preview of Lesson 5.",
+      },
+      { type: "part", title: "Video: the hardest sense — and the trust problem", minutes: 6 },
+      {
+        type: "p",
+        text: "Video is every sense at once, plus time: pictures that change, sound that matches, motion that should obey physics. Understanding it is hard; generating it is the hardest trick in this lesson. Today's generators — OpenAI's Sora, Google's Veo, Runway's models — produce striking clips, but they are seconds long, they cost enormous compute per second, and the same character may not survive a cut. A feature film is out of reach. A product ad, a storyboard, a background shot — those are already here.",
+      },
+      {
+        type: "p",
+        text: "Now put the whole lesson together and look at the shadow. Systems that can read any face in a crowd. Voices clonable from seconds of audio. People who never existed, saying things that never happened, in video that looks like news footage. Each sense in this lesson has a forgery twin.",
+      },
+      {
+        type: "term",
+        term: "Deepfake",
+        definition:
+          "AI-generated or AI-altered media — a face, a voice, an entire video — made to look like a real person said or did something they never did. The word covers everything from harmless movie effects to fraud and election sabotage.",
+      },
+      {
+        type: "p",
+        text: "The defenses exist, and all of them are partial: provenance tags attached to media when it's created (the C2PA “content credentials” standard), watermarks, detection software, and the oldest tool of all — checking the claim through a channel you already trust. Adopt the working rule now, because it will hold for the rest of your life: realism is no longer evidence. A video is a claim, not a proof.",
+      },
+      {
+        type: "map",
+        text: "On the map, this cuts in both directions at once. The generators — Runway, OpenAI, Google — sell the capability in the Models and Apps layers. A smaller set of companies sells detection and provenance to banks, newsrooms, and platforms that need to know what's real. It's an arms race the labs themselves help fund: a convincing fake of their own CEO is their problem too.",
+      },
+      {
+        type: "p",
+        text: "You now have the complete machine: trained on data at industrial scale (Lesson 2), steered by your words (Lesson 3), with eyes and ears of its own (this lesson). One step remains before the finale — the step that changes its job description entirely. What happens when the model stops merely answering, and starts doing things on its own? That's Lesson 5: agents.",
+      },
+      { type: "part", title: "Check yourself", minutes: 0 },
+      {
+        type: "quiz",
+        question: "You show a chatbot a photo of your fridge and ask what you could cook. How is it “seeing” the photo?",
+        options: [
+          "An employee at the company looks at it and types a description",
+          "The image is converted into numbers and processed in the same context window as your words, so the model can reason about both together",
+          "It searches the web for a matching photo and reads that photo's caption",
+          "It can only read the photo's file name and date",
+        ],
+        answer: 1,
+        explanation:
+          "Multimodal models turn images into tokens — numbers — and put them on the same desk as your text. That's why you can ask follow-up questions about a picture in plain words, and why a big photo eats into the context window like a long document.",
+      },
+      {
+        type: "quiz",
+        question: "How does a diffusion model create an image from your description?",
+        options: [
+          "It finds the closest existing photo and lightly edits it",
+          "It draws the picture line by line, the way a person sketches",
+          "It starts from random static and gradually removes noise, steered by your words, until a matching picture remains",
+          "It assembles the image from cut-out pieces of its training photos",
+        ],
+        answer: 2,
+        explanation:
+          "Training taught the model what pictures look like as noise is added, step by step — generation runs that film backward. Your prompt steers every pass, which is why style words like “woodcut print” work: the captions in training taught it what those words look like.",
+      },
+      {
+        type: "quiz",
+        question: "When you use a chatbot's voice mode, what's usually happening under the hood?",
+        options: [
+          "Your speech is transcribed to text, the language model answers in text, and a speech synthesizer reads the answer aloud",
+          "The model hears sound exactly the way a person does",
+          "A human actor's recordings of pre-written answers are played back",
+          "Your voice is translated into another language and back",
+        ],
+        answer: 0,
+        explanation:
+          "Most voice modes are a relay: speech recognition in, the language model in the middle, text-to-speech out. The newest models process audio more directly — which is why they can react to your tone — but the three-part chain is still the standard design.",
+      },
+      {
+        type: "quiz",
+        question: "A realistic video appears online showing a CEO announcing a surprise merger. What's the soundest reaction?",
+        options: [
+          "Trust it — video that realistic is still hard to fake",
+          "Trust it if the voice sounds natural and unedited",
+          "Assume it's fake — by now, most online video is generated",
+          "Treat the video as a claim, not proof, and verify it through the company's official channels before believing or sharing it",
+        ],
+        answer: 3,
+        explanation:
+          "Generation has crossed the realism line for short clips and cloned voices, so neither blind trust nor blanket cynicism works. Check the claim where it can actually be confirmed — official filings, the company's own channels, reporting you trust.",
+      },
+    ],
+    nextTitle: "Agents — When AI Stops Answering and Starts Doing",
+  },
 ];
 
 // Key terms from all published lessons, for the course glossary on /learn.
@@ -766,5 +952,35 @@ export const GLOSSARY: { term: string; definition: string; lesson: number }[] = 
     definition:
       "A setting for how adventurous a model's choices are. Low: safe and predictable. High: varied and creative, with more risk of error. Chatbots set it for you.",
     lesson: 3,
+  },
+  {
+    term: "Multimodal",
+    definition:
+      "A model that works with more than one kind of input — text, images, audio — converting them all into numbers it can process together in one context window.",
+    lesson: 4,
+  },
+  {
+    term: "Computer vision",
+    definition:
+      "AI that interprets images and video: labeling what's in a picture, reading text and documents, guiding cars and robots. Joined with a language model, it can answer questions about what it sees.",
+    lesson: 4,
+  },
+  {
+    term: "Diffusion",
+    definition:
+      "The technique behind most AI image generators. The model learns to remove noise from a picture step by step; generation starts from pure static and denoises it, steered by your prompt, until an image remains.",
+    lesson: 4,
+  },
+  {
+    term: "Speech recognition",
+    definition:
+      "Software that converts spoken words into text — the ears of every voice assistant. Modern systems like Whisper transcribe many languages at close to human accuracy.",
+    lesson: 4,
+  },
+  {
+    term: "Deepfake",
+    definition:
+      "AI-generated or AI-altered media — a face, a voice, a whole video — made to look like a real person said or did something they didn't. Realism is no longer evidence of authenticity.",
+    lesson: 4,
   },
 ];
