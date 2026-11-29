@@ -12,7 +12,7 @@ export default function SiteHeader() {
   const navLink = (href: string, label: string) => (
     <Link
       href={href}
-      className={`rounded-lg px-3 py-1.5 text-sm transition ${
+      className={`rounded-lg px-3 py-1.5 text-sm whitespace-nowrap transition ${
         pathname === href
           ? "bg-white/10 font-semibold text-white"
           : "text-slate-300 hover:bg-white/5 hover:text-white"
@@ -23,8 +23,8 @@ export default function SiteHeader() {
   );
 
   return (
-    <header className="relative z-30 flex items-center gap-2 border-b border-white/10 bg-slate-950/90 px-3 py-2.5 backdrop-blur sm:gap-3 sm:px-5">
-      <Link href="/" className="flex items-center gap-2.5">
+    <header className="relative z-30 flex flex-wrap items-center gap-x-2 gap-y-2 border-b border-white/10 bg-slate-950/90 px-3 py-2.5 backdrop-blur sm:flex-nowrap sm:gap-3 sm:px-5">
+      <Link href="/" className="flex shrink-0 items-center gap-2.5">
         <span className="relative flex h-8 w-8 items-center justify-center">
           <span className="absolute inset-0 rounded-full bg-sky-500/25 blur-[6px]" />
           <svg viewBox="0 0 32 32" className="relative h-8 w-8" aria-hidden>
@@ -62,7 +62,7 @@ export default function SiteHeader() {
         </span>
       </Link>
 
-      <nav className="ml-2 flex items-center gap-1 sm:ml-4">
+      <nav className="order-3 flex w-full items-center gap-1 sm:order-none sm:ml-4 sm:w-auto">
         {navLink("/", "The Web")}
         {navLink("/strategies", "Strategies")}
         {navLink("/news", "News")}
@@ -90,7 +90,7 @@ export default function SiteHeader() {
                 await signOut();
                 router.refresh();
               }}
-              className="rounded-lg border border-white/15 px-3 py-1.5 text-sm text-slate-200 transition hover:bg-white/5"
+              className="rounded-lg border border-white/15 px-3 py-1.5 text-sm whitespace-nowrap text-slate-200 transition hover:bg-white/5"
             >
               Sign out
             </button>
@@ -99,13 +99,13 @@ export default function SiteHeader() {
           <>
             <Link
               href="/login"
-              className="rounded-lg px-3 py-1.5 text-sm text-slate-200 transition hover:bg-white/5"
+              className="rounded-lg px-3 py-1.5 text-sm whitespace-nowrap text-slate-200 transition hover:bg-white/5"
             >
               Sign in
             </Link>
             <Link
               href="/signup"
-              className="rounded-lg bg-sky-600 px-3 py-1.5 text-sm font-semibold text-white transition hover:bg-sky-500"
+              className="rounded-lg bg-sky-600 px-3 py-1.5 text-sm font-semibold whitespace-nowrap text-white transition hover:bg-sky-500"
             >
               Create account
             </Link>
