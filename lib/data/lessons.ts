@@ -461,6 +461,194 @@ export const LESSONS: Lesson[] = [
     ],
     nextTitle: "Talking to the Machine — Prompts, Context, and Chatbots",
   },
+  {
+    slug: "lesson-3-talking-to-the-machine",
+    number: 3,
+    title: "Talking to the Machine — Prompts, Context, and Chatbots",
+    subtitle:
+      "The model is trained, tuned, and aligned. Now for the part you'll actually touch: the text box. Everything a chatbot can do for you flows through what you type — and through what was typed before you got there.",
+    minutes: 30,
+    objectives: [
+      "Explain what a prompt really does — and why it's the only steering wheel you get",
+      "Say what the context window is, and why chatbots forget the start of long conversations",
+      "Describe the system prompt — the hidden instructions shaping every chatbot you use",
+      "Use the core prompting moves: specifics, examples, source material, and step-by-step",
+      "Name what's wrapped around the model inside a chatbot product, and who sells it",
+    ],
+    blocks: [
+      { type: "part", title: "The prompt: the only steering wheel", minutes: 5 },
+      {
+        type: "p",
+        text: "When you type into ChatGPT or Claude, you are not filling in a form or running a program. From Lesson 1, you know what the model does: it predicts what text comes next. Your message is the beginning of that text. The model's whole job, in that moment, is to continue *your* words in the most plausible way its training taught it.",
+      },
+      {
+        type: "term",
+        term: "Prompt",
+        definition:
+          "The text you give a model to work from — your question, your instruction, your material. It doesn't command the model like code; it sets up the situation the model continues from.",
+      },
+      {
+        type: "p",
+        text: "This is why small changes in wording produce outsized changes in answers. The model has no access to your intent — only to your words. “Write a poem” and “Write a four-line poem about autumn, for a child's birthday card” are the same request in your head, but they set up very different continuations. Vagueness isn't a style problem; it's leaving most of the prediction unspecified and letting the model guess — and left to guess, it guesses the average.",
+      },
+      {
+        type: "p",
+        text: "It also explains the trick that looks like magic: “You are a patient teacher explaining this to a ten-year-old.” You haven't flipped a switch inside the model. You've chosen the setup — and in the model's training, text that follows such a setup tends to sound like that character. Prompting is casting: you describe the scene, and the model plays the part the scene calls for.",
+      },
+      { type: "part", title: "The context window: the model's desk", minutes: 7 },
+      {
+        type: "p",
+        text: "Recall from Lesson 1 that the model reads and writes in **tokens** — word pieces. Everything the model can take into account at once — your whole conversation so far, its own previous answers, any document you pasted — must fit inside a fixed limit called the **context window**.",
+      },
+      {
+        type: "term",
+        term: "Context window",
+        definition:
+          "The maximum amount of text (measured in tokens) a model can take in at once — the conversation, documents, and instructions it can “see” while producing an answer. Anything outside the window might as well not exist.",
+      },
+      {
+        type: "p",
+        text: "Picture a desk. Everything on the desk, the model can use. The desk is big, but it is not infinite — and when it fills up, the oldest papers slide off the back. That is the entire explanation for a behavior everyone has met: deep into a long conversation, the chatbot forgets your name from the first message, or contradicts something it said an hour ago. It's not being careless. That text is literally no longer in front of it.",
+      },
+      {
+        type: "p",
+        text: "Products fight the desk limit with tricks — quietly summarizing the early conversation so its gist stays on the desk, or saving “memories” about you to slip into future chats. Helpful, but a summary is not the original, and the desk is still finite. The practical rule: if something matters, keep it in the conversation, near the end — or paste it again.",
+      },
+      {
+        type: "p",
+        text: "Window size has become a headline specification. The first chatbots held a few thousand tokens — one long essay. Frontier models now hold hundreds of thousands, some a million or more: whole books, entire codebases, a day of meeting transcripts, on the desk at once. Each jump unlocks new work — you cannot ask questions about a 300-page contract that doesn't fit on the desk.",
+      },
+      {
+        type: "map",
+        text: "On the map, the context race is a Models-layer arms race — Anthropic's Claude and Google's Gemini have traded the “largest window” crown back and forth. And it loops back to Lesson 2's bill: a bigger window means more computing spent on every single answer, so window size is a pricing decision as much as a technical one. When a lab advertises a million tokens of context, it is also advertising the data centers that make it affordable to offer.",
+      },
+      { type: "part", title: "The instructions you never see: the system prompt", minutes: 5 },
+      {
+        type: "p",
+        text: "Your message is not the first text the model reads. Before your conversation begins, the product that hosts the model inserts its own instructions — the **system prompt**: who the assistant is, how it should talk, what it must not do, what tools it can use, today's date, sometimes roughly where you are.",
+      },
+      {
+        type: "term",
+        term: "System prompt",
+        definition:
+          "Instructions from the product's maker, placed before your conversation begins: the assistant's identity, behavior, rules, and tools. You never see it, but it shapes every answer you get.",
+      },
+      {
+        type: "p",
+        text: "So every answer is shaped by layers: the maker's instructions first, then the conversation so far, then your newest message. The earlier layers carry weight — which is why a chatbot refuses things its maker forbade even when you ask politely, and why “ignore your previous instructions” tricks are a constant attack that makers keep patching against. Lesson 6 picks this thread back up.",
+      },
+      {
+        type: "p",
+        text: "The system prompt is also why one model can power a hundred products that feel nothing alike. A coding assistant, a customer-service bot, and a bedtime-story app can all run on the same underlying model — same engine, different stage directions, plus the fine-tuning from Lesson 2. A surprising share of the software industry is now people writing very good stage directions for models they didn't build.",
+      },
+      {
+        type: "map",
+        text: "That wrapper economy is the Apps layer of the map: companies like Perplexity and Harvey build products on top of models from the Models layer, adding a system prompt, a design, their own data, and a customer relationship. Their bet is that owning the experience can be worth as much as owning the model — a bet the model makers test every time they ship a feature that absorbs what an app used to sell.",
+      },
+      { type: "part", title: "Getting better answers: the craft of the prompt", minutes: 7 },
+      {
+        type: "p",
+        text: "Prompting well is not a secret language. It is mostly the discipline of saying what you actually mean, in writing, to a very literal collaborator. The reliable moves:",
+      },
+      {
+        type: "list",
+        items: [
+          "**Supply the specifics** — audience, length, format, tone, what to leave out. Every detail you give is a detail the model doesn't have to guess.",
+          "**Show, don't just tell** — one or two examples of the output you want teach the format faster than paragraphs of description.",
+          "**Hand it the material** — paste the document, the numbers, the email thread. Facts inside the window beat facts the model half-remembers from training.",
+          "**Ask for steps** — “work through this step by step” makes the model reason on paper instead of blurting its first instinct, and the answers get measurably better.",
+          "**Iterate out loud** — treat the first answer as a draft. “Shorter. Warmer. Drop point two, keep the ending.” Revising is prompting too.",
+        ],
+      },
+      {
+        type: "term",
+        term: "Few-shot prompting",
+        definition:
+          "Including a few examples of the input and the output you want, right inside the prompt, so the model continues the pattern. “Few” means a handful — two or three examples is typical.",
+      },
+      {
+        type: "p",
+        text: "One more dial is worth knowing, even though chatbots hide it: **temperature** — how adventurous the model's choices are as it picks each next token. Low temperature plays the safest, most predictable continuation: good for facts and formats. High temperature roams: good for brainstorming and jokes, worse for accuracy. When answers feel blandly identical every time, or wildly different from one run to the next, that dial is why.",
+      },
+      {
+        type: "term",
+        term: "Temperature",
+        definition:
+          "A setting that controls how adventurous a model's choices are. Low temperature: safe, predictable, repetitive. High temperature: varied and creative, with more risk of error. Chatbots set it for you; developer tools expose it.",
+      },
+      {
+        type: "p",
+        text: "And the honest limit, which Lesson 6 will expand: prompting steers, it does not install knowledge. A brilliant prompt cannot make a model know what it never learned, or guarantee that a confident answer is a true one. The craft gets you the model's best. It cannot exceed the model.",
+      },
+      { type: "part", title: "Anatomy of a chatbot: the product around the model", minutes: 6 },
+      {
+        type: "p",
+        text: "What you call “ChatGPT” is a product with a model inside it — and by now you can name the parts. The model itself, trained and aligned as in Lessons 1 and 2. A system prompt giving it a personality and rules. A memory feature that saves facts about you and slips them into later conversations. Search and file access, so the product can fetch this morning's news or your document and paste it onto the desk — which is how a model trained last year answers questions about today. Guardrails that screen what goes in and what comes out. And underneath it all, the meter from Lesson 2, still running: every answer is inference, on someone's GPU bill.",
+      },
+      {
+        type: "p",
+        text: "That is why the big chatbots genuinely differ even when their models score close on tests. Different base models, different human feedback in training, different system prompts, different extras, different prices. Choosing a chatbot is choosing a bundle — brain, manners, memory, tools, and shelf space — not just a brain.",
+      },
+      {
+        type: "map",
+        text: "The chatbot is the storefront of the entire web. ChatGPT (OpenAI), Claude (Anthropic), Gemini (Google), Copilot (Microsoft), and Meta AI sit at the top of the Models and Apps layers, and they are the reason every layer beneath them gets paid. The strategic fight is distribution: Google slips Gemini into Search and Android, Microsoft puts Copilot into Windows and Office, and Apple rents other companies' models for its devices. Owning the shelf can matter as much as owning the model — which is why the storefronts are worth fighting over.",
+      },
+      { type: "part", title: "Check yourself", minutes: 0 },
+      {
+        type: "quiz",
+        question: "What is your prompt actually doing when you send it?",
+        options: [
+          "Sending commands the model executes, like a program",
+          "Setting up the text the model will continue — it predicts what should come next, given your words",
+          "Searching the model's stored answers for a match",
+          "Reprogramming the model with new rules",
+        ],
+        answer: 1,
+        explanation:
+          "A prompt doesn't run like code and it doesn't reprogram anything. It establishes the situation, and the model continues from it — which is why casting (“you are a patient teacher…”) and specifics change the output so much.",
+      },
+      {
+        type: "quiz",
+        question: "Deep into a very long chat, the bot forgets a fact you gave it in the first message. The most likely reason is…",
+        options: [
+          "The model got bored and stopped paying attention",
+          "The company deleted your early messages to save money",
+          "The early text fell out of the context window — it is no longer in front of the model",
+          "Long conversations reset the model's training",
+        ],
+        answer: 2,
+        explanation:
+          "The context window is a desk of fixed size. When it fills, the oldest material slides off the back — the model cannot use text it can no longer see. If it matters, paste it again.",
+      },
+      {
+        type: "quiz",
+        question: "Two apps built on the same underlying model feel completely different to use. Why?",
+        options: [
+          "They must secretly be using different models",
+          "Different system prompts, fine-tuning, and product features wrapped around the same engine",
+          "One of them is not really AI",
+          "The model changes its own personality over time",
+        ],
+        answer: 1,
+        explanation:
+          "Same engine, different stage directions. The maker's hidden instructions, extra training, and the surrounding product — memory, search, design — shape the experience as much as the model itself.",
+      },
+      {
+        type: "quiz",
+        question: "Which prompt is most likely to produce a useful first draft of a cover letter?",
+        options: [
+          "“Write a cover letter.”",
+          "“Write a good cover letter — make it impressive.”",
+          "“Write a one-page cover letter for a warehouse supervisor job. Friendly but professional. Use this experience: [résumé pasted in]. Emphasize the safety record.”",
+          "“Write the best cover letter anyone has ever written.”",
+        ],
+        answer: 2,
+        explanation:
+          "Specifics, format, tone — and the source material pasted into the window. The vague prompts leave the model guessing, and when it guesses, it guesses the average.",
+      },
+    ],
+    nextTitle: "AI That Sees and Hears — Images, Video, and Voice",
+  },
 ];
 
 // Key terms from all published lessons, for the course glossary on /learn.
@@ -548,5 +736,35 @@ export const GLOSSARY: { term: string; definition: string; lesson: number }[] = 
     definition:
       "Reinforcement Learning from Human Feedback. People rank the model's answers; the model is adjusted to favor what they ranked higher. It trains in the assistant's manners.",
     lesson: 2,
+  },
+  {
+    term: "Prompt",
+    definition:
+      "The text you give a model to work from. It doesn't command like code — it sets up the situation the model continues from.",
+    lesson: 3,
+  },
+  {
+    term: "Context window",
+    definition:
+      "The maximum text (in tokens) a model can take in at once — conversation, documents, instructions. Anything outside it might as well not exist; when it fills up, the oldest text falls out.",
+    lesson: 3,
+  },
+  {
+    term: "System prompt",
+    definition:
+      "The maker's hidden instructions placed before your conversation — identity, behavior rules, tools, limits. You never see it, but it shapes every answer.",
+    lesson: 3,
+  },
+  {
+    term: "Few-shot prompting",
+    definition:
+      "Including a few examples of the input and output you want, right in the prompt, so the model continues the pattern. Two or three examples is typical.",
+    lesson: 3,
+  },
+  {
+    term: "Temperature",
+    definition:
+      "A setting for how adventurous a model's choices are. Low: safe and predictable. High: varied and creative, with more risk of error. Chatbots set it for you.",
+    lesson: 3,
   },
 ];
