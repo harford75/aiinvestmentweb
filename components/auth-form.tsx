@@ -51,8 +51,10 @@ export default function AuthForm({ mode }: { mode: "login" | "signup" }) {
     setBusy(false);
   };
 
+  // text-base (16px) on mobile: iOS Safari auto-zooms into any input under
+  // 16px on focus and stays zoomed, which made the page look cut off.
   const inputCls =
-    "w-full rounded-lg border border-white/10 bg-slate-900 px-3.5 py-2.5 text-sm text-slate-100 placeholder:text-slate-600 focus:border-sky-500/60 focus:outline-none";
+    "w-full rounded-lg border border-white/10 bg-slate-900 px-3.5 py-2.5 text-base text-slate-100 placeholder:text-slate-600 focus:border-sky-500/60 focus:outline-none sm:text-sm";
   const labelCls =
     "mb-1.5 block text-[11px] font-semibold tracking-wider text-slate-500 uppercase";
 
