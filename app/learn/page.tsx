@@ -26,6 +26,19 @@ export default function LearnPage() {
         <p className="mt-2 text-sm leading-relaxed text-slate-500">
           Every lesson is free for everyone — no account, no sign-in.
         </p>
+        <Link
+          href="/what-ai-can-do-for-you"
+          className="mt-6 block rounded-xl border border-emerald-400/25 bg-emerald-400/[0.06] p-5 transition hover:border-emerald-300/40 hover:bg-emerald-400/[0.08]"
+        >
+          <p className="text-sm font-semibold text-emerald-200">
+            What AI Can Do For You →
+          </p>
+          <p className="mt-1 text-sm leading-relaxed text-slate-400">
+            The practical companion to this course — the everyday jobs AI
+            can do today, from writing and research to images, video, and
+            code, and the actual websites that do each one.
+          </p>
+        </Link>
 
         <section className="mt-8">
           <h2 className="text-sm font-semibold tracking-wider text-sky-300 uppercase">
