@@ -64,6 +64,22 @@ export const AI_USES: AiUseCategory[] = [
         node: "microsoft",
         nodeLabel: "Microsoft",
       },
+      {
+        name: "Grok",
+        url: "https://grok.com",
+        best: "xAI's assistant — plugged into X for real-time reaction, with strong reasoning and a deliberately looser, less filtered tone.",
+        cost: "Free · paid plans",
+        node: "xai",
+        nodeLabel: "xAI",
+      },
+      {
+        name: "Meta AI",
+        url: "https://www.meta.ai",
+        best: "Meta's free assistant, already inside Facebook, Instagram, and WhatsApp — and at meta.ai. No new app or account needed.",
+        cost: "Free",
+        node: "meta",
+        nodeLabel: "Meta",
+      },
     ],
   },
   {
