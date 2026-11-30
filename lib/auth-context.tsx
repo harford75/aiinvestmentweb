@@ -101,6 +101,21 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           needsConfirmation: false,
         };
       }
+      // Friendly pre-check: usernames are unique in profiles. Catching a
+      // taken name here beats the raw database error the sign-up would
+      // otherwise surface ("Database error saving new user").
+      const { data: taken } = await supabase
+        .from("profiles")
+        .select("id")
+        .eq("username", name)
+        .maybeSingle();
+      if (taken) {
+        return {
+          error:
+            "That username is already taken — please pick a different one.",
+          needsConfirmation: false,
+        };
+      }
       const { data, error } = await supabase.auth.signUp({
         email,
         password,
@@ -112,7 +127,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
               : undefined,
         },
       });
-      if (error) return { error: error.message, needsConfirmation: false };
+      if (error)
+        return {
+          error: error.message.toLowerCase().includes("database error")
+            ? "Something went wrong creating your account — please try again, and if it keeps happening, try a different username."
+            : error.message,
+          needsConfirmation: false,
+        };
       // If a session exists immediately (confirmation disabled), create the
       // profile row now; the DB trigger covers the confirmation flow too.
       if (data.user && data.session) {
