@@ -66,6 +66,7 @@ export default function SiteHeader() {
         {navLink("/", "The Web")}
         {navLink("/strategies", "Strategies")}
         {navLink("/news", "News")}
+        {navLink("/what-ai-can-do-for-you", "AI For You")}
         {navLink("/learn", "Learn AI")}
       </nav>
     </header>
