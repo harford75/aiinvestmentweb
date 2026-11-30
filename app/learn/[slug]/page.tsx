@@ -90,7 +90,7 @@ function Block({ block }: { block: LessonBlock }) {
         <div className="mt-4 rounded-xl border border-sky-400/25 bg-sky-400/[0.06] p-4">
           <p className="text-sm font-semibold text-sky-300">
             On the map{" "}
-            <Link href="/" className="font-normal underline decoration-sky-500/50 underline-offset-2 transition hover:text-sky-200">
+            <Link href={block.node ? `/?node=${block.node}` : "/"} className="font-normal underline decoration-sky-500/50 underline-offset-2 transition hover:text-sky-200">
               open the web →
             </Link>
           </p>
