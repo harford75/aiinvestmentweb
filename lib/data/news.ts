@@ -22,6 +22,96 @@ export interface NewsEdition {
 
 export const NEWS_EDITIONS: NewsEdition[] = [
   {
+    date: "2026-11-30",
+    label: "Monday, November 30, 2026",
+    items: [
+      {
+        headline:
+          "Nvidia and partners Crusoe, Nebius, Highrise AI and SDS AI will deploy more than 200,000 Blackwell and Rubin GPUs across AI factories in Israel through 2030.",
+        web: "Chips (NVDA, NBIS) + Cloud & Data Centers — GPU and networking demand up; a multi-year, gigawatt-scale buildout beyond the US hyperscalers.",
+        source: { name: "Reuters", url: "https://www.reuters.com/world/middle-east/nvidia-says-more-than-200000-gpus-be-deployed-ai-sites-israel-by-2030-2026-11-30/" },
+        date: "Nov 30",
+      },
+      {
+        headline:
+          "Anthropic delayed pretraining its next frontier model by at least six weeks to January for safety work, and OpenAI echoed its call for pacing limits on superintelligence.",
+        web: "Foundation Models (Anthropic ANT, OpenAI) — frontier release pace slows by choice; regulation risk up, near-term compute demand shifts later.",
+        source: { name: "TechCrunch", url: "https://techcrunch.com/2026/11/30/openai-echoes-anthropics-call-to-pace-ai-minus-the-details/" },
+        date: "Nov 30",
+      },
+      {
+        headline:
+          "Nvidia told Dell, Super Micro and other partners to pause AI server shipments to Malaysia, Singapore, Thailand and Indonesia under the new US remote-access licensing rule.",
+        web: "Chips (NVDA, DELL, SMCI) + Cloud & Data Centers — export-control bottleneck tighter; Southeast Asia demand delayed while licensing is worked out.",
+        source: { name: "Wall Street Journal", url: "https://www.wsj.com/tech/nvidia-tells-partners-to-pause-shipments-to-southeast-asia-5b791cb0" },
+        date: "Nov 30",
+      },
+      {
+        headline:
+          "Nvidia expanded its export-control and national security programs, including Fleet Intelligence location verification, ahead of CEO Jensen Huang's congressional testimony this week.",
+        web: "Chips (NVDA) — compliance becomes part of the product; diversion and smuggling scrutiny up for the whole server chain (DELL, SMCI).",
+        source: { name: "Nextgov/FCW", url: "https://www.nextgov.com/artificial-intelligence/2026/11/nvidia-announces-expanded-export-control-and-national-security-programs/417456/" },
+        date: "Nov 30",
+      },
+      {
+        headline:
+          "Memory and storage stocks led the AI rebound: Seagate and Western Digital jumped over 10%, Micron rose about 7%, and CoreWeave and Nebius surged 9% and 7%.",
+        web: "Memory & Storage (MU, STX, WDC, SNDK) + Cloud (CRWV, NBIS) — AI demand is repricing the storage layer, not just GPUs; November still closed down for the Nasdaq.",
+        source: { name: "Investopedia", url: "https://www.investopedia.com/stock-market-today-dow-jones-s-and-p-500-nasdaq-11302026-12288712" },
+        date: "Nov 30",
+      },
+      {
+        headline:
+          "Anthropic shares surged 15.9% to $106.45, closing above $100 for the first time since its November 19 IPO after falling below the $83 offer price last week.",
+        web: "Foundation Models (Anthropic ANT) — the first public frontier lab is now a high-volatility sentiment gauge for the whole web.",
+        source: { name: "New York Post", url: "https://nypost.com/2026/11/30/business/anthropic-jumps-above-100-a-share-for-first-time-since-ipo/" },
+        date: "Nov 30",
+      },
+      {
+        headline:
+          "Amazon is moving ahead with selling Trainium AI chips and systems to outside data centers starting in late 2027, in direct competition with Nvidia and Google.",
+        web: "Chips — custom silicon (AMZN) demand up, NVDA moat pressure up; every Trainium sold externally is one not rented through AWS.",
+        source: { name: "TipRanks", url: "https://www.tipranks.com/news/amazon-gears-up-to-sell-trainium-externally-what-it-means-for-nvidia-and-google" },
+        date: "Nov 30",
+      },
+      {
+        headline:
+          "AWS launched Quick Docs, Quick Sheets and Quick Slides, AI-native office apps where agents edit files alongside people, challenging Microsoft 365 and Google Workspace.",
+        web: "Enterprise AI + Agents (AMZN vs MSFT, GOOGL) — the agent layer moves into everyday office files; previews start in December.",
+        source: { name: "TechCrunch", url: "https://techcrunch.com/2026/11/30/amazon-launches-ai-native-docs-sheets-and-slides-to-challenge-microsoft-and-google/" },
+        date: "Nov 30",
+      },
+      {
+        headline:
+          "Alphabet jumped about 7% to lead the Dow as AI stocks extended their recovery from the November selloff, with Broadcom up over 5%.",
+        web: "Foundation Models + Chips (GOOGL, AVGO) — Gemini momentum plus custom-silicon exposure; hyperscaler sentiment up after a bruising month.",
+        source: { name: "Reuters via Kitco", url: "https://www.kitco.com/news/off-the-wire/2026-11-30/wall-street-climbs-alphabet-and-other-ai-stocks-rebound" },
+        date: "Nov 30",
+      },
+      {
+        headline:
+          "Ibiden approved a ¥171.5 billion ($1.07 billion) expansion of GPU package-substrate capacity at its Ono plant in Gifu, with operations from fiscal 2030.",
+        web: "Chips — Packaging & Substrates bottleneck stays tight; substrate supply for NVDA and INTC GPUs is being sized years ahead.",
+        source: { name: "Morningstar (Dow Jones)", url: "https://www.morningstar.com/news/dow-jones/20261130682/ibiden-plans-107-billion-investment-to-boost-gpu-packaging-materials-capacity" },
+        date: "Nov 30",
+      },
+      {
+        headline:
+          "South Korea's National Growth Fund approved 2.2041 trillion won in financing for Hyundai Motor Group's HMG AI Factory to buy about 20,000 GPUs for its Saemangeum project.",
+        web: "Cloud & Data Centers + Robotics — sovereign-backed GPU demand up; the chips will train autonomous-driving and robotics models for Hyundai and Kia.",
+        source: { name: "Seoul Economic Daily", url: "https://en.sedaily.com/finance/2026/11/29/state-growth-fund-pours-43-trillion-won-into-hyundai-ai" },
+        date: "Nov 29",
+      },
+      {
+        headline:
+          "OpenAI retired Agent Builder and its /v1/prompts endpoint, Anthropic retired Claude Sonnet 4.5 from its API, and Google removed five models from Antigravity, all on November 30.",
+        web: "Foundation Models + Agents (OpenAI, Anthropic, GOOGL) — model churn speeds up; apps built on retired models and endpoints break unless migrated.",
+        source: { name: "GPTOnline", url: "https://gptonline.ai/openai-anthropic-google-retire-ai-tools-november-30/" },
+        date: "Nov 30",
+      },
+    ],
+  },
+  {
     date: "2026-11-29",
     label: "Sunday, November 29, 2026",
     items: [
