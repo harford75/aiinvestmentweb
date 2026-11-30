@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import Quiz from "@/components/quiz";
 import LessonGate from "@/components/lesson-gate";
 import LessonCompleteButton from "@/components/lesson-complete";
+import ScrollMemory from "@/components/scroll-memory";
 import { LESSONS, type LessonBlock } from "@/lib/data/lessons";
 
 export function generateStaticParams() {
@@ -126,7 +127,11 @@ export default async function LessonPage({
   const next = idx < LESSONS.length - 1 ? LESSONS[idx + 1] : null;
 
   return (
-    <div className="min-h-0 flex-1 overflow-y-auto">
+    <div id="lesson-scroll" className="min-h-0 flex-1 overflow-y-auto">
+      <ScrollMemory
+        id="lesson-scroll"
+        storageKey={`aiw:lesson-scroll:${lesson.slug}`}
+      />
       <div className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6">
         <Link
           href="/learn"
