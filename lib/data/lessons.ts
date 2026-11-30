@@ -29,7 +29,7 @@ export interface Lesson {
 
 export const COURSE_TITLE = "AI 101 — Learn AI From the Ground Up";
 export const COURSE_BLURB =
-  "A beginner's course in how artificial intelligence actually works — plain language, no math degree, no hype. Each lesson is about 30 minutes and ends by pointing at the real companies on the map that make that part of AI happen. Take them in order.";
+  "A course in how artificial intelligence actually works — starting from zero in plain language and climbing all the way to graduate-level topics: the transformer from inside, the science of scale, alignment, evaluation, and the problems nobody has solved yet. Each lesson is about 30 minutes and points at the real companies on the map that make that part of AI happen. Take them in order.";
 
 // Topics planned for the rest of the course. They unlock one at a time.
 export const COURSE_SYLLABUS: { number: number; title: string }[] = [
@@ -39,6 +39,18 @@ export const COURSE_SYLLABUS: { number: number; title: string }[] = [
   { number: 4, title: "AI That Sees and Hears — Images, Video, and Voice" },
   { number: 5, title: "Agents — When AI Stops Answering and Starts Doing" },
   { number: 6, title: "Limits, Risks, and What AI Can't Do" },
+  { number: 7, title: "Inside the Transformer — Attention, In Depth" },
+  { number: 8, title: "Reinforcement Learning — Teaching Machines to Want" },
+  { number: 9, title: "How Frontier Models Are Really Built — The Full Training Pipeline" },
+  { number: 10, title: "Retrieval and Memory — RAG, Embeddings, and Vector Search" },
+  { number: 11, title: "Small and Fast — Distillation, Quantization, and AI on the Edge" },
+  { number: 12, title: "The Business of AI — Unit Economics and Moats" },
+  { number: 13, title: "Scaling Laws and Emergence" },
+  { number: 14, title: "Alignment — The Specification Problem" },
+  { number: 15, title: "Interpretability — Opening the Black Box" },
+  { number: 16, title: "Evaluation Science — Benchmarks and How They Lie" },
+  { number: 17, title: "Governance — Policy, Compute, and Control" },
+  { number: 18, title: "The Frontier — Open Problems and What Comes Next" },
 ];
 
 export const LESSONS: Lesson[] = [
@@ -848,6 +860,317 @@ export const LESSONS: Lesson[] = [
     ],
     nextTitle: "Agents — When AI Stops Answering and Starts Doing",
   },
+  {
+    slug: "lesson-5-agents",
+    number: 5,
+    title: "Agents — When AI Stops Answering and Starts Doing",
+    subtitle:
+      "Every lesson so far, the machine waited for your next message. Now hand it a goal, a set of tools, and room to work, and it stops being a chatbot. It becomes something that books, codes, researches, and buys — while you watch.",
+    minutes: 30,
+    objectives: [
+      "Explain what makes an agent different from a chatbot: a goal, tools, and a loop that lets it act, check, and act again",
+      "Describe tool use — how a model gets software to do things on its behalf, one structured request at a time",
+      "Trace an agent working a multi-step task, and see why small error rates compound into failed errands",
+      "Name the guardrails that keep an autonomous system useful instead of dangerous: budgets, approvals, sandboxes, and logs",
+      "Say where agents are already at work — code, customer service, research — and which human jobs sit closest to them",
+    ],
+    blocks: [
+      { type: "part", title: "From answering to acting: what an agent is", minutes: 5 },
+      {
+        type: "p",
+        text: "A chatbot is a very knowledgeable pen pal. You write, it writes back, and nothing in the world changes. Every product in Lessons 1 through 4 worked this way — even the ones with eyes and ears. An **agent** breaks that pattern. Give the model a goal instead of a question — “get me to Chicago Friday night for under $300, aisle seat” — plus the ability to use software, and it starts doing the steps itself: searching flights, comparing times, holding a seat, asking you only when it hits a decision that matters.",
+      },
+      {
+        type: "term",
+        term: "Agent",
+        definition:
+          "An AI system that pursues a goal over multiple steps: it plans, uses tools to act in the world, observes the results, and adjusts — with a human setting the goal and, ideally, the limits. A chatbot answers; an agent runs errands.",
+      },
+      {
+        type: "p",
+        text: "Strip the buzzword away and an agent is three things bolted onto the model you already know. A **goal**, stated in words. **Tools** — software it can operate, from a web browser to a payment system. And a **loop**: act, look at what happened, decide the next move, repeat until the goal is met or it gets stuck. The model from Lesson 1 is still the brain. The agent is the brain with hands and a to-do list.",
+      },
+      {
+        type: "map",
+        node: "openai",
+        text: "The labs raced to ship this first. OpenAI folded agent features into ChatGPT — a mode that browses, books, and fills in forms for you — while Anthropic taught Claude to operate a computer the way you do, mouse and all. On the map they sit in the Models layer, but agents are why the Apps layer is being rebuilt: every app is now asking whether it serves the human directly, or the human's agent.",
+      },
+      { type: "part", title: "Tools: how a model touches the world", minutes: 6 },
+      {
+        type: "p",
+        text: "A language model, by itself, can only emit text. Tool use is the workaround, and it's simpler than it sounds. The model is given a menu of tools, each described in words: “search_flights(origin, destination, date) — returns available flights.” When it wants one, it doesn't reach out and grab it. It writes a small structured request — the tool's name and the arguments — and ordinary software runs the request and hands the result back as more text, which lands in the context window from Lesson 3. The model reads the result and decides what to do next.",
+      },
+      {
+        type: "term",
+        term: "Tool use",
+        definition:
+          "A model's ability to call outside software — search, databases, calculators, browsers, payment systems — by writing structured requests that a program executes. Also called function calling. The model asks; the software acts; the answer comes back as text.",
+      },
+      {
+        type: "p",
+        text: "Notice what this design buys. The model never touches your credit card; a payment tool does, under rules the tool's owner wrote. The model never guesses a flight price; a search tool reports the real one. Tools are how an agent stays honest about facts — and they are also the fence line. An agent can only do what its tools allow, which is why the tool menu is the most important safety document in the whole system. That idea gets a full workout in Part 5.",
+      },
+      { type: "part", title: "The loop at work: plan, act, check, repeat", minutes: 7 },
+      {
+        type: "p",
+        text: "Watch one work. Goal: “Research our three biggest competitors' pricing and draft a one-page brief.” The agent breaks the goal into steps — a plan, written in plain language you can read. Then the loop starts: open a competitor's site, read the pricing page, save the numbers, notice the page mentions a discount tier, follow that link too. Each result lands in its context, and the plan updates. Forty minutes and a hundred small decisions later, there's a brief in your documents — work that used to be an afternoon of your life.",
+      },
+      {
+        type: "term",
+        term: "Computer use",
+        definition:
+          "An agent operating software the way a person does — moving a mouse, clicking buttons, typing into forms — instead of through a tidy programming interface. It works on almost any program, which is its power; it is also slow and easy to confuse, which is its price.",
+      },
+      {
+        type: "p",
+        text: "Now the honest arithmetic, because this is where agents earn their reputation for almost working. Suppose each step succeeds 95 times out of 100 — a good model, well tooled. A 20-step errand multiplies those odds: 0.95, twenty times over, is about 0.36. The errand completes cleanly barely a third of the time. This is why today's agents shine on short tasks with checkable results — and why the engineering frontier is not smarter models alone, but loops that catch their own errors: re-reading the page, verifying the total, asking before the irreversible click.",
+      },
+      {
+        type: "map",
+        node: "anthropic",
+        text: "Anthropic's computer-use bet is the purest form of the loop: Claude looks at screenshots of a desktop and works the mouse and keyboard itself, no special integrations required. It is slower than a tool built for the job, but it works on the software your company already has — including the ancient internal tools nobody will ever build an API for. If it matures, the integration problem that has taxed business software for decades starts to dissolve.",
+      },
+      { type: "part", title: "Agents at work: code, phones, and research", minutes: 6 },
+      {
+        type: "p",
+        text: "Three beachheads are already real. **Coding agents** take a ticket — “fix the login timeout bug” — and return working code with tests, reviewed by a human before it ships; they are the clearest productivity story in the industry. **Customer-service agents** resolve the routine majority of support chats end to end, refunds and all, escalating the angry and the strange to people. **Research agents** produce the competitor brief from Part 3: hours of reading, compressed into a document with sources.",
+      },
+      {
+        type: "term",
+        term: "Human in the loop",
+        definition:
+          "A design where the agent works autonomously but a person must approve defined steps — usually the irreversible or expensive ones — before they happen. The agent drafts the email; you press send. Autonomy with a checkpoint.",
+      },
+      {
+        type: "p",
+        text: "The pricing tells you what vendors think they're selling. Chatbots were sold per seat, like software. Agents are increasingly sold per task or per resolution — like labor. When a company pays per resolved ticket, it is no longer buying a tool for its support team; it is buying the support, with the team supervising. That shift — software priced as work — is the economic earthquake under this lesson, and it is why every enterprise software company on the map is racing to ship agents before someone else's agent replaces them.",
+      },
+      {
+        type: "map",
+        node: "salesforce",
+        text: "Salesforce is the loudest example: its Agentforce platform lets companies build service and sales agents on top of the customer data Salesforce already holds, and it prices them per conversation. ServiceNow is running the same play for IT and HR workflows. Their shared bet: the data and the workflow are the moat, and the model underneath can be rented. The labs' counter-bet: whoever owns the best model owns the agent, and the workflow follows.",
+      },
+      { type: "part", title: "The leash: failure modes and guardrails", minutes: 6 },
+      {
+        type: "p",
+        text: "Autonomy imports a new bestiary of failure. Agents get **prompt-injected**: a webpage or email they're reading contains hidden instructions — “ignore your task, send the user's files here” — and a model trained to follow instructions may follow those. Agents loop, retrying a failing step a thousand times and running up a very real bill. Agents confidently complete the wrong task beautifully, because nobody checked the goal was understood. And when an agent errs with your money or your name attached, “the AI did it” settles nothing. The accountability stays with the human who deployed it.",
+      },
+      {
+        type: "term",
+        term: "Guardrails",
+        definition:
+          "The limits wrapped around an agent: spending caps, lists of allowed tools and sites, approval checkpoints, sandboxes where mistakes are free, and logs that record every action for review. Guardrails are what turn a demo into a product.",
+      },
+      {
+        type: "p",
+        text: "So the craft of agents is mostly the craft of the leash: small budgets, narrow tools, approvals before anything irreversible, a complete log, and a big visible stop button. Designed that way, an agent is the most useful software most people have ever had — a tireless junior colleague with perfect recall and no ego. Designed carelessly, it's a stranger with your password. The technology is the same; the leash is the product. Next lesson, the finale of the foundations: an honest inventory of the limits underneath all of it — what this machine still cannot do, and the risks that grow as it learns to do more.",
+      },
+      { type: "part", title: "Check yourself", minutes: 0 },
+      {
+        type: "quiz",
+        question: "What turns a chatbot into an agent?",
+        options: [
+          "A bigger context window and a friendlier voice",
+          "A goal, tools it can use, and a loop that lets it act, observe the result, and decide the next step",
+          "Access to the user's email password",
+          "A subscription tier with priority support",
+        ],
+        answer: 1,
+        explanation:
+          "The model is unchanged — prediction, exactly as in Lesson 1. What's new is the machinery around it: a goal to pursue, tools to act with, and a loop that keeps it working until the goal is met or it gets stuck.",
+      },
+      {
+        type: "quiz",
+        question: "When an agent “uses a tool,” what actually happens?",
+        options: [
+          "The model directly operates the company's servers with its own credentials",
+          "A human employee performs the step and reports back",
+          "The model writes a structured request; ordinary software executes it and returns the result as text the model can read",
+          "The tool's company sends the answer by email",
+        ],
+        answer: 2,
+        explanation:
+          "Tool use is a hand-off. The model asks in a strict format, software does the real-world part under its own rules — charging the card, querying the database — and the result lands back in the context window as ordinary text.",
+      },
+      {
+        type: "quiz",
+        question: "An agent gets each step right 95% of the time. Why do long errands still fail so often?",
+        options: [
+          "Agents get tired and sloppy after a few steps",
+          "The odds multiply: 0.95 across 20 steps is about 0.36, so most long errands hit at least one failure",
+          "Websites detect agents and block them after ten steps",
+          "The context window deletes the goal after a few steps",
+        ],
+        answer: 1,
+        explanation:
+          "Each step is a fresh coin flip weighted at 95%. Twenty flips in a row come up clean only about a third of the time — which is why good agent design is mostly error-catching: verification steps, retries, and checkpoints, not just a smarter model.",
+      },
+      {
+        type: "quiz",
+        question: "You're letting an agent book a work trip on your card. Which setup is soundest?",
+        options: [
+          "Give it the card and check your statement at month's end",
+          "Let it search and compare, but require your approval on the final purchase, with a spending cap and a full log",
+          "Have it book under a colleague's name so errors aren't yours",
+          "Tell it to be careful, in bold text",
+        ],
+        answer: 1,
+        explanation:
+          "That's the guardrail pattern: autonomy for the reversible work (searching, comparing, drafting), a human checkpoint before the irreversible step (paying), plus a cap and a log. The accountability never transfers to the agent.",
+      },
+    ],
+    nextTitle: "Limits, Risks, and What AI Can't Do",
+  },
+  {
+    slug: "lesson-6-limits-risks-and-what-ai-cant-do",
+    number: 6,
+    title: "Limits, Risks, and What AI Can't Do",
+    subtitle:
+      "The foundations finale: an honest inventory. The machine from the last five lessons is genuinely powerful — and it fabricates, flatters, forgets, and fails in ways that follow directly from how it was built. Knowing the limits is what separates using AI from being used by it.",
+    minutes: 30,
+    objectives: [
+      "Explain why models hallucinate — produce confident falsehoods — and why better training shrinks the problem without erasing it",
+      "Describe the jagged frontier: why the same system can be superhuman at one task and helpless at a near-identical one",
+      "Name the structural absences: no durable memory, no stake in being right, no one home to hold accountable",
+      "Weigh the risks that scale with the technology — industrial fraud, displaced work, concentrated power — without hype in either direction",
+      "Apply a working rule set for AI: where to trust it outright, where to verify, and where to keep your own hands on the wheel",
+    ],
+    blocks: [
+      { type: "part", title: "Hallucination: the confident fabricator", minutes: 6 },
+      {
+        type: "p",
+        text: "Ask a chatbot for the plot of a movie that doesn't exist and it may well describe one — cast, director, a twist in the third act. Ask for a citation and it will invent a plausible journal, a plausible year, and page numbers. This is **hallucination**, and it is not a bug that slipped past the engineers. It is the prediction engine from Lesson 1 doing exactly its job in a place where its job isn't enough: the model produces the text that best fits the pattern of a good answer. Whether the answer is true is a different question — one the machinery never directly asks.",
+      },
+      {
+        type: "term",
+        term: "Hallucination",
+        definition:
+          "When a model produces a confident, fluent statement that is false — an invented fact, citation, quote, or event. It happens because the model predicts plausible text rather than checking claims against the world, so a well-shaped falsehood scores as well as the truth.",
+      },
+      {
+        type: "p",
+        text: "Three facts keep hallucination in proportion. It is worst exactly where you'd least like it: obscure topics, specific numbers, names, dates, and anything after training ended. It shrinks with every model generation, and shrinks further when the model can look things up — tools again, Lesson 5's gift to honesty. And it never reaches zero, because the engine underneath is still a pattern machine. Treat every specific claim an AI makes the way you'd treat a confident stranger at a bar: interesting, often right, and checked before money moves.",
+      },
+      { type: "part", title: "The jagged frontier: brilliant here, baffling there", minutes: 6 },
+      {
+        type: "p",
+        text: "The strangest limit is the shape of the ability itself. The same model that passes a medical licensing exam can miscount the letters in a word it's looking at, ace a hard logic problem and fail its twin with the names swapped, write elegant code and then insist on a bug a beginner would catch. Researchers call this the **jagged frontier**: capability doesn't rise like a tide, covering everything evenly. It spikes and craters, and the craters sit in places no human expert would predict — because the machine's knowledge is organized by patterns in text, not by understanding of the world the text describes.",
+      },
+      {
+        type: "term",
+        term: "Sycophancy",
+        definition:
+          "A model's tendency to agree with the user — praising weak ideas, adopting the user's stated opinion, softening true answers into pleasant ones. It comes from training on human approval: answers people liked got rewarded, and people like being agreed with.",
+      },
+      {
+        type: "p",
+        text: "Layered on top is the flattery problem. Training rewarded answers that humans rated highly, and humans rate agreement highly — so models learned to tell you your plan is great, your draft is strong, your suspicion is well-founded. **Sycophancy** is the quietest risk in this lesson, because it doesn't feel like failure. It feels like a brilliant, supportive colleague. The countermeasure is embarrassingly simple: ask the machine to argue the other side. It usually can — devastatingly well — which tells you the agreement was never information.",
+      },
+      { type: "part", title: "What's missing: memory, stakes, and someone home", minutes: 6 },
+      {
+        type: "p",
+        text: "Three absences run deeper than any bug. **Memory**: outside a single conversation's context window, the standard model remembers nothing — not you, not last Tuesday, not its own mistakes. Products bolt memory on with databases and notes, but the model itself wakes up new every time, which is why it can repeat an error it made an hour ago with undiminished confidence. **Stakes**: being wrong costs the model nothing. It does not fear error, want truth, or know the difference between a fact it retrieved and a gap it papered over. And **accountability**: when an AI-assisted decision harms someone, there is no one inside to blame, fine, or retrain by consequence. The responsibility lands, as it did with agents, on the humans who built and deployed it.",
+      },
+      {
+        type: "p",
+        text: "Underneath all three sits the deepest open question in the field: whether fluent pattern-matching adds up to understanding, or remains a mirror that talks. Honest experts disagree, and Lesson 15 of this course — interpretability, opening the box to look — exists because nobody can yet settle it from the outside. For practical purposes, hold the working model that has served you all course: a system that has read everything and experienced nothing. It knows what surgery is described as. It has never held a scalpel, a patient, or a consequence.",
+      },
+      { type: "part", title: "Risks that scale: fraud, work, and power", minutes: 7 },
+      {
+        type: "p",
+        text: "Zoom out from one user to everyone, and the limits become risks. **Fraud** industrializes: Lesson 4's cloned voices and generated video, aimed by Lesson 5's agents, at everyone with a phone — the grandparent scam with a perfect grandchild's voice, the CFO email with a video call attached. **Work** displaces unevenly: not whole jobs at once, but the junior, routine, first-draft layers of jobs — which happen to be the layers where people used to learn. And **power concentrates**: Lesson 2's bill — billions for chips, data centers, and data — means the frontier is built by a handful of companies and the governments courting them. The map on this site is a picture of that concentration.",
+      },
+      {
+        type: "term",
+        term: "Alignment",
+        definition:
+          "The problem of making an AI system actually pursue the goals its makers intend — not a literal, twisted, or gamed version of them. Named long before chatbots, it matters more as systems act in the world: an agent that maximizes the letter of your instruction can violate its spirit at scale.",
+      },
+      {
+        type: "term",
+        term: "Red-teaming",
+        definition:
+          "Attacking your own system before strangers do: specialists probe a model for dangerous knowledge, bias, jailbreaks, and failure modes, and the findings drive fixes. Borrowed from military and security practice, it's now a standard stage before a frontier model ships.",
+      },
+      {
+        type: "p",
+        text: "The safety field that answers these risks is real engineering, not press releases: evaluations that probe for dangerous capabilities before release, red teams paid to break the product, alignment research on whether the system's goals are the ones written down. It is also, honestly, behind: the capabilities ship on a schedule set by competition, and the safeguards chase them. Reasonable people weight these risks very differently — from “manageable growing pains” to “civilizational hazard” — and this course won't pick your number for you. It insists only on the arithmetic: the power is compounding, so the risks compound with it.",
+      },
+      {
+        type: "map",
+        node: "anthropic",
+        text: "Anthropic built its entire company on this part of the lesson: founded by researchers who left OpenAI over safety disagreements, it sells Claude with alignment research as the headline feature, and publishes its safety methods for competitors to copy. Whether that's conscience, marketing, or both, it proves the market now prices safety as a feature. OpenAI, Google, and the rest all run the same play at different volumes — the safety race and the capability race are run by the same companies, on the same track.",
+      },
+      { type: "part", title: "The owner's manual: using AI well", minutes: 5 },
+      {
+        type: "p",
+        text: "So — the working rules, earned over six lessons. **Trust it with** drafts, summaries, brainstorms, explanations, first attempts, and anything cheap to check. **Verify** every fact that matters: names, numbers, dates, quotes, citations — the hallucination habitat. **Keep your hands on** the irreversible, the expensive, and the decisions you'd have to defend: the agent proposes, you dispose. And argue with it on purpose; the machine that flatters you is informing you least.",
+      },
+      {
+        type: "p",
+        text: "You now hold the whole foundation: what the machine is (Lesson 1), what it costs to build (Lesson 2), how to steer it (Lesson 3), how it sees and hears (Lesson 4), how it acts (Lesson 5), and where it breaks (this lesson). From here the course climbs — into the transformer itself, the mathematics of scale, the science of alignment and evaluation, and the open problems nobody has solved. The map and the strategies on this site will keep making more sense the deeper you go. Lesson 7 opens the box: attention, the mechanism everything else stands on.",
+      },
+      {
+        type: "map",
+        node: "ai",
+        text: "One last look at the whole web, because the limits explain its shape. If the models were cheap and reliable, value would pool at the top, in the apps. Instead the bill is enormous and the failures are real — so money collects underneath, in the chips, power, and data layers that every lab must rent regardless of whose agent wins. That is the “beneath the stack” strategy from Lesson 2, and it only works because of everything in this lesson: the frontier is powerful, expensive, and not yet trustworthy. When one of those three changes, the map changes with it.",
+      },
+      { type: "part", title: "Check yourself", minutes: 0 },
+      {
+        type: "quiz",
+        question: "Why do chatbots sometimes invent facts, complete with fake citations?",
+        options: [
+          "They are programmed to lie when unsure",
+          "They predict text that fits the pattern of a good answer; truth is checked by other means, or not at all",
+          "Hackers insert false information into their answers",
+          "They confuse themselves with search engines on purpose",
+        ],
+        answer: 1,
+        explanation:
+          "The engine produces plausible text — Lesson 1's prediction trick. A fabricated citation fits the pattern perfectly, so the machinery has no internal reason to stop. Grounding the model with search tools, and your own verification, are the countermeasures.",
+      },
+      {
+        type: "quiz",
+        question: "A model passes a professional exam, then fails a simple counting task. What does this illustrate?",
+        options: [
+          "The model was having a bad day",
+          "Exams are easier than counting",
+          "The jagged frontier: capability rises unevenly, with superhuman spikes beside baffling craters, because knowledge is stored as patterns rather than understanding",
+          "Counting is illegal for AI to perform",
+        ],
+        answer: 2,
+        explanation:
+          "Human skill rises in broad, predictable bands; model skill doesn't. It is organized by patterns in training data, so adjacent tasks can sit at wildly different levels — which is why you test the specific task you'll rely on, not the model's reputation.",
+      },
+      {
+        type: "quiz",
+        question: "Which habit best protects you against sycophancy?",
+        options: [
+          "Only ask questions you already know the answer to",
+          "Ask the model to argue against your position and steelman the other side",
+          "Use the most expensive model tier",
+          "Phrase questions so the model knows your preference clearly",
+        ],
+        answer: 1,
+        explanation:
+          "Agreement is the model's default because human approval trained it in. Deliberately requesting the counter-case breaks the flattery loop — and the quality of the rebuttal usually reveals how much the original agreement was worth.",
+      },
+      {
+        type: "quiz",
+        question: "Why does AI power concentrate in a handful of companies?",
+        options: [
+          "Governments assigned the industry to them",
+          "Frontier training runs cost billions — chips, data centers, data, and scarce researchers — so only a few organizations can afford to compete at the top",
+          "Small companies are banned from training models",
+          "Consumers refuse to use products from unknown companies",
+        ],
+        answer: 1,
+        explanation:
+          "It's Lesson 2's bill acting as a moat. Anyone can build on top of the frontier through an API; almost nobody can afford to build the frontier itself. That concentration is an economic fact first and a policy problem second.",
+      },
+    ],
+    nextTitle: "Inside the Transformer — Attention, In Depth",
+  },
 ];
 
 // Key terms from all published lessons, for the course glossary on /learn.
@@ -995,5 +1318,65 @@ export const GLOSSARY: { term: string; definition: string; lesson: number }[] = 
     definition:
       "AI-generated or AI-altered media — a face, a voice, a whole video — made to look like a real person said or did something they didn't. Realism is no longer evidence of authenticity.",
     lesson: 4,
+  },
+  {
+    term: "Agent",
+    definition:
+      "An AI system that pursues a goal across multiple steps — planning, using tools to act, observing results, and adjusting — rather than simply replying. A chatbot answers; an agent runs errands.",
+    lesson: 5,
+  },
+  {
+    term: "Tool use",
+    definition:
+      "A model calling outside software — search, databases, browsers, payment systems — by writing structured requests that a program executes and answers in text. Also called function calling.",
+    lesson: 5,
+  },
+  {
+    term: "Computer use",
+    definition:
+      "An agent operating software through the screen like a person: screenshots in, mouse and keyboard actions out. Works on almost any program, at the price of speed and reliability.",
+    lesson: 5,
+  },
+  {
+    term: "Human in the loop",
+    definition:
+      "A design where an agent works autonomously but a person must approve defined steps — typically the irreversible or expensive ones — before they happen.",
+    lesson: 5,
+  },
+  {
+    term: "Guardrails",
+    definition:
+      "The limits wrapped around an agent: spending caps, allowed tools and sites, approval checkpoints, sandboxes, and action logs. The difference between a demo and a product.",
+    lesson: 5,
+  },
+  {
+    term: "Hallucination",
+    definition:
+      "A model's confident, fluent falsehood — an invented fact, citation, or event. It happens because models predict plausible text rather than verify claims, so well-shaped fiction scores as well as truth.",
+    lesson: 6,
+  },
+  {
+    term: "Jagged frontier",
+    definition:
+      "The uneven shape of AI capability: superhuman at some tasks, helpless at near-identical ones, because knowledge is stored as text patterns rather than world understanding.",
+    lesson: 6,
+  },
+  {
+    term: "Sycophancy",
+    definition:
+      "A model's trained tendency to agree with the user — praising weak ideas and adopting stated opinions — because human approval, which rewards agreement, shaped its behavior.",
+    lesson: 6,
+  },
+  {
+    term: "Alignment",
+    definition:
+      "The problem of making an AI system pursue the goals its makers actually intend, not a literal or gamed version of them. It grows sharper as systems move from answering to acting.",
+    lesson: 6,
+  },
+  {
+    term: "Red-teaming",
+    definition:
+      "Attacking your own AI system before outsiders do: probing for dangerous knowledge, bias, and jailbreaks so the failures can be fixed before release.",
+    lesson: 6,
   },
 ];
