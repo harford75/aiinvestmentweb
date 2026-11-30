@@ -1,14 +1,8 @@
-import type { Metadata } from "next";
-import AuthForm from "@/components/auth-form";
+import { redirect } from "next/navigation";
 
-export const metadata: Metadata = {
-  title: "Sign in — AI Investment Web",
-};
-
+// Accounts were removed Nov 29, 2026 — the whole site, including every
+// AI 101 lesson, is open to everyone with no sign-in. Old links to the
+// login page land on the course home instead of a dead form.
 export default function LoginPage() {
-  return (
-    <div className="min-h-0 flex-1 overflow-y-auto">
-      <AuthForm mode="login" />
-    </div>
-  );
+  redirect("/learn");
 }
