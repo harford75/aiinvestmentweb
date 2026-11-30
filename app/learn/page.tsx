@@ -21,7 +21,7 @@ export default function LearnPage() {
           {COURSE_BLURB}
         </p>
         <p className="mt-2 text-sm leading-relaxed text-slate-500">
-          New lessons are added one at a time — finish one, ask for the next.
+          New lessons keep coming — the course climbs from the first principles of Lesson 1 to graduate-level topics by Lesson 18.
         </p>
         <p className="mt-2 text-sm leading-relaxed text-slate-500">
           Every lesson is free for everyone — no account, no sign-in.
