@@ -1350,12 +1350,6 @@ export const GLOSSARY: { term: string; definition: string; lesson: number }[] = 
     lesson: 5,
   },
   {
-    term: "Hallucination",
-    definition:
-      "A model's confident, fluent falsehood — an invented fact, citation, or event. It happens because models predict plausible text rather than verify claims, so well-shaped fiction scores as well as truth.",
-    lesson: 6,
-  },
-  {
     term: "Jagged frontier",
     definition:
       "The uneven shape of AI capability: superhuman at some tasks, helpless at near-identical ones, because knowledge is stored as text patterns rather than world understanding.",
