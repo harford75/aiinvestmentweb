@@ -1,13 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
-import { useAuth } from "@/lib/auth-context";
+import { usePathname } from "next/navigation";
 
+// No accounts on this site (removed Nov 29, 2026): everything, including
+// every AI 101 lesson, is open to everyone. The header is just the
+// wordmark and the four sections.
 export default function SiteHeader() {
-  const { ready, configured, user, username, signOut } = useAuth();
   const pathname = usePathname();
-  const router = useRouter();
 
   const navLink = (href: string, label: string) => (
     <Link
@@ -68,50 +68,6 @@ export default function SiteHeader() {
         {navLink("/news", "News")}
         {navLink("/learn", "Learn AI")}
       </nav>
-
-      <div className="ml-auto flex items-center gap-2">
-        {!ready ? null : !configured ? (
-          <span
-            className="hidden rounded-full border border-white/10 px-3 py-1.5 text-xs text-slate-400 md:block"
-            title="This deployment has no Supabase project connected yet"
-          >
-            Demo mode — data saves in this browser
-          </span>
-        ) : user ? (
-          <>
-            <span className="hidden text-sm text-slate-300 sm:block">
-              <span className="text-slate-500">Signed in as </span>
-              <span className="font-semibold text-white">
-                {username ?? user.email}
-              </span>
-            </span>
-            <button
-              onClick={async () => {
-                await signOut();
-                router.refresh();
-              }}
-              className="rounded-lg border border-white/15 px-2.5 py-1.5 text-[13px] whitespace-nowrap text-slate-200 transition hover:bg-white/5 sm:px-3 sm:text-sm"
-            >
-              Sign out
-            </button>
-          </>
-        ) : (
-          <>
-            <Link
-              href="/login"
-              className="rounded-lg px-2 py-1.5 text-[13px] whitespace-nowrap text-slate-200 transition hover:bg-white/5 sm:px-3 sm:text-sm"
-            >
-              Sign in
-            </Link>
-            <Link
-              href="/signup"
-              className="rounded-lg bg-sky-600 px-2.5 py-1.5 text-[13px] font-semibold whitespace-nowrap text-white transition hover:bg-sky-500 sm:px-3 sm:text-sm"
-            >
-              Create account
-            </Link>
-          </>
-        )}
-      </div>
     </header>
   );
 }
