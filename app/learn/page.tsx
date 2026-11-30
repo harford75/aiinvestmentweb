@@ -24,8 +24,7 @@ export default function LearnPage() {
           New lessons are added one at a time — finish one, ask for the next.
         </p>
         <p className="mt-2 text-sm leading-relaxed text-slate-500">
-          Lessons 1–5 are free for everyone. From Lesson 6 on, you&apos;ll
-          need a free account to keep going — no paywall, just a sign-in.
+          Every lesson is free for everyone — no account, no sign-in.
         </p>
 
         <section className="mt-8">
@@ -46,11 +45,6 @@ export default function LearnPage() {
                   <p className="shrink-0 text-xs text-slate-500">
                     ~{lesson.minutes} minutes
                     <CompletedTag lessonNumber={lesson.number} />
-                    {lesson.number > 5 && (
-                      <span className="ml-2 rounded-full border border-sky-400/30 px-2 py-0.5 text-[10px] font-semibold text-sky-300">
-                        Sign in required
-                      </span>
-                    )}
                   </p>
                 </div>
                 <h3 className="mt-1.5 text-lg font-semibold text-white">
