@@ -22,6 +22,82 @@ export interface NewsEdition {
 
 export const NEWS_EDITIONS: NewsEdition[] = [
   {
+    date: "2026-12-01",
+    label: "Tuesday, December 1, 2026",
+    items: [
+      {
+        headline:
+          "Nvidia unveiled Vera Rubin's fastest-ever ramp — over 1,000 racks a month — plus Foxconn-built DSX POD factories, a Cerebras inference partnership, and the Kyber Galaxy orbital system with SpaceX.",
+        web: "Chips (NVDA, CBRS) + Cloud & Data Centers — GPU, networking and inference demand up; a new orbital compute layer emerges.",
+        source: { name: "NVIDIA Blog", url: "https://blogs.nvidia.com/blog/ian-buck-gtc-dc-26/" },
+        date: "Dec 1",
+      },
+      {
+        headline:
+          "SpaceX plans 4.3 gigawatts of Bloom Energy fuel cells to power its Starbase AI data center in Texas, per a permit filing reported by Bloomberg.",
+        web: "Power (BE, SPCX) + Cloud & Data Centers — speed-to-power demand up; on-site generation becomes a core bottleneck solution.",
+        source: { name: "Reuters", url: "https://www.reuters.com/legal/litigation/bloom-energy-jumps-report-spacex-plans-fuel-cell-deployment-texas-ai-data-center-2026-12-01/" },
+        date: "Dec 1",
+      },
+      {
+        headline:
+          "Hut 8 signed an 18-year, $7.2 billion lease with an unnamed frontier AI lab for about 200 MW, its first in-house AI data center build-out.",
+        web: "Cloud & Data Centers — powered-land demand up; contracted AI lease value across Hut 8's portfolio rises to $35.4 billion.",
+        source: { name: "Hut 8", url: "https://www.hut8.com/news-insights/press-releases/hut-8-signs-18-year-usd7-2-billion-lease-with-a-developer-of-frontier-ai-models-and-launches-its" },
+        date: "Dec 1",
+      },
+      {
+        headline:
+          "Anthropic delayed its next frontier pretraining run by at least six weeks to January and shifted 100+ staff to safety, while OpenAI proposed shared limits on superintelligence.",
+        web: "Foundation Models (Anthropic ANT, OpenAI) — frontier pace slows by choice; regulation risk up, near-term compute demand shifts later.",
+        source: { name: "Inc42", url: "https://inc42.com/buzz/anthropic-openai-propose-guardrails-to-preserve-human-control-over-ai/" },
+        date: "Dec 1",
+      },
+      {
+        headline:
+          "Marvell posted record $3.155 billion revenue, up 52%, with data-center revenue up 75%, and filed to advance its all-stock Lumentum acquisition toward a late-2027 close.",
+        web: "Chips + Networking (MRVL, LITE) — optical interconnect demand up; consolidation tightens the photonics bottleneck.",
+        source: { name: "Business Wire", url: "https://www.businesswire.com/news/home/20261201757612/en/Marvell-Technology-Inc.-Reports-Third-Quarter-of-Fiscal-Year-2027-Financial-Results-and-Provides-Update-on-Lumentum-Transaction" },
+        date: "Dec 1",
+      },
+      {
+        headline:
+          "Anthropic signed a letter of intent to anchor GS Group's 2.4-gigawatt Donghae AI campus in South Korea and may take an equity stake.",
+        web: "Foundation Models (ANT) + Cloud & Data Centers — sovereign-scale compute demand up; the LOI is non-binding, execution risk stays high.",
+        source: { name: "AI Weekly (KED Global)", url: "https://aiweekly.co/alerts/anthropic-signs-loi-to-anchor-gss-24-gw-donghae-ai-campus" },
+        date: "Dec 1",
+      },
+      {
+        headline:
+          "China will require export licenses from December 29 for high-performance legged robots, their joints, and robot training software.",
+        web: "Robotics — export-control bottleneck tighter for Chinese robot supply; humanoid hardware is broadly exempt, software is not.",
+        source: { name: "Fast Company (AP)", url: "https://www.fastcompany.com/91650465/why-china-tightening-export-controls-advanced-robots" },
+        date: "Dec 1",
+      },
+      {
+        headline:
+          "SpaceX's orbital data-center plan could mean about $19 billion a year in chips alone at a 1-gigawatt annual deployment rate, TechCrunch estimated.",
+        web: "SpaceX (SPCX) + Chips (NVDA) — long-dated chip demand up sharply; execution and launch risk very high.",
+        source: { name: "TechCrunch", url: "https://techcrunch.com/2026/12/01/spacex-is-planning-to-launch-19-billion-of-chips-into-space-every-year/" },
+        date: "Dec 1",
+      },
+      {
+        headline:
+          "AI stocks extended their rebound Tuesday: the Nasdaq rose 1.3%, AMD jumped over 8%, and Anthropic climbed 4% to about $111.",
+        web: "Whole web — sentiment up after November's selloff; Chips (NVDA, AMD, MU, MRVL) and neoclouds (CRWV, NBIS) led, volatility risk stays.",
+        source: { name: "Investopedia", url: "https://www.investopedia.com/stock-market-today-dow-jones-s-and-p-500-nasdaq-12012026-12291461" },
+        date: "Dec 1",
+      },
+      {
+        headline:
+          "Anthropic clarified its lattice-cryptography findings cannot currently be exploited in practical attacks, after the shares briefly fell over 4% on the news.",
+        web: "Cybersecurity AI + Foundation Models (ANT) — quantum-risk headlines up, near-term practical risk low; post-quantum migration attention rises.",
+        source: { name: "Associated Press via LA Post", url: "https://www.lapost.com/content/asian-shares-trade-mixed-after-technology-stocks-led-gains-on-wall-street" },
+        date: "Dec 1",
+      },
+    ],
+  },
+  {
     date: "2026-11-30",
     label: "Monday, November 30, 2026",
     items: [
