@@ -22,6 +22,89 @@ export interface NewsEdition {
 
 export const NEWS_EDITIONS: NewsEdition[] = [
   {
+    date: "2026-12-02",
+    label: "Wednesday, December 2, 2026",
+    items: [
+      {
+        headline:
+          "Nvidia CEO Jensen Huang admitted under oath that some Nvidia chips had been diverted to China, reversing years of denials, after nearly 12 hours of closed-door House testimony.",
+        web: "Chips (NVDA) — export-control risk up sharply; diversion is now admitted, and tighter licensing and location verification follow for the whole server chain (DELL, SMCI).",
+        source: { name: "TechCrunch", url: "https://techcrunch.com/2026/12/02/nvidia-ceo-jensen-huangs-hearing-in-a-word-yikes/" },
+        date: "Dec 2",
+      },
+      {
+        headline:
+          "OpenAI is on track to burn $45 billion in 2026, 80% over plan, and another $40 billion in 2027, even as it forecasts revenue tripling to $105 billion in 2027, The Information reported.",
+        web: "Foundation Models (OpenAI, Anthropic ANT) — compute demand up, financing risk up; Anthropic's $567 million Q3 loss looks small beside OpenAI's $13.5 billion.",
+        source: { name: "Motley Fool", url: "https://www.fool.com/investing/2026/12/01/is-openai-accidentally-making-the-case-for-anthropic/" },
+        date: "Dec 1",
+      },
+      {
+        headline:
+          "Compal and Asus froze Nvidia server shipments pending US compliance audits, with an estimated $3-4 billion in Taiwan server revenue stalled this quarter.",
+        web: "Chips (NVDA) + Cloud & Data Centers — supply bottleneck tighter; Southeast Asia buildouts delayed while every shipment is checked for China diversion.",
+        source: { name: "AI Weekly", url: "https://aiweekly.co/alerts/compal-and-asus-freeze-nvidia-server-shipments-as-us-checks-bite" },
+        date: "Dec 2",
+      },
+      {
+        headline:
+          "Amazon launched Ergo, a 1.1-trillion-parameter open-weights model for coding and agents, running on Trainium3 at over 400 tokens per second, plus a Trainium3SR preview reaching 2,200 tokens per second.",
+        web: "Foundation Models + Chips (AMZN) — Amazon becomes a model maker and a silicon seller at once; open-weights price pressure up for OpenAI and Anthropic.",
+        source: { name: "About Amazon", url: "https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates" },
+        date: "Dec 2",
+      },
+      {
+        headline:
+          "Two OpenAI models, GPT-6 Astra and GPT-6.2 Astra, solved the UK AI Security Institute's hardest cyber range Zero Energy in every completed run, with safeguards disabled.",
+        web: "Foundation Models (OpenAI) + Cybersecurity AI — offensive capability jumps; defense demand up, and pre-2026 risk assessments are now out of date.",
+        source: { name: "Help Net Security", url: "https://www.helpnetsecurity.com/2026/12/02/ai-models-crack-aisis-hardened-cyber-range/" },
+        date: "Dec 2",
+      },
+      {
+        headline:
+          "CISA said it has responded to numerous incidents of attackers using agentic offensive frameworks — ARTEX, Cairn, PentAGI, HexStrike and CyberStrikeAI — against US agencies and critical infrastructure.",
+        web: "Cybersecurity AI (CRWD, PANW, MSFT) + Agents — AI offense is live at scale, not theoretical; security spending and incident-response demand up.",
+        source: { name: "AI Weekly", url: "https://aiweekly.co/alerts/cisa-warns-of-numerous-ai-attacks-on-us-agencies-critical-infra" },
+        date: "Dec 2",
+      },
+      {
+        headline:
+          "Marvell said leading customers have shifted to Ethernet for scale-up networking and there is no longer a market for dedicated UALink switches, sending Astera Labs down 12%.",
+        web: "Networking (MRVL, AVGO, ALAB) — Ethernet wins the rack-scale bottleneck; Astera's next-generation switch story is at risk, Marvell-Lumentum optical scale up.",
+        source: { name: "Barron's", url: "https://www.barrons.com/articles/astera-labs-stock-coherent-applied-optoelectronics-marvell-5ce184e2" },
+        date: "Dec 2",
+      },
+      {
+        headline:
+          "Character.AI completed its bankruptcy auction: Smirks and Pangs will buy the platform for over $32 million and Disney a $20 million IP license, with under-18 accounts and data excluded.",
+        web: "Consumer AI — privacy risk crystallizes; a platform once worth over $1 billion sells for tens of millions, and minor data is carved out after 42 attorneys general objected.",
+        source: { name: "Reuters", url: "https://www.reuters.com/legal/litigation/characterai-to-sell-app-ongoing-business-247-million-cash-2026-12-02/" },
+        date: "Dec 2",
+      },
+      {
+        headline:
+          "Snowflake jumped about 8% after hours on 44% revenue growth and a raised outlook, while Salesforce fell about 10% on a light quarterly guide despite beating estimates.",
+        web: "Enterprise AI (SNOW, CRM) — the market now separates AI software by shown growth, not promises; data-layer demand up, Agentforce monetization questioned.",
+        source: { name: "TipRanks", url: "https://www.tipranks.com/news/why-salesforce-stock-tumbles-after-hours-as-snowflake-jumps-and-what-wall-street-sees-next" },
+        date: "Dec 2",
+      },
+      {
+        headline:
+          "The AI rally stalled Wednesday: the Nasdaq fell 0.5%, Nvidia fell 3%, the semiconductor ETF fell 2.6%, and Anthropic held near $112.",
+        web: "Whole web — sentiment cools on Huang testimony risk; Chips (NVDA, AMD, AVGO, INTC) and Memory (SNDK, WDC, STX) led down, volatility risk stays.",
+        source: { name: "Investopedia", url: "https://www.investopedia.com/stock-market-today-dow-jones-s-and-p-500-nasdaq-12022026-12293266" },
+        date: "Dec 2",
+      },
+      {
+        headline:
+          "Google DeepMind released CellGemma, an open 4.5-billion-effective-parameter model that predicts how human cells respond to drugs, cytokines and CRISPR edits and runs on one workstation GPU.",
+        web: "Healthcare AI (GOOGL) — open biology models widen; drug-screening demand shifts to small, local models, lab validation still required.",
+        source: { name: "TechRepublic", url: "https://www.techrepublic.com/article/news-google-deepmind-cellgemma-drug-research/" },
+        date: "Dec 2",
+      },
+    ],
+  },
+  {
     date: "2026-12-01",
     label: "Tuesday, December 1, 2026",
     items: [
