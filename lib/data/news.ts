@@ -22,6 +22,82 @@ export interface NewsEdition {
 
 export const NEWS_EDITIONS: NewsEdition[] = [
   {
+    date: "2026-12-03",
+    label: "Thursday, December 3, 2026",
+    items: [
+      {
+        headline:
+          "Eight rivals — Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle — jointly urged an urgent switch to post-quantum encryption after AI discoveries flagged by the NSA.",
+        web: "Cybersecurity AI (NET, PANW, CRWD) + Foundation Models — security demand up sharply; cybersecurity stocks rallied 10-15% while Bitcoin and crypto stocks sold off.",
+        source: { name: "CNN", url: "https://www.cnn.com/2026/12/03/business/encryption-threat-post-quantum-computing-intl?cid=external-feeds_iluminar_meta" },
+        date: "Dec 3",
+      },
+      {
+        headline:
+          "Nvidia CEO Jensen Huang testified before the Senate Banking Committee as reports traced nearly 400 Nvidia-chip servers to Alice Huang-linked firms in Shanghai via loan collateral filings.",
+        web: "Chips (NVDA) — export-control and governance risk up; Huang testimony keeps diversion, China sales and disclosure at the center of the chip layer.",
+        source: { name: "Barron's", url: "https://www.barrons.com/articles/stock-movers-0e348fdd" },
+        date: "Dec 3",
+      },
+      {
+        headline:
+          "Nvidia AI server suppliers are seeking up to 100% upfront payment as new US export reviews stretch beyond eight weeks and inventories hit multiyear highs.",
+        web: "Chips (NVDA, SMCI, DELL) + Cloud & Data Centers — supply bottleneck tighter and working-capital risk up across the server chain.",
+        source: { name: "TrendForce", url: "https://www.trendforce.com/news/2026/12/03/news-nvidia-ai-server-suppliers-reportedly-seek-up-to-100-upfront-payment-as-export-reviews-stretch-beyond-eight-weeks/" },
+        date: "Dec 3",
+      },
+      {
+        headline:
+          "Google committed $17 billion to a new data center campus in Columbia County, Georgia, with 450 long-term jobs.",
+        web: "Cloud & Data Centers (GOOGL) + Power + Copper — hyperscaler buildout demand up; power and wiring become the constraint, not chips alone.",
+        source: { name: "Google", url: "https://blog.google/innovation-and-ai/infrastructure-and-cloud/global-network/columbia-county-georgia/" },
+        date: "Dec 2",
+      },
+      {
+        headline:
+          "Meta is nearing deals worth tens of billions to rent 375 MW of Google TPU capacity from Blackstone-backed Crux AI, plus a separate Google Cloud capacity deal.",
+        web: "Chips (GOOGL TPUs vs NVDA) + Cloud & Data Centers (META, BX) — custom-silicon demand up; TPU share gains as Meta diversifies beyond GPUs.",
+        source: { name: "TradingView", url: "https://www.tradingview.com/news/stocktwits:0c2f39686094b:0-meta-eyes-massive-google-tpu-capacity-through-crux-ai-and-google-cloud-report/" },
+        date: "Dec 2",
+      },
+      {
+        headline:
+          "Goldman Sachs upgraded Micron to Buy, citing tight DRAM supply through 2027, while IDC sees memory supply constrained until the second half of 2028.",
+        web: "Memory & Storage (MU) — bottleneck tighter for longer; AI server demand sustains HBM and DRAM pricing power.",
+        source: { name: "Barron's", url: "https://www.barrons.com/articles/micron-stock-memory-prices-859441c2" },
+        date: "Dec 3",
+      },
+      {
+        headline:
+          "Salesforce slid on weak guidance and C3.ai plunged about 35% after pulling its outlook, even as Snowflake showed stronger data-layer growth.",
+        web: "Enterprise AI (CRM, AI, SNOW) — market now separates AI software by shown growth; application-layer monetization risk up, data layer steadier.",
+        source: { name: "Motley Fool", url: "http://www.fool.com/coverage/stock-market-today/2026/12/03/stock-market-today-dec-3-wall-street-s-ai-trade-takes-a-turn-as-cybersecurity-stocks-surge-and-nvidia-ceo-faces-congress/" },
+        date: "Dec 3",
+      },
+      {
+        headline:
+          "Anthropic delayed pretraining its next major Claude model to January 2027 to strengthen weight security and alignment, and its shares hit a record.",
+        web: "Foundation Models (ANT, OpenAI) — frontier pace slows by choice; safety-led pacing is being rewarded, near-term compute demand shifts later.",
+        source: { name: "KuCoin", url: "https://www.kucoin.com/blog/why-ai-labs-prioritize-safety-over-speed" },
+        date: "Dec 3",
+      },
+      {
+        headline:
+          "OpenAI agreed to acquire experiment-tracking startup Neptune.ai in a stock deal reported at under $400 million.",
+        web: "Foundation Models (OpenAI) — training-observability demand up; frontier labs are buying the tooling layer to speed research cycles.",
+        source: { name: "AI Weekly", url: "https://aiweekly.co/alerts/openai-buys-ml-ops-startup-neptuneai-in-sub-400m-stock-deal" },
+        date: "Dec 3",
+      },
+      {
+        headline:
+          "BMI warned AI expansion will raise Western critical-mineral security stakes, with US hyperscaler capacity forecast to rise about 273% by 2034 and full import reliance for gallium and indium.",
+        web: "Resources (Copper, Gallium, Germanium, Indium, Tantalum) — bottleneck tighter; concentrated China-linked supply is now a core AI infrastructure risk.",
+        source: { name: "TNGlobal", url: "https://technode.global/2026/12/03/ai-expansion-to-raise-stakes-for-western-mineral-security/" },
+        date: "Dec 3",
+      },
+    ],
+  },
+  {
     date: "2026-12-02",
     label: "Wednesday, December 2, 2026",
     items: [
