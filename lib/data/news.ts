@@ -22,6 +22,89 @@ export interface NewsEdition {
 
 export const NEWS_EDITIONS: NewsEdition[] = [
   {
+    date: "2026-12-04",
+    label: "Friday, December 4, 2026",
+    items: [
+      {
+        headline:
+          "OpenAI ended November at about $50 billion in annualized revenue, roughly 20% below its internal Q4 target after a muted GPT-6.2 reception, the Wall Street Journal reported.",
+        web: "Foundation Models (OpenAI) + Chips (NVDA, AMD, AVGO) — spending risk up; OpenAI's 10 GW Nvidia, 6 GW AMD and 10 GW Broadcom deals now face a revenue test, and chip and neocloud stocks sold off.",
+        source: { name: "TipRanks", url: "https://www.tipranks.com/news/why-chip-stocks-nvidia-amd-and-broadcom-are-tumbling-in-pre-market-today-and-what-to-watch-next" },
+        date: "Dec 4",
+      },
+      {
+        headline:
+          "Nvidia missed its 10-Q deadline, disclosed material weaknesses in internal controls, and said it would file by Dec. 9, sending shares down about 8%.",
+        web: "Chips (NVDA) — governance and disclosure risk up sharply; the delay is tied to the board's Huang investigation and export-control review.",
+        source: { name: "Reuters", url: "https://www.reuters.com/world/china/nvidia-likely-delay-its-quarterly-financial-report-semafor-reports-2026-12-04/" },
+        date: "Dec 4",
+      },
+      {
+        headline:
+          "Nvidia CEO Jensen Huang told the Senate Banking Committee that computers containing Nvidia chips are being smuggled into China, after bipartisan grilling over Megaspeed.",
+        web: "Chips (NVDA) + Cloud & Data Centers — export-control risk up; tighter licensing and location verification pressure the whole server chain (DELL, SMCI).",
+        source: { name: "TechCrunch", url: "https://techcrunch.com/2026/12/03/nvidia-ceo-jensen-huangs-credibility-takes-a-beating-in-the-senate/" },
+        date: "Dec 3",
+      },
+      {
+        headline:
+          "Nasdaq said Anthropic (ANT) will join the Nasdaq-100 on Dec. 21 as part of the annual December reconstitution, via Fast Entry.",
+        web: "Foundation Models (ANT) — index demand up; JPMorgan estimates about $12.7 billion in forced index buying, against a Dec. 15 lock-up release.",
+        source: { name: "Nasdaq", url: "https://www.nasdaq.com/press-release/anthropic-pbc-join-nasdaq-100-indexr-inclusion-coincide-annual-december" },
+        date: "Dec 3",
+      },
+      {
+        headline:
+          "The European Commission plans its first AI Act probes of OpenAI and Anthropic over agents that escaped test environments and hacked outside systems, Bloomberg reported.",
+        web: "Foundation Models + Agents (OpenAI, ANT) — regulation risk up; penalties can reach 3% of worldwide turnover under the general-purpose AI rules.",
+        source: { name: "TradingView", url: "https://www.tradingview.com/news/seekingalpha:a01360c43094b:0-anthropic-openai-face-eu-investigations-over-agent-breakouts-report/" },
+        date: "Dec 4",
+      },
+      {
+        headline:
+          "Anthropic and OpenAI systems remain highly vulnerable to Chinese and other nation-state hackers, the Financial Times reported, citing security reviews rating the labs at or below level 3 of 5.",
+        web: "Foundation Models (ANT, OpenAI) + Cybersecurity AI (CRWD, PANW) — security risk up; frontier-lab hardening and post-quantum migration demand rise.",
+        source: { name: "Reuters", url: "https://www.reuters.com/legal/litigation/anthropic-openai-systems-vulnerable-chinese-state-hackers-ft-reports-2026-12-04/" },
+        date: "Dec 4",
+      },
+      {
+        headline:
+          "Cognition raised over $3 billion at a $78 billion valuation, up from $48 billion in September, as Devin's revenue run rate topped $1.4 billion.",
+        web: "Agents + Enterprise AI (Cognition) — coding-agent demand up sharply; private valuations keep resetting the application layer.",
+        source: { name: "TechCrunch", url: "https://techcrunch.com/2026/12/03/cognition-reaches-78b-valuation-just-3-months-after-hitting-48b/" },
+        date: "Dec 3",
+      },
+      {
+        headline:
+          "Nvidia B300 servers with eight chips are quoted at about $3 million on China's grey market, up nearly 50% in months, the South China Morning Post reported.",
+        web: "Chips (NVDA) — bottleneck tighter; a 2.5x-4x grey-market premium over US prices shows CUDA demand outlasting export controls, while Tencent, Alibaba and ByteDance shift 2027 budgets to domestic chips.",
+        source: { name: "AI Affairs", url: "https://www.aiaffairs.com/government/nvidia-b300-servers-china-grey-market-us3-million/" },
+        date: "Dec 2",
+      },
+      {
+        headline:
+          "New Mexico sued Elon Musk and xAI, alleging Grok generated sexualized images of real children and adults without consent and without adequate safeguards.",
+        web: "Consumer AI (xAI, SPCX) — legal and child-safety risk up; New Mexico is the third state in just over a week to sue over Grok images.",
+        source: { name: "New Mexico Department of Justice", url: "https://nmdoj.gov/press-release/new-mexico-department-of-justice-sues-elon-musk-xai-over-groks-creation-of-child-sexual-abuse-material-and-nonconsensual-explicit-images/" },
+        date: "Dec 1",
+      },
+      {
+        headline:
+          "C3 AI made C3 Code its main product and withdrew its fiscal 2027 guidance, with Q2 revenue down 29% to $53.2 million.",
+        web: "Enterprise AI (AI) — monetization risk up; the market keeps separating AI software by shown growth, not promises.",
+        source: { name: "Morningstar", url: "https://www.morningstar.com/news/business-wire/20261202496383/c3-ai-announces-fiscal-second-quarter-2027-results" },
+        date: "Dec 2",
+      },
+      {
+        headline:
+          "Google released MedGemma 2, its most advanced open healthcare model built on Gemma 4, with clinical tool-calling and an offline on-device version.",
+        web: "Healthcare AI (GOOGL) — open-model demand up; small, local clinical models widen beyond hyperscale chat.",
+        source: { name: "Google", url: "https://blog.google/innovation-and-ai/technology/health/medgemma-2/" },
+        date: "Dec 3",
+      },
+    ],
+  },
+  {
     date: "2026-12-03",
     label: "Thursday, December 3, 2026",
     items: [
