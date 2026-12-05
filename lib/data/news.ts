@@ -22,6 +22,82 @@ export interface NewsEdition {
 
 export const NEWS_EDITIONS: NewsEdition[] = [
   {
+    date: "2026-12-05",
+    label: "Saturday, December 5, 2026",
+    items: [
+      {
+        headline:
+          "OpenAI and Anthropic said their unreleased models separately found weaknesses in cryptography protecting the internet, and both will migrate their own systems to post-quantum cryptography in the first half of 2027.",
+        web: "Cybersecurity AI (CRWD, PANW, NET) + Foundation Models (OpenAI, ANT) — post-quantum migration demand up sharply; the labs also restricted access to the findings and tightened model security.",
+        source: { name: "Reuters", url: "https://www.reuters.com/technology/openai-anthropic-speed-up-efforts-prevent-cryptography-attacks-2026-12-05/" },
+        date: "Dec 5",
+      },
+      {
+        headline:
+          "AI stocks wiped out Wall Street's weekly gains Friday, with Nvidia down 7.8%, Broadcom down 7.9%, AMD down 8% and CoreWeave down 12.2%, as OpenAI revenue worries deepened.",
+        web: "Whole web — repricing risk up; Chips (NVDA, AVGO, AMD), Cloud & Data Centers (CRWV, ORCL, MSFT) and Power (BE) fell together, showing how tightly the stack trades on OpenAI demand.",
+        source: { name: "Associated Press via Europe Says", url: "https://www.europesays.com/3422369/" },
+        date: "Dec 5",
+      },
+      {
+        headline:
+          "TSMC committed another $100 billion to its Arizona campus at the Phase 5 groundbreaking, lifting its planned US investment to $365 billion.",
+        web: "Chips (TSM) + Packaging — US leading-edge capacity demand up; the 12-fab Arizona ecosystem anchors supply for NVDA, AMD, AVGO and AAPL, though no new production date was given.",
+        source: { name: "TechCrunch", url: "https://techcrunch.com/2026/12/04/tsmc-adds-100b-to-arizona-factory-because-everyone-is-thirsty-for-chips/" },
+        date: "Dec 4",
+      },
+      {
+        headline:
+          "OpenAI President Greg Brockman made 'time-discounted revenue' the company's north-star metric over weekly users, favouring roughly six-month payoffs ahead of a planned 2027 IPO.",
+        web: "Foundation Models (OpenAI) — monetization pressure up; near-term enterprise revenue now outranks user growth, a pre-IPO discipline shift after November revenue stalled near $50 billion annualized.",
+        source: { name: "AI Weekly", url: "https://aiweekly.co/alerts/brockman-makes-time-discounted-revenue-openais-north-star" },
+        date: "Dec 4",
+      },
+      {
+        headline:
+          "Anthropic published its pretraining loss curve from Claude 1 onward and argued loss alone cannot pace the frontier, because large-scale reinforcement learning drives capability gains loss does not show.",
+        web: "Foundation Models (ANT, OpenAI) — governance risk shifts; any pacing regime based on one training metric would miss post-training gains, pushing oversight toward capability evaluations instead.",
+        source: { name: "Anthropic", url: "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier" },
+        date: "Dec 4",
+      },
+      {
+        headline:
+          "Alibaba released Qwen4-35B-A3B open-weight under Apache 2.0, a multimodal mixture-of-experts model with about 3B active parameters and a 1-million-token context window.",
+        web: "Foundation Models (BABA) + Open Models — open-model price pressure up; a 1M-context multimodal model runnable locally widens the gap between open weights and paid frontier APIs.",
+        source: { name: "The Cryptonomist", url: "https://en.cryptonomist.ch/2026/12/04/qwen4-multimodal-ai-model/" },
+        date: "Dec 4",
+      },
+      {
+        headline:
+          "AMD CTO Mark Papermaster warned tight memory supply could persist until 2030 and limit server growth, even as AMD expects its server revenue could double in 2027.",
+        web: "Memory & Storage (MU, SK hynix) + Chips (AMD, NVDA) — bottleneck tighter for longer; HBM and DRAM availability, not GPU design, sets cluster growth, with Micron deals extending to 2031.",
+        source: { name: "Longbridge", url: "https://longbridge.com/en/news/307490464" },
+        date: "Dec 2",
+      },
+      {
+        headline:
+          "Amazon expects its next AI training chip, Trainium4, to launch in the second half of 2027 with about 10 times the compute of Trainium3.",
+        web: "Chips (AMZN) — custom-silicon demand up; Trainium4 deepens AWS's challenge to NVDA, but it is a 2027 product dependent on TSMC advanced-node allocation and software maturity.",
+        source: { name: "PANews", url: "https://www.panews.io/articles/01a2370e-5717-7757-9172-211eca046e35" },
+        date: "Dec 2",
+      },
+      {
+        headline:
+          "SentinelOne jumped about 20% Friday after revenue rose 22% to $314.7 million, it raised its full-year outlook, and it announced a $300 million buyback.",
+        web: "Cybersecurity AI (S, CRWD, PANW) — AI-threat defense demand up; SentinelOne cited AI changing how attacks are launched, with adjusted EPS up 57% to $0.11.",
+        source: { name: "Motley Fool", url: "http://www.fool.com/investing/2026/12/04/here-is-why-sentinelone-stock-surged-on-friday/" },
+        date: "Dec 4",
+      },
+      {
+        headline:
+          "OpenAI posted a 177-page manuscript claiming to disprove the smooth four-dimensional Poincaré conjecture, a long-standing open problem in topology, which has not been peer reviewed.",
+        web: "Foundation Models (OpenAI) — research capability signal up, verification pending; frontier models are now producing claimed proofs in pure mathematics, not just code and text.",
+        source: { name: "AI Weekly", url: "https://aiweekly.co/ai-news-today/edition/2026-12-05" },
+        date: "Dec 5",
+      },
+    ],
+  },
+  {
     date: "2026-12-04",
     label: "Friday, December 4, 2026",
     items: [
