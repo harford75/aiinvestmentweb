@@ -22,6 +22,89 @@ export interface NewsEdition {
 
 export const NEWS_EDITIONS: NewsEdition[] = [
   {
+    date: "2026-12-06",
+    label: "Sunday, December 6, 2026",
+    items: [
+      {
+        headline:
+          "Nvidia delayed its 10-Q, disclosed material weaknesses in internal controls tied to senior leaders failing to report relationships, and expects to file by Wednesday.",
+        web: "Chips (NVDA) — governance and disclosure risk up sharply; prior control conclusions and PwC's report can no longer be relied on, though past financial statements were not said to be misstated.",
+        source: { name: "Motley Fool", url: "http://www.fool.com/investing/2026/12/06/nvidia-s-q-10-report-is-late-here-s-what-you-need-to-know/" },
+        date: "Dec 6",
+      },
+      {
+        headline:
+          "OpenAI ended November at about $50 billion in annualized revenue, flat versus September and nearly 20% below its internal target, the Wall Street Journal reported.",
+        web: "Foundation Models (OpenAI) + Chips (NVDA, AVGO, AMD) — demand and financing risk up; Anthropic (ANT) gained share as OpenAI cut its funding target, pressuring the whole compute stack.",
+        source: { name: "Wall Street Journal", url: "https://www.wsj.com/tech/ai/anthropic-ipo-openai-funding-a98add56" },
+        date: "Dec 4",
+      },
+      {
+        headline:
+          "OpenAI and Anthropic said their unreleased models separately found weaknesses in cryptography protecting the internet, and both will migrate to post-quantum cryptography in the first half of 2027.",
+        web: "Foundation Models (OpenAI, ANT) + Cybersecurity AI (CRWD, PANW, NET) — post-quantum migration demand up; flaws do not affect NIST post-quantum standards and are no immediate public threat.",
+        source: { name: "Tech Xplore (AP)", url: "https://techxplore.com/news/2026-12-ai-anthropic-openai-weaknesses-ways.html" },
+        date: "Dec 6",
+      },
+      {
+        headline:
+          "AI stocks surrendered weekly gains Friday on fresh AI doubts and Fed hike expectations, with Nvidia down 7.8% Friday and about 43% below its October record high.",
+        web: "Whole web — repricing risk up; Chips, Cloud & Data Centers and Memory fell together as OpenAI demand and AI buildout financing were questioned ahead of Wednesday's Fed decision.",
+        source: { name: "Morningstar (MarketWatch)", url: "https://www.morningstar.com/news/marketwatch/202612066/stocks-face-two-big-headaches-fresh-ai-doubts-and-the-feds-next-decision-on-interest-rates" },
+        date: "Dec 6",
+      },
+      {
+        headline:
+          "The FBI warned hackers are using AI agents and the ARTEX framework to automate attacks against government and private-sector targets worldwide since at least October, and urged automated defenses.",
+        web: "Cybersecurity AI (CRWD, PANW, MSFT) + Agents — AI offense demand for defense up; the FBI published 102 IP addresses and urged automated credential revocation and isolation.",
+        source: { name: "BleepingComputer", url: "https://www.bleepingcomputer.com/news/security/fbi-urges-automated-defenses-against-ai-powered-cyberattacks/" },
+        date: "Dec 6",
+      },
+      {
+        headline:
+          "China will not clear 600,000 Nvidia H200s sitting in Hong Kong and Nvidia has stopped shipping licensed Hopper chips to China, former White House AI czar David Sacks said.",
+        web: "Chips (NVDA) — China data-center door shut from both sides; Beijing's block hands Huawei a protected home market while Alibaba (BABA) and Baidu (BIDU) build their own chips.",
+        source: { name: "TIKR", url: "https://www.tikr.com/blog/bad-news-for-nvidia-white-house-ai-czar-says-china-wont-let-600000-h200s-in" },
+        date: "Dec 6",
+      },
+      {
+        headline:
+          "TSMC will invest another $100 billion in its US operations at the fifth Arizona fab groundbreaking, lifting planned US investment to $365 billion for 12 fabs plus an R&D center.",
+        web: "Chips (TSM) + Packaging — US leading-edge capacity demand up; Arizona anchors supply for NVDA, AMD, AVGO and AAPL, with the second fab due for volume output in Q3 2027.",
+        source: { name: "SiliconANGLE", url: "https://siliconangle.com/2026/12/04/tsmc-to-invest-another-100b-in-us-chip-infrastructure/" },
+        date: "Dec 4",
+      },
+      {
+        headline:
+          "Nearly 400 servers with Nvidia H100, H200 and Blackwell chips were traced to three Alice Huang-linked firms in Shanghai via Chinese loan collateral filings matched by serial number.",
+        web: "Chips (NVDA, SMCI) — export-control enforcement risk up; collateral records from Super Micro and Gigabyte servers show diversion is documented, not just suspected.",
+        source: { name: "Memeburn (NYT)", url: "https://memeburn.com/alice-huang-nvidia-chips-appeared-in-shanghai/" },
+        date: "Dec 3",
+      },
+      {
+        headline:
+          "Four teams cleared 85% on the private ARC-AGI-2 test for the first time, with Yi-Chia Chen's Fields Model winning the $275,000 Grand Prize at 91.25%.",
+        web: "Foundation Models + Reasoning — capability signal up; open-source, offline solutions jumped from last year's 24.03% winning score, and ARC-AGI-4 is aimed for Q1 2027.",
+        source: { name: "ARC Prize", url: "https://arcprize.org/blog/arc-prize-2026-results-analysis" },
+        date: "Dec 4",
+      },
+      {
+        headline:
+          "Alibaba released Qwen4-35B-A3B open-weight under Apache 2.0, a multimodal model with about 3B active parameters and a native 1-million-token context window.",
+        web: "Foundation Models (BABA) + Open Models — open-model price pressure up; a locally runnable 1M-context multimodal model widens competition with paid frontier APIs.",
+        source: { name: "TechNode", url: "https://technode.com/2026/12/04/alibaba-opens-qwen4-35b-a3b-with-multimodal-input-and-million-token-context/" },
+        date: "Dec 4",
+      },
+      {
+        headline:
+          "China extended its suspension of US-specific export curbs on gallium, germanium, antimony and superhard materials to January 27, 2027, while licensing and the military-use ban stay in force.",
+        web: "Resources (Gallium, Germanium) + Chips — bottleneck stays tight; the two-month reprieve gives time, not certainty, for chip, fiber-optic and defense supply chains.",
+        source: { name: "Wall Street Journal", url: "https://www.wsj.com/economy/trade/china-to-suspend-some-critical-material-export-curbs-to-u-s-until-january-35bc8dca" },
+        date: "Nov 24",
+      },
+    ],
+  },
+  {
     date: "2026-12-05",
     label: "Saturday, December 5, 2026",
     items: [
