@@ -3,7 +3,6 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import SiteHeader from "@/components/site-header";
 import SiteNetwork from "@/components/site-network";
-import { AuthProvider } from "@/lib/auth-context";
 import { Analytics } from "@vercel/analytics/next";
 
 const geistSans = Geist({
@@ -53,10 +52,8 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
       <body className="flex h-dvh flex-col bg-[#05070d] text-slate-100 antialiased">
-        <AuthProvider>
-          <SiteHeader />
-          {children}
-        </AuthProvider>
+        <SiteHeader />
+        {children}
         <SiteNetwork />
         <Analytics />
       </body>
