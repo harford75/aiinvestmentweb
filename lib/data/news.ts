@@ -22,6 +22,89 @@ export interface NewsEdition {
 
 export const NEWS_EDITIONS: NewsEdition[] = [
   {
+    date: "2026-12-07",
+    label: "Monday, December 7, 2026",
+    items: [
+      {
+        headline:
+          "Tesla and SpaceX ended merger talks and dissolved their special committees after failing to agree on valuation and other terms.",
+        web: "SpaceX (SPCX) + Tesla (TSLA) + xAI — consolidation risk off, standalone execution risk back on; the largest-ever merger that would have unified rockets, Starlink, energy and AI is off.",
+        source: { name: "Reuters", url: "https://www.reuters.com/business/autos-transportation/tesla-spacex-end-merger-talks-mapping-musks-vast-business-empire-2026-12-07/" },
+        date: "Dec 7",
+      },
+      {
+        headline:
+          "Nvidia fell 5.7% to $130.87 and dragged AI stocks lower Monday, with the Nasdaq down 1.5% and the S&P 500 down 1% as its delayed 10-Q weighed on the trade.",
+        web: "Chips (NVDA, MU, AVGO) + Whole web — repricing risk up; Nvidia remains the heaviest weight in the AI stack, and Tesla's 10.4% fall amplified the selloff.",
+        source: { name: "Associated Press via Reflector", url: "https://www.reflector.com/news/national/nvidia-and-other-ai-stocks-drag-wall-street-lower-as-tesla-tumbles-10/article_1f58d7b4-dde8-569e-b246-376793c5ccf4.html" },
+        date: "Dec 7",
+      },
+      {
+        headline:
+          "Google, OpenAI and Anthropic have paused AI-powered cryptography research at the NSA's request as the agency weighs curbs, CNBC reported.",
+        web: "Foundation Models (GOOGL, OpenAI, ANT) + Cybersecurity AI — regulation and security risk up; frontier capability is now directly triggering government limits on research direction.",
+        source: { name: "AI Weekly (CNBC)", url: "https://aiweekly.co/ai-news-today/edition/2026-12-07" },
+        date: "Dec 7",
+      },
+      {
+        headline:
+          "OpenAI and Anthropic accelerated their post-quantum encryption migration to the first half of 2027 after unreleased models found weaknesses in widely used cryptography.",
+        web: "Foundation Models (OpenAI, ANT) + Cybersecurity AI (CRWD, PANW, NET) + Quantum (IONQ, RGTI, QBTS) — post-quantum migration demand up; quantum and security stocks rose Monday as chip stocks fell.",
+        source: { name: "The Desk", url: "https://thedesk.net/2026/12/anthropic-openai-cryptography-security-issues-ai-development/" },
+        date: "Dec 7",
+      },
+      {
+        headline:
+          "Nvidia told Dell and Super Micro to halt AI server shipments to Malaysia, Singapore, Thailand and Indonesia under the new US remote-access rule, the Financial Times reported.",
+        web: "Chips (NVDA, DELL, SMCI) + Cloud & Data Centers — export-control bottleneck tighter; Southeast Asia orders are frozen while re-vetting takes eight weeks or longer, and Taiwan is weighing matching curbs.",
+        source: { name: "Unbiased Headlines (FT)", url: "https://unbiasedheadlines.com/article/nvidia-tells-server-partners-to-halt-shipments-to-four-southeast-asian-countries" },
+        date: "Dec 6",
+      },
+      {
+        headline:
+          "OpenAI revenue concerns hit AI stocks again, with Nvidia down 6.6%, AMD down about 6.8%, and CoreWeave, Nebius and IREN down 7.9% to 10.7% in Friday trading reported Monday.",
+        web: "Foundation Models (OpenAI) + Chips (NVDA, AMD, AVGO, INTC) + Cloud & Data Centers (CRWV, NBIS) — demand risk up; the whole buildout still trades on OpenAI meeting its revenue targets.",
+        source: { name: "Invezz", url: "https://incomeinvestinginsider.com/nasdaq-falls-1-as-openai-revenue-concerns-hit-ai-stocks/" },
+        date: "Dec 7",
+      },
+      {
+        headline:
+          "Only 2.9% of US consumers paid for a major generative AI service as of April, with 12-month retention of 20% to 45% across OpenAI, Anthropic, Google and xAI, a Harvard working paper found.",
+        web: "Consumer AI + Foundation Models (OpenAI, ANT, GOOGL, xAI) — monetization risk up; consumer subscriptions are small and churn-prone, pushing the labs toward enterprise and ads.",
+        source: { name: "Dataconomy", url: "https://dataconomy.com/2026/12/07/harvard-finds-only-29-of-americans-pay-for-ai-subscriptions/" },
+        date: "Dec 7",
+      },
+      {
+        headline:
+          "Apple has held internal discussions about building an App Store for AI agents, where downloading an app would also install its companion agent, Bloomberg's Mark Gurman reported.",
+        web: "Agents + Apple (AAPL) — distribution demand up; Apple would preserve its App Store model while opening a new agent layer, with agent integrations reportedly eyed for spring 2027 review.",
+        source: { name: "MacRumors (Bloomberg)", url: "https://www.macrumors.com/2026/12/07/apple-ai-agent-app-store-considered/" },
+        date: "Dec 7",
+      },
+      {
+        headline:
+          "YouTube cut fully AI-generated music from subscription payouts and rolled out singing-voice likeness detection for artists.",
+        web: "Consumer AI + Alphabet (GOOGL) — AI-content monetization risk up; platforms are drawing a paid line between human-made and fully AI-generated work.",
+        source: { name: "BetaNews", url: "https://betanews.com/article/youtube-ai-music-subscription-payouts/" },
+        date: "Dec 4",
+      },
+      {
+        headline:
+          "Anthropic published its pretraining loss curves and argued loss alone cannot pace the frontier, as OpenAI proposed shared thresholds and both labs' loss is falling faster since early 2026.",
+        web: "Foundation Models (ANT, OpenAI) — governance risk shifts; pacing based on one metric would miss reinforcement-learning gains, pushing oversight toward capability evaluations.",
+        source: { name: "The Rundown AI", url: "https://www.therundown.ai/news/anthropic-openai-ai-progress-data" },
+        date: "Dec 7",
+      },
+      {
+        headline:
+          "OpenAI claimed its internal model disproved the smooth four-dimensional Poincaré conjecture, a topology problem open for more than a century, in six preprints not yet peer reviewed.",
+        web: "Foundation Models (OpenAI) + Reasoning — research capability signal up, verification pending; frontier models are producing claimed proofs in pure mathematics, not just code.",
+        source: { name: "The Neuron", url: "https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-7-2026/" },
+        date: "Dec 7",
+      },
+    ],
+  },
+  {
     date: "2026-12-06",
     label: "Sunday, December 6, 2026",
     items: [
