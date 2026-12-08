@@ -22,6 +22,89 @@ export interface NewsEdition {
 
 export const NEWS_EDITIONS: NewsEdition[] = [
   {
+    date: "2026-12-08",
+    label: "Tuesday, December 8, 2026",
+    items: [
+      {
+        headline:
+          "Lawmakers released Nvidia general counsel Tim Teter's transcript showing Nvidia accepted non-public conditions from China to win approval of its 2020 Mellanox acquisition, including keeping Mellanox in Israel.",
+        web: "Chips + Networking (NVDA) — governance and export-control risk up; the Mellanox promise to keep supplying China now collides with US export law, ahead of Jensen Huang's return to Congress this week.",
+        source: { name: "Associated Press via Barchart", url: "https://www.barchart.com/story/news/9174556/nvidia-agreed-to-non-public-conditions-with-china-to-get-key-technology-testimony-shows" },
+        date: "Dec 7",
+      },
+      {
+        headline:
+          "CoreWeave priced a $3 billion stock-and-warrant offering to Jane Street, part of over $9.5 billion in financing it says funds its existing backlog through 2027.",
+        web: "Cloud & Data Centers (CRWV, NBIS) — backlog funding secured, dilution risk up; neocloud growth now depends on equity and customer prepayments, not just debt.",
+        source: { name: "CoreWeave", url: "https://coreweave.com/news/coreweave-advances-financing-strategy-to-fund-existing-backlog-through-2027" },
+        date: "Dec 7",
+      },
+      {
+        headline:
+          "Some Nvidia chip sellers are steering B300 server orders worth about $75 million each to US data centers only, as new export rules raise compliance costs abroad, CNBC reported.",
+        web: "Chips (NVDA, SMCI, DELL) + Cloud & Data Centers — US capacity demand up, overseas bottleneck tighter; sellers are going beyond what the Nov. 19 rule requires.",
+        source: { name: "Ivanets (CNBC)", url: "https://www.ivanets.co/news/nvidia-chip-sellers-favor-us-data-center-deals-as-china-curbs-tighten" },
+        date: "Dec 8",
+      },
+      {
+        headline:
+          "Nvidia may forgo about two million chip orders from Chinese firms, while RTX 5090 black-market prices in China have risen 150% in five months, the Financial Times reported.",
+        web: "Chips (NVDA) — China demand risk up; Beijing's push to domestic chips is lifting Huawei's share as Nvidia's China data-center shipments fell 44% in the first half of 2026.",
+        source: { name: "KuCoin (FT)", url: "https://www.kucoin.com/news/flash/nvidia-may-skip-2m-china-chip-orders-despite-150-price-surge" },
+        date: "Dec 8",
+      },
+      {
+        headline:
+          "Chinese firms use an estimated 60% of Southeast Asia's compute, so the Nov. 19 rule could force over 300 MW of neocloud capacity to find new tenants within 90 days.",
+        web: "Cloud & Data Centers (CRWV, NBIS) + Chips (NVDA, SMCI) — remote-compute loophole closing; capacity rented to Chinese tenants must be licensed or moved by mid-February.",
+        source: { name: "TIKR", url: "https://www.tikr.com/blog/warning-for-nvidia-most-people-missed-the-new-chip-rule-chinese-firms-use-an-estimated-60-of-southeast-asias-compute" },
+        date: "Dec 7",
+      },
+      {
+        headline:
+          "Blue Origin raised over $10 billion in its first outside round at over $140 billion, with Amazon, Nvidia and OpenAI joining to back orbital AI data centers.",
+        web: "Space + Cloud & Data Centers (AMZN, NVDA, SPCX) — orbital compute demand up; Project Sunrise pitches space as an answer to land and power constraints on Earth.",
+        source: { name: "SiliconANGLE", url: "https://siliconangle.com/2026/12/07/jeff-bezos-blue-origin-raises-10b-in-first-outside-funding-round/" },
+        date: "Dec 7",
+      },
+      {
+        headline:
+          "DeepSeek and MiniMax are serving live users on Huawei Ascend 950DT chips, with MiniMax's 2.74-trillion-parameter M4 optimized for Ascend and Alibaba T-Head silicon.",
+        web: "Chips (NVDA vs Huawei, BABA) — domestic-China inference demand up; production inference on Chinese chips is proven, frontier training on them is not yet.",
+        source: { name: "Dataconomy", url: "https://dataconomy.com/2026/12/07/deepseek-and-minimax-deploy-frontier-ai-on-huawei-chips/" },
+        date: "Dec 7",
+      },
+      {
+        headline:
+          "Samsung told the Korea Exchange nothing has been decided on its reported $15 billion Modexus cooling deal, and it will update by Jan. 6, 2027.",
+        web: "Cooling + Cloud & Data Centers (MOD, VRT) — deal uncertainty up; Modexus still jumped Monday, showing how scarce data-center cooling assets have become.",
+        source: { name: "Motley Fool", url: "https://www.fool.com/investing/2026/12/07/why-modexus-solutions-stock-is-soaring-today/" },
+        date: "Dec 7",
+      },
+      {
+        headline:
+          "Anthropic fell about 8% Monday after CEO Dario Amodei said a development pause should only happen under a global, verifiable deal that includes China.",
+        web: "Foundation Models (ANT, OpenAI) — pause risk shifts; Anthropic will not pause unilaterally, so pacing pressure moves to governments and export controls.",
+        source: { name: "Investor's Business Daily", url: "https://www.investors.com/market-trend/stock-market-today/dow-jones-sp500-nasdaq-tesla-spacex-end-merger-talks-nvidia/" },
+        date: "Dec 7",
+      },
+      {
+        headline:
+          "Broadcom reports Wednesday with AI semiconductor revenue guided to $21.7 billion, up 236%, on the same day as the Fed decision and Nvidia's 10-Q deadline.",
+        web: "Chips + Networking (AVGO, GOOGL, META, OpenAI) — custom-silicon demand test; XPU and TPU shipments are now the swing factor for the whole AI trade this week.",
+        source: { name: "Zacks", url: "https://www.zacks.com/stock/news/3041712/avgo-set-to-report-q4-earnings-buy-sell-or-hold-broadcom-stock" },
+        date: "Dec 8",
+      },
+      {
+        headline:
+          "OpenAI, Nvidia, Microsoft and Notion launched Interoperable Context, a coalition to standardize how AI agents share data and task context across products.",
+        web: "Agents (OpenAI, NVDA, MSFT) + Enterprise AI — interoperability demand up; shared MCP and AGENTS.md context could lower switching costs between agent platforms.",
+        source: { name: "OpenSight (Bloomberg)", url: "https://opensight.ch/podcast/news-flash-2026-12-08/" },
+        date: "Dec 8",
+      },
+    ],
+  },
+  {
     date: "2026-12-07",
     label: "Monday, December 7, 2026",
     items: [
