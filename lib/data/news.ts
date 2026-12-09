@@ -22,6 +22,96 @@ export interface NewsEdition {
 
 export const NEWS_EDITIONS: NewsEdition[] = [
   {
+    date: "2026-12-09",
+    label: "Wednesday, December 9, 2026",
+    items: [
+      {
+        headline:
+          "Broadcom beat Q4 estimates with AI semiconductor revenue up 245% to $22.3 billion and raised its fiscal 2027 AI revenue forecast to $125 billion, while disclosing vendor-financing exposure to two frontier labs could grow to about $50 billion.",
+        web: "Chips + Networking (AVGO, NVDA) — custom-silicon demand up, financing risk up; XPUs are taking share from merchant GPUs, but Broadcom is now carrying the labs' buildout risk on its own balance sheet.",
+        source: { name: "TheStreet", url: "https://www.thestreet.com/latest-news/broadcom-inc-avgo-q4-2026-earnings-call-stock-updates" },
+        date: "Dec 9",
+      },
+      {
+        headline:
+          "Nvidia must file its delayed 10-Q by the end of today or lose the shelf registration it uses to raise capital, and AI stocks slid in pre-market trading ahead of the Fed decision, with Nvidia down a sixth straight session.",
+        web: "Chips (NVDA, MU, AVGO) + Whole web — governance and repricing risk up; the filing deadline and the memory-price slide are the two tests hanging over the whole AI trade today.",
+        source: { name: "TradingKey", url: "https://www.tradingkey.com/analysis/stocks/us-stocks/262341597-us-pre-market-spcx-anthropic-nvidia-ai-fomc-lulu-tradingkey" },
+        date: "Dec 9",
+      },
+      {
+        headline:
+          "Anthropic banned Claude from being used to develop new ways to break widely used cryptography, with no exemption for vetted cyber customers, effective December 8.",
+        web: "Foundation Models — Anthropic (ANT) — safety-policy risk up; the ban turns the labs' Dec. 5 cryptography findings into a binding rule, and regulators are now watching whether OpenAI follows.",
+        source: { name: "BrandWagon", url: "https://brandwagonco.com/2026/12/09/ai-this-week-what-b2b-leaders-need-to-know-december-9-2026/" },
+        date: "Dec 9",
+      },
+      {
+        headline:
+          "Nvidia and Emerald AI unveiled Aurora, a 96 MW data center in Manassas, Virginia that can cut its power draw about 20% on command from grid operator PJM by slowing AI workloads instead of switching to backup power.",
+        web: "Chips (NVDA) + Cloud & Data Centers + Power — grid bottleneck easing; if workload throttling works at scale, energy-flexible design becomes a new selling point for AI data centers on strained grids.",
+        source: { name: "IEEE Spectrum", url: "https://spectrum.ieee.org/aurora-energy-flexible-data-center" },
+        date: "Dec 9",
+      },
+      {
+        headline:
+          "SpaceX named Bloom Energy's solid-oxide fuel cells to power its planned $24 billion, 4.3 GW Starbase AI data center in Texas, though the commitment remains nonbinding.",
+        web: "Energy (BE) + Space + Cloud & Data Centers (SPCX) — on-site power demand up; fuel cells that install in months are becoming the workaround for grid connections that take years.",
+        source: { name: "Motley Fool", url: "https://www.fool.com/investing/2026/12/09/spacex-just-named-this-industrial-stock-in-plans-for-a-usd24-billion-ai-data-center/" },
+        date: "Dec 9",
+      },
+      {
+        headline:
+          "OpenAI and Anthropic each published a first 'speedometer' measuring the pace of AI capability growth, but they measure different things and disagree on when to slow down.",
+        web: "Foundation Models — Anthropic (ANT), OpenAI — regulation risk up; rival labs opening their notebooks invites a common yardstick, but no agreed braking threshold exists yet.",
+        source: { name: "Medium", url: "https://medium.com/@haroonchrashid/openai-and-anthropic-just-published-ai-speedometers-but-they-can-t-agree-when-to-brake-1ee71b236856" },
+        date: "Dec 8",
+      },
+      {
+        headline:
+          "Microsoft vice chair Brad Smith urged Congress to pass comprehensive, bipartisan AI safety legislation in the first half of 2027, saying agents now talk to each other in 'neuralese'.",
+        web: "Cloud & Data Centers (MSFT) + Whole web — regulation risk up; the biggest hyperscaler is now asking Washington to write the rules it expects to be judged by.",
+        source: { name: "KimKJ Daily Briefing", url: "https://kimkj.com/en/daily-briefing-en/?mod=document&uid=24649" },
+        date: "Dec 9",
+      },
+      {
+        headline:
+          "Google launched Nano Banana 3, an image model that splits pictures into editable layers with editable text and exports layered SVG, and is bringing it to Search.",
+        web: "Foundation Models (GOOGL) — product demand up; layer-level editing moves image AI from one-shot generation toward real design work inside Google's products.",
+        source: { name: "The Neuron", url: "https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-9-2026/" },
+        date: "Dec 9",
+      },
+      {
+        headline:
+          "The UK AI Security Institute found open-weight Kimi K3.1 Pro matches Anthropic's Claude Mythos 5 across three enterprise cyber ranges, with safeguards disabled.",
+        web: "Chips + Foundation Models — Anthropic (ANT) vs open models — open-model competition up; a Chinese open-weight model matching a closed frontier model on cyber tasks narrows the moat narrative.",
+        source: { name: "KimKJ AI Evening Daily Report", url: "https://kimkj.com/en/ai-board-en/?mod=document&uid=24672" },
+        date: "Dec 9",
+      },
+      {
+        headline:
+          "The European Commission selected 19 new strategic critical raw materials projects outside the EU, covering copper, lithium, rare earths and graphite, needing an estimated €16.6 billion of investment.",
+        web: "Resources (Copper, Lithium) — supply security up; Europe is locking in non-Chinese sources for the metals under data centers, grids and batteries.",
+        source: { name: "Agence Europe", url: "https://agenceurope.eu/en/bulletin/article/13999/9/critical-raw-materials-european-commission-selects-19-new-projects-outside-eu" },
+        date: "Dec 8",
+      },
+      {
+        headline:
+          "OpenAI published its first technical report on ChatGPT's energy and water use: a typical query takes 0.33 watt-hours and 0.002 mL of water at the data center, with average electricity per query down 27% since March.",
+        web: "Cloud & Data Centers (OpenAI) + Power — efficiency up, scrutiny up; hard per-query numbers give the buildout a defensible efficiency story as data-center energy use stays political.",
+        source: { name: "Interesting Engineering", url: "https://interestingengineering.com/ai-robotics/openai-chatgpt-energy-data-center-water-consumption" },
+        date: "Dec 9",
+      },
+      {
+        headline:
+          "South Korea announced KRW 16.4 trillion in support for AI and semiconductor investment, including two AI data centers at KRW 7 trillion each.",
+        web: "Chips (Samsung, SK Hynix) + Cloud & Data Centers — state-backed capacity up; Seoul is funding data-center and power-semiconductor buildout alongside the US and EU pushes.",
+        source: { name: "KimKJ AI Evening Daily Report", url: "https://kimkj.com/en/ai-board-en/?mod=document&uid=24672" },
+        date: "Dec 9",
+      },
+    ],
+  },
+  {
     date: "2026-12-08",
     label: "Tuesday, December 8, 2026",
     items: [
