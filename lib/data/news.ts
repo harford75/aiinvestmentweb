@@ -22,6 +22,89 @@ export interface NewsEdition {
 
 export const NEWS_EDITIONS: NewsEdition[] = [
   {
+    date: "2026-12-10",
+    label: "Thursday, December 10, 2026",
+    items: [
+      {
+        headline:
+          "Nscale halted construction on its $45 billion West Virginia data center for Anthropic, citing a funding crunch, and AI stocks plunged — the S&P 500 fell 2.9%, the Nasdaq 3.0%, Nvidia 5% to a new low for the year, CoreWeave 6% and Nebius 10%.",
+        web: "Cloud & Data Centers (CRWV, NBIS) + Chips (NVDA) — neocloud financing risk up sharply; if the Anthropic buildout stalls, the whole capacity-funding chain is questioned.",
+        source: { name: "TipRanks", url: "https://www.tipranks.com/news/u-s-stocks-plunge-on-concerns-about-the-ai-trade-and-rising-interest-rates" },
+        date: "Dec 10",
+      },
+      {
+        headline:
+          "Nvidia's delayed 10-Q, filed December 9, reported $2.4 billion in China Hopper revenue, a $0.4 billion H200 charge, and said it is not pursuing licenses for an H200 successor in China — and added new risk language that it may have to buy back capacity from neocloud partners that cannot sell it.",
+        web: "Chips (NVDA) + Cloud & Data Centers (CRWV, NBIS) — China demand risk up, buyback risk up; Nvidia is now on the hook for its customers' unsold compute.",
+        source: { name: "VLSI Korea", url: "https://www.vlsi.kr/en/nvidia-10q-h200-24b-factcheck-en/" },
+        date: "Dec 10",
+      },
+      {
+        headline:
+          "DeepSeek is targeting a $250 billion valuation for a Shanghai IPO, aiming to file by February 6, 2027 for a STAR Market debut around mid-2027, Reuters reported.",
+        web: "Foundation Models (DeepSeek) — open-model competition up; a $250B listing would nearly triple its October valuation and put a Chinese frontier lab on public markets.",
+        source: { name: "Fast Company", url: "https://www.fastcompany.com/91656171/deepseek-stock-listing-ipo-date-near-ai-startup-eyes-2027-report" },
+        date: "Dec 10",
+      },
+      {
+        headline:
+          "Broadcom was the AI trade's lone winner, rising on a record-breaking fiscal outlook after its Q4 beat, while chipmakers and neoclouds slid around it.",
+        web: "Chips + Networking (AVGO) — custom-silicon demand up; Broadcom is decoupling from the Nvidia-led selloff on XPU strength.",
+        source: { name: "Morningstar", url: "https://www.morningstar.com/news/dow-jones/202612102557/stock-futures-slide-as-ai-worries-hawkish-fed-drag-on-sentiment" },
+        date: "Dec 10",
+      },
+      {
+        headline:
+          "Google rolled out its Gemini agent for businesses worldwide on December 9, with Claude Opus 5.5 and Sonnet 5.5 available inside it now and OpenAI models in preview next week, plus no-code 'Gemini Minis' for repeatable tasks.",
+        web: "Foundation Models (GOOGL, ANT, OpenAI) + Enterprise AI — agent distribution up; Google is turning Workspace into a multi-model agent platform.",
+        source: { name: "The Neuron", url: "https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-10-2026/" },
+        date: "Dec 10",
+      },
+      {
+        headline:
+          "AWS extended AgentCore payments so AI shopping agents can check out through Stripe, PayPal and Amazon Pay.",
+        web: "Cloud & Data Centers (AMZN) + Agents — agent commerce demand up; checkout is the missing piece for agents that shop on your behalf.",
+        source: { name: "AI.info", url: "https://ai.info/daily/2026-12-10" },
+        date: "Dec 10",
+      },
+      {
+        headline:
+          "Exa, which builds search for AI agents, raised $500 million at a $7 billion valuation, triple its $2.2 billion valuation seven months ago.",
+        web: "Agents + Search (Exa) — agent-infrastructure demand up; retrieval for agents is now a multi-billion-dollar standalone layer.",
+        source: { name: "The Neuron", url: "https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-10-2026/" },
+        date: "Dec 10",
+      },
+      {
+        headline:
+          "The draft FY2027 defense authorization bill includes AI chip export control bills, Congress's latest move to tighten advanced-chip flows.",
+        web: "Chips (NVDA) + Whole web — export-control risk up; the rules that already froze Southeast Asia shipments may now be written into law.",
+        source: { name: "KimKJ Daily Briefing", url: "https://kimkj.com/en/daily-briefing-en/?mod=document&uid=24712" },
+        date: "Dec 10",
+      },
+      {
+        headline:
+          "Ceres emerged from stealth with $65 million to build silicon photonic chips for AI inference.",
+        web: "Chips (Ceres) + Networking — optical-compute demand up; photonics is the next bet on cutting inference power and cost.",
+        source: { name: "AI.info", url: "https://ai.info/daily/2026-12-10" },
+        date: "Dec 10",
+      },
+      {
+        headline:
+          "Meta cut prices on its smallest model, Muse Ember 1.1, by 30% a month after Ember 1.0 launched.",
+        web: "Foundation Models (META) — model price pressure up; frontier-capable small models are getting cheaper fast, squeezing API margins.",
+        source: { name: "Azumo", url: "https://azumo.com/artificial-intelligence/intelligent-developer/ai-intelligence-briefing-december-10-2026" },
+        date: "Dec 10",
+      },
+      {
+        headline:
+          "In a randomized trial published in Nature Medicine, doctors using the RaDaR AI model scored 21.4 percentage points higher on rare-disease diagnosis than those using internet search alone.",
+        web: "Healthcare AI — clinical-AI demand up; a peer-reviewed accuracy gain this large is the kind of evidence hospitals and payers act on.",
+        source: { name: "AI Nextia", url: "https://www.ainextia.com/insights/ai-news-2026-12-10-rare-disease-agentic-payments-misalignment/" },
+        date: "Dec 10",
+      },
+    ],
+  },
+  {
     date: "2026-12-09",
     label: "Wednesday, December 9, 2026",
     items: [
