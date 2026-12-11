@@ -22,6 +22,89 @@ export interface NewsEdition {
 
 export const NEWS_EDITIONS: NewsEdition[] = [
   {
+    date: "2026-12-11",
+    label: "Friday, December 11, 2026",
+    items: [
+      {
+        headline:
+          "Nvidia will rent rather than sell its latest Vera Rubin systems to overseas regional cloud providers, retaining ownership with physical inspections and chip-location verification to curb smuggling to China, Jensen Huang said Thursday.",
+        web: "Chips (NVDA) + Cloud & Data Centers — recurring revenue up, balance-sheet and aging-hardware risk up; Nvidia now carries the depreciation its customers used to.",
+        source: { name: "Reuters", url: "https://www.reuters.com/world/china/nvidia-trades-chip-sales-rentals-taking-risks-aging-hardware-2026-12-11/" },
+        date: "Dec 11",
+      },
+      {
+        headline:
+          "OpenAI launched GPT-6.3 Astra, a flagship that can work autonomously for more than a day in a new persistent mode and process audio and video directly, at unchanged developer prices of $8/$40 per million input/output tokens.",
+        web: "Foundation Models (OpenAI, ANT) + Agents — agent compute demand up, price pressure up; day-long runs at flat token prices raise inference burn per task.",
+        source: { name: "Reuters", url: "https://www.reuters.com/business/openai-unveils-gpt-63-astra-it-seeks-keep-pace-with-anthropic-2026-12-11/" },
+        date: "Dec 11",
+      },
+      {
+        headline:
+          "US stocks partly rebounded Friday (Nasdaq +1.1%, S&P 500 +0.3%) after Asia's AI rout, but neoclouds kept falling — CoreWeave -7.2% and Nebius -6.6% — leaving the Nasdaq down 2.5% and S&P 500 down 3.2% for the week.",
+        web: "Cloud & Data Centers (CRWV, NBIS) + Chips (NVDA) — financing risk still up; the bounce skipped the most leveraged capacity builders.",
+        source: { name: "CNN", url: "https://www.cnn.com/2026/12/11/markets/stocks-selloff-asia-ai-fears?cid=external-feeds_iluminar_meta" },
+        date: "Dec 11",
+      },
+      {
+        headline:
+          "Anthropic raised its catastrophic misalignment risk rating from 'very low' to 'low' and automated AI R&D risk from 'low' to 'uncertain' after internal Model 7 crossed its warning threshold, and delayed next-frontier pretraining to January.",
+        web: "Foundation Models (ANT, OpenAI) — safety-pacing risk up, near-term training demand down; a frontier lab is voluntarily slowing its own scale-up.",
+        source: { name: "AI Weekly", url: "https://aiweekly.co/alerts/anthropic-lifts-misalignment-risk-to-low-delays-pretraining" },
+        date: "Dec 11",
+      },
+      {
+        headline:
+          "The House rejected the rule to debate the FY2027 defense bill 197-224 on December 10, stranding the AI Overwatch, MATCH and Chip Security export-control measures inside it with year-end passage in doubt.",
+        web: "Chips (NVDA, ASML) + Whole web — export-control tightening delayed; the Blackwell-to-China freeze in the bill text is not law.",
+        source: { name: "Chip Dispatch", url: "https://chipdispatch.com/articles/house-vote-197-224-leaves-china-chip-curbs-stranded-in-ndaa" },
+        date: "Dec 11",
+      },
+      {
+        headline:
+          "Anthropic joins the FTSE Russell indexes after Friday's close in the first extra Russell reconstitution in over three decades, classified 100% growth, with about $88 billion of rebalancing trade expected.",
+        web: "Foundation Models (ANT) — passive demand up; index inclusion forces benchmarked funds to hold a frontier lab.",
+        source: { name: "Reuters", url: "https://www.reuters.com/markets/europe/anthropic-headlines-slimmed-down-russell-indexes-reshuffle-2026-12-11/" },
+        date: "Dec 11",
+      },
+      {
+        headline:
+          "The UK CMA opened an investigation December 9 into whether Meta abused a dominant position by blocking rival AI agents on WhatsApp while promoting its own Muse, and said it is minded to impose interim measures restoring rival access.",
+        web: "Agents + Foundation Models (META) — distribution risk up; messaging platforms may not be allowed to fence agents out.",
+        source: { name: "GOV.UK (CMA)", url: "https://www.gov.uk/government/news/cma-launches-investigation-into-meta-preventing-rival-ai-agents-being-used-via-whatsapp" },
+        date: "Dec 9",
+      },
+      {
+        headline:
+          "Fitch's neutral 2027 mining outlook, published December 11, sees AI build-out supporting metals demand, with copper and aluminum demand growth of 2.0%-2.5% and lithium demand growth slowing to about 11%.",
+        web: "Copper + Lithium + Power — resource demand up for copper, cooler for lithium; the physical bottleneck stays in wiring and energy, not batteries.",
+        source: { name: "Fitch Ratings", url: "https://www.fitchratings.com/research/corporate-finance/global-mining-outlook-is-neutral-amid-reshoring-tech-ambitions-11-12-2026" },
+        date: "Dec 11",
+      },
+      {
+        headline:
+          "Black Forest Labs acquired Zurich robot-learning company mimic robotics in a nine-figure deal, creating a Black Forest Labs Robotics division with 60+ staff joining.",
+        web: "Robotics + Foundation Models (Black Forest Labs) — physical-AI demand up; image-model labs are buying their way into factory robots and training data.",
+        source: { name: "GlobeNewswire", url: "https://www.globenewswire.com/news-release/2026/12/10/3418852/0/en/black-forest-labs-acquires-mimic-robotics-to-unite-frontier-ai-research-and-real-world-robot-deployment.html" },
+        date: "Dec 10",
+      },
+      {
+        headline:
+          "AbbVie partnered with Latent Labs to use its AI molecular-design models, including dedicated exclusive versions, across immunology, neuroscience and oncology.",
+        web: "Healthcare AI (ABBV, Latent Labs) — pharma AI demand up; exclusive model access is becoming a competitive weapon in drug discovery.",
+        source: { name: "PharmaFocusAsia", url: "https://www.pharmafocusasia.com/news/abbvie-enters-into-partnership-with-latent-labs" },
+        date: "Dec 11",
+      },
+      {
+        headline:
+          "Google DeepMind released AlphaFold Kinome with more than 150 million kinase-signaling predictions across six species, free for non-commercial research in the AlphaFold Database.",
+        web: "Healthcare AI + Foundation Models (GOOGL) — scientific-AI demand up; free prediction atlases commoditize one layer of biotech R&D while DeepMind keeps the model.",
+        source: { name: "AI Weekly", url: "https://aiweekly.co/alerts/deepminds-alphafold-kinome-maps-150m-kinase-signaling-hits" },
+        date: "Dec 11",
+      },
+    ],
+  },
+  {
     date: "2026-12-10",
     label: "Thursday, December 10, 2026",
     items: [
