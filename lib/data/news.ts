@@ -22,6 +22,89 @@ export interface NewsEdition {
 
 export const NEWS_EDITIONS: NewsEdition[] = [
   {
+    date: "2026-12-12",
+    label: "Saturday, December 12, 2026",
+    items: [
+      {
+        headline:
+          "Huawei said Ascend AI shipments passed 1 million units in 2026, beating its own forecast, and expects tenfold growth over five years, with insufficient supply as its main constraint.",
+        web: "Chips (Huawei vs NVDA) + Foundries/Memory — China domestic compute demand up, supply bottleneck tighter; export curbs are building a parallel chip stack.",
+        source: { name: "Arageek", url: "https://www.arageek.com/en/huawei-says-ascend-ai-chip-shipments-passed-1-million-in-2026" },
+        date: "Dec 12",
+      },
+      {
+        headline:
+          "Commerce officials told CBS News that Jensen Huang's clout with President Trump slowed Nvidia-linked export probes, leaving at least 40 chip-smuggling cases hanging after a strike force was disbanded.",
+        web: "Chips (NVDA) — political/regulatory risk up; enforcement uncertainty now cuts both ways for Nvidia's China exposure.",
+        source: { name: "StockAnalysis (CBS News)", url: "https://stockanalysis.com/news/huang-clout-slowed-nvidia-export-probes/" },
+        date: "Dec 11",
+      },
+      {
+        headline:
+          "Broadcom rallied 8.7% Friday to lead the S&P 500 as AI chip stocks stabilized after Thursday's rout, with Nvidia up about 1.4% as Brent crude fell 6% and the 10-year yield eased to 4.89%.",
+        web: "Chips (AVGO, NVDA) + Cloud & Data Centers — financing pressure eased slightly; cheaper oil and yields help the debt-funded build-out.",
+        source: { name: "Chip Dispatch", url: "https://chipdispatch.com/articles/broadcom-surges-8-7-as-ai-chip-stocks-halt-their-slide" },
+        date: "Dec 12",
+      },
+      {
+        headline:
+          "Samsung agreed December 8 to acquire data-center cooling maker Modexus Solutions, formerly Modine, for about $14.5 billion, its largest overseas deal ever.",
+        web: "Cooling + Cloud & Data Centers (MOD, Samsung) — cooling bottleneck value up; Samsung now spans HBM memory to the chillers outside the data hall.",
+        source: { name: "Milwaukee Journal Sentinel", url: "https://www.jsonline.com/story/money/business/2026/12/08/tech-giant-to-buy-racines-modexus-modine-in-14-billion-deal/93153351007/" },
+        date: "Dec 8",
+      },
+      {
+        headline:
+          "More than 100 cryptographers urged OpenAI and Anthropic in a Friday open letter to give researchers restricted access to frontier models after the labs found cryptography weaknesses and restricted that research.",
+        web: "Foundation Models (OpenAI, ANT) + Cybersecurity — safety-access risk up; post-quantum migration demand up across cloud and security nodes.",
+        source: { name: "Silicon Report", url: "https://www.siliconreport.com/cryptographers-urge-openai-and-anthropic-to-ease-model-limits" },
+        date: "Dec 11",
+      },
+      {
+        headline:
+          "Rogo raised a $400 million Series E at a $3.75 billion valuation after passing $100 million in annual recurring revenue selling AI analysis tools to banks and money managers.",
+        web: "AI Applications / Finance (Rogo) + Foundation Models — enterprise agent demand up; Wall Street workflows are proving paid, recurring AI revenue.",
+        source: { name: "TechCrunch", url: "https://techcrunch.com/2026/12/10/ai-fintech-rogo-hits-3-75b-valuation-8-months-after-its-last-mega-raise/?utm_medium=organic_social&utm_source=TWITTER" },
+        date: "Dec 10",
+      },
+      {
+        headline:
+          "OpenAI will not reveal its Jony Ive consumer hardware device until 2027, pushing back a planned 2026 first look, Fortune reported Friday.",
+        web: "Foundation Models (OpenAI) + Devices (AAPL) — consumer-hardware timeline risk up; the agent-device race stays phone- and speaker-led for another year.",
+        source: { name: "Global Banking & Finance (Reuters)", url: "https://www.globalbankingandfinance.com/openai-reveal-hardware-device-2026-planned-fortune-reports/" },
+        date: "Dec 11",
+      },
+      {
+        headline:
+          "Anthropic co-founder Tom Brown and his wife pledged personal Anthropic shares worth about $2.4 billion to nearly 20 million US children born 2022-2026 through Trump Accounts.",
+        web: "Foundation Models (ANT) — retail/political alignment up; a frontier lab's equity is being seeded directly into household accounts.",
+        source: { name: "TechCrunch", url: "https://techcrunch.com/2026/12/11/anthropic-co-founder-tom-brown-is-giving-kids-a-piece-of-the-ai-boom/" },
+        date: "Dec 11",
+      },
+      {
+        headline:
+          "Cloudflare open-sourced Infire, its Rust LLM inference engine, as a reference implementation, reporting up to about 44% faster prefill and 14% faster decode than SGLang in internal tests.",
+        web: "Cloud & Data Centers (NET, NVDA) + Inference — efficiency up, GPU demand per token down; software is squeezing more from existing H200 fleets.",
+        source: { name: "Tech Report", url: "https://techreport.ngo/ai-ml/open-sourcing-infire-lessons-from-building-an-inference-engine-in-rust/" },
+        date: "Dec 11",
+      },
+      {
+        headline:
+          "Unitree released RobotSkills, an open-source library letting agents such as Claude Code and Codex operate its R1 and G1 robots for tasks from navigation to painting, with no model training.",
+        web: "Robotics (Unitree) + Agents (ANT, OpenAI) — embodied-agent demand up; general models are becoming robot controllers via skill files.",
+        source: { name: "Robrief", url: "https://robrief.com/en/articles/unitree-robotskills-agent-skills-hand-measured-not-trained" },
+        date: "Dec 12",
+      },
+      {
+        headline:
+          "Midjourney made V9 its default image model December 9, adding live previews, Thinking mode, better text rendering and a 4K upscaler, while HD images now cost more GPU time.",
+        web: "AI Applications / Media (Midjourney) + Chips — inference demand up per image; quality gains are being paid for in GPU minutes.",
+        source: { name: "Magai", url: "https://magai.co/midjourney-v9/" },
+        date: "Dec 9",
+      },
+    ],
+  },
+  {
     date: "2026-12-11",
     label: "Friday, December 11, 2026",
     items: [
