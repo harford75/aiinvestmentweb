@@ -22,6 +22,89 @@ export interface NewsEdition {
 
 export const NEWS_EDITIONS: NewsEdition[] = [
   {
+    date: "2026-12-13",
+    label: "Sunday, December 13, 2026",
+    items: [
+      {
+        headline:
+          "OpenAI trailed its fourth-quarter revenue target for its business product by 42% in November, with corporate sales up just 1% month over month after GPT-6.2's weak launch.",
+        web: "Foundation Models (OpenAI, ANT) + Cloud & Data Centers (ORCL, CRWV) — revenue risk up; roughly $750 billion in compute contracts now rests on a faster model-led rebound.",
+        source: { name: "The Wall Street Journal", url: "https://www.wsj.com/tech/ai/openai-financials-show-just-how-much-it-has-riding-on-new-model-launches-e6b6ac98" },
+        date: "Dec 12",
+      },
+      {
+        headline:
+          "Anthropic will join the Nasdaq-100 before the open on December 21 while CoreWeave is removed, just six months after the neocloud was added.",
+        web: "Foundation Models (ANT) + Cloud & Data Centers (CRWV) — index demand up for Anthropic, down for CoreWeave; the market is repricing labs over leveraged GPU landlords.",
+        source: { name: "TradingView (Seeking Alpha)", url: "https://www.tradingview.com/news/seekingalpha:6e1eae398094b:0-anthropic-to-join-nasdaq-100-effective-dec-21-coreweave-to-exit/" },
+        date: "Dec 12",
+      },
+      {
+        headline:
+          "President Trump signed NSPM-19 ordering federal civilian agencies to inventory internet-facing systems within 30 days and assess their cyber risk within 90 days, using AI tools where appropriate.",
+        web: "Cybersecurity + Foundation Models (ANT, OpenAI, MSFT, GOOGL) — government AI-defense demand up; federal deadlines turn model capability into procurement.",
+        source: { name: "The White House", url: "https://www.whitehouse.gov/presidential-actions/2026/12/national-security-presidential-memorandum-nspm-19/" },
+        date: "Dec 11",
+      },
+      {
+        headline:
+          "Rivian spent four years and hundreds of millions of dollars building RAP1, its own AI chip to replace Nvidia in its vehicles and data centers, alongside a $49-a-month hands-free driving system.",
+        web: "Chips (RIVN, NVDA, TSM) + Robotics/Autonomy (TSLA, UBER) — custom-silicon demand up, merchant-GPU dependence down; autonomy margin now hinges on owning the stack.",
+        source: { name: "Die Signal", url: "https://diesignal.com/articles/rivian-s-rap1-chip-four-years-hundreds-of-millions-to-ditch-nvidia" },
+        date: "Dec 13",
+      },
+      {
+        headline:
+          "Anthropic took Claude Duet out of research preview on December 10, opening its proactive work agent to paid plans in more than 150 countries with approved purchases via Link and Shop Pay in the US.",
+        web: "Agents (ANT) + Payments/Commerce (SHOP, Stripe) — agent transaction demand up; models are moving from advice to checkout, with approval and caps as the control layer.",
+        source: { name: "Subscribbl", url: "https://subscribbl.com/blog/what-is-claude-duet" },
+        date: "Dec 11",
+      },
+      {
+        headline:
+          "The bipartisan TRACE Act, introduced December 9, would make platforms like Hugging Face and GitHub collect identity details before covered foreign-linked open models are uploaded or downloaded.",
+        web: "Foundation Models / Open Weights (DeepSeek, META) + Developer Platforms (MSFT/GitHub) — compliance risk up; anonymous distribution of Chinese-derived weights gets harder if it passes.",
+        source: { name: "OpenAgents", url: "https://openagents.org/blog/posts/2026-12-13-open-weight-ai-bills-trace-safe-act" },
+        date: "Dec 13",
+      },
+      {
+        headline:
+          "Former Anthropic and OpenAI safety staff Gavin Weinberg and Jasmine Wang joined Encode to push California's SB 27, which could let the state limit compute for frontier AI research including recursive self-improvement.",
+        web: "Foundation Models (ANT, OpenAI) + Chips/Cloud — regulatory risk up; compute itself, not just model outputs, is becoming the policy lever.",
+        source: { name: "Digital Trends", url: "https://www.digitaltrends.com/computing/ex-openai-and-anthropic-researchers-join-forces-to-push-for-stricter-ai-regulation/" },
+        date: "Dec 13",
+      },
+      {
+        headline:
+          "A Cambridge study mapping 1,950 data-supply relationships found OpenAI, Google and Anthropic share data and labeling suppliers — led by Scale AI and Mercor — far more than chance predicts.",
+        web: "Data Layer (Scale AI, Mercor, Appen) + Foundation Models — concentration risk up; rival labs depend on the same upstream human-data bottleneck.",
+        source: { name: "arXiv", url: "https://arxiv.org/abs/2612.15301" },
+        date: "Dec 9",
+      },
+      {
+        headline:
+          "OpenAI's first per-query resource report put the median ChatGPT or Codex query at 0.33 watt-hours and 0.002 milliliters of onsite water, but the mean at 2.9 watt-hours.",
+        web: "Power + Cooling + Cloud & Data Centers (OpenAI, MSFT, GOOGL, CRWV) — efficiency scrutiny up; heavy agent jobs, not typical queries, drive the energy bill.",
+        source: { name: "OpenAI", url: "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf" },
+        date: "Dec 9",
+      },
+      {
+        headline:
+          "OpenAI published purported machine-checked proofs overlapping several major math conjectures days after an Anthropic mathematician claimed related results without sharing proofs.",
+        web: "Foundation Models (OpenAI, ANT) + AI for Science — capability signal up, verification risk up; frontier value is shifting toward checkable research output.",
+        source: { name: "Scientific American", url: "https://www.scientificamerican.com/article/math-war-erupts-as-openai-undercuts-anthropic-proof-claims/" },
+        date: "Dec 12",
+      },
+      {
+        headline:
+          "TIME named Anthropic CEO Dario Amodei its 2026 Person of the Year, citing his role leading the AI race while warning about its risks.",
+        web: "Foundation Models (ANT) — political and retail attention up; Anthropic is now the public face of both AI upside and AI danger.",
+        source: { name: "PR Newswire (TIME)", url: "https://www.prnewswire.com/news-releases/time-names-the-2026-time-person-of-the-year-dario-amodei-302963449.html" },
+        date: "Dec 10",
+      },
+    ],
+  },
+  {
     date: "2026-12-12",
     label: "Saturday, December 12, 2026",
     items: [
