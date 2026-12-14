@@ -22,6 +22,96 @@ export interface NewsEdition {
 
 export const NEWS_EDITIONS: NewsEdition[] = [
   {
+    date: "2026-12-14",
+    label: "Monday, December 14, 2026",
+    items: [
+      {
+        headline:
+          "Oracle Q2 revenue rose 38% to $22.1 billion as cloud infrastructure jumped 146% to $10.0 billion, with $42 billion in new contracts from Google, Meta and others and its gigawatt-scale Abilene data center finished early — but free cash flow was negative $24.4 billion.",
+        web: "Cloud & Data Centers (ORCL, GOOGL, META) + Foundation Models (OpenAI) — AI demand up, cash-burn risk up; the backlog is converting, at enormous capex cost.",
+        source: { name: "Barron's", url: "https://www.barrons.com/articles/oracle-earnings-stock-price-36439423" },
+        date: "Dec 14",
+      },
+      {
+        headline:
+          "Four senators asked Commerce Secretary Howard Lutnick on Monday to immediately revoke or suspend all export licenses for Nvidia AI chips and systems destined for China and intermediaries in Malaysia, Thailand, Vietnam and Singapore.",
+        web: "Chips (NVDA) + Cloud & Data Centers — export-control risk up sharply; Southeast Asia's remote-compute route to Chinese tenants is now targeted by name.",
+        source: { name: "MarketWatch", url: "https://www.marketwatch.com/story/senators-push-for-an-immediate-halt-of-nvidia-ai-chip-sales-to-china-and-southeast-asia-66c2ec36" },
+        date: "Dec 14",
+      },
+      {
+        headline:
+          "Evercore cut its Nvidia price target to $151 from $184 and Bank of America to $180 from $280 on Monday, warning neocloud financing strains threaten the 5.3 GW of 2028 capacity that could mean $177 billion in Nvidia sales.",
+        web: "Chips (NVDA) + Cloud & Data Centers (CRWV, NBIS) — financing risk up; nearly a fifth of Nvidia's 2028 revenue forecast rests on leveraged capacity builders.",
+        source: { name: "TradingView (Invezz)", url: "https://www.tradingview.com/news/invezz:8e43ef12d094b:0-nvidia-stock-evercore-bofa-cut-pts-as-neocloud-funding-risks-threaten-growth/" },
+        date: "Dec 14",
+      },
+      {
+        headline:
+          "Up to 303 million Anthropic shares become free to sell Tuesday, December 15 in its first post-IPO lockup expiry, with up to 303 million more on January 5 and 353 million on January 19.",
+        web: "Foundation Models (ANT) — share-supply risk up ahead of its December 21 Nasdaq-100 entry; index buying and insider selling now collide within a week.",
+        source: { name: "StockAnalysis (Bloomberg)", url: "https://stockanalysis.com/news/anthropic-falls-ahead-of-lockup-expiry/" },
+        date: "Dec 14",
+      },
+      {
+        headline:
+          "DeepSeek shipped V4.1 Flash 1214 on December 14 with MIT open weights, computer use and parallel tool calls at unchanged prices, claiming Terminal-Bench 4.1 jumped to 61.1 from 39.2.",
+        web: "Foundation Models (DeepSeek vs ANT, OpenAI) + Chips (NVDA, Huawei Ascend) — open-model price pressure up; agent-grade capability is getting cheaper and self-hostable.",
+        source: { name: "DEV Community", url: "https://dev.to/paullovelace/deepseek-v41-flash-1214-is-live-at-the-same-price-terminal-bench-jumps-to-611-3cb9" },
+        date: "Dec 14",
+      },
+      {
+        headline:
+          "Google launched Gemini Agent free on December 14 in the US, Canada, Australia and South Korea, a proactive agent in one continuous thread across its apps, with agentic Gemini Live rolling out worldwide in 70+ languages.",
+        web: "Agents (GOOGL vs META, OpenAI, ANT) — agent distribution and inference demand up; Google is bundling the agent into the apps people already use, free.",
+        source: { name: "MacRumors", url: "https://www.macrumors.com/2026/12/14/gemini-ios-agent/" },
+        date: "Dec 14",
+      },
+      {
+        headline:
+          "OpenAI launched Skydive on December 14, letting ChatGPT see a Mac screen and click, type and navigate apps in real time by voice or text, over 10 times faster than its prior computer use, for Pro and Business Premium users.",
+        web: "Agents (OpenAI) + Devices (AAPL) — computer-use demand up; real-time desktop control turns the agent from chat window into operator.",
+        source: { name: "SiliconANGLE", url: "https://siliconangle.com/2026/12/14/openai-launches-skydive-a-faster-real-time-way-for-chatgpt-to-operate-a-mac/" },
+        date: "Dec 14",
+      },
+      {
+        headline:
+          "South Korea unveiled 'AI for All' on December 14, free government-backed agents from SK Telecom, KT and Kakao on Korean models going live December 15, with about 250 billion won budgeted for 2027 including 170 billion for compute.",
+        web: "Sovereign AI + Foundation Models (OpenAI, GOOGL) + Chips (NVDA) — state AI demand up, foreign-lab share risk up; a whole country is getting a free domestic alternative.",
+        source: { name: "Reuters via KRRO", url: "https://krro.com/2026/12/13/south-korea-to-launch-free-homegrown-ai-service-in-challenge-to-foreign-rivals/" },
+        date: "Dec 14",
+      },
+      {
+        headline:
+          "Unsealed court documents show Meta's Project Vellum planned to buy and scan up to 20 million print books within months to train its Muse models, weighing 1 million books for $20 million to $80 million in one to two weeks.",
+        web: "Data Layer (META) — training-data cost and copyright risk up; scarce high-quality text is now bought by the truckload, and authors are suing over it.",
+        source: { name: "DocketQuant (Politico)", url: "https://docketquant.com/news/meta-project-vellum-book-scanning-ai-lawsuits/" },
+        date: "Dec 14",
+      },
+      {
+        headline:
+          "Karman Industries raised $320 million at a $1.6 billion valuation, backed by Google, Microsoft and Vertiv, to build water-free CO2 cooling units against more than 3 GW of data-center demand, with first units shipping summer 2027.",
+        web: "Cooling (VRT) + Cloud & Data Centers (GOOGL, MSFT) — cooling bottleneck value up; hyperscalers are funding the thermal layer directly.",
+        source: { name: "TechCrunch", url: "https://techcrunch.com/2026/12/11/spaceX-inspired-heat-pump-startup-raises-320m-to-cool-data-centers" },
+        date: "Dec 11",
+      },
+      {
+        headline:
+          "The Wikimedia Foundation said its hardware bill tripled to $13 million this fiscal year from $4 million to $5 million, blaming AI data centers for a global shortage of memory, processors and storage, plus AI bot traffic.",
+        web: "Memory (MU, Samsung, SK Hynix) + Storage — bottleneck spillover up; the AI buildout is now taxing everyone else who buys servers.",
+        source: { name: "The Register", url: "https://tollbit.theregister.com/on-prem/2026/12/14/ai-tripled-our-hardware-bills-in-a-year-wails-wikimedia-foundation/5316307" },
+        date: "Dec 14",
+      },
+      {
+        headline:
+          "Wells Fargo cut its 2027 copper forecast to $5.40 a pound from $5.85 on December 14, noting data centers use about 1.0 million tonnes in 2026 but shrinking Chinese construction demand exceeds that growth by about 400,000 tonnes.",
+        web: "Copper (FCX, SCCO) + Power — price pressure down near term; AI demand is real but not yet big enough to offset China's construction slump and new mine supply.",
+        source: { name: "Mining Timing", url: "https://mta-brief.vercel.app/news/en/valeurs-du-cuivre-2026-12-14" },
+        date: "Dec 14",
+      },
+    ],
+  },
+  {
     date: "2026-12-13",
     label: "Sunday, December 13, 2026",
     items: [
