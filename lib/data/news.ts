@@ -22,6 +22,96 @@ export interface NewsEdition {
 
 export const NEWS_EDITIONS: NewsEdition[] = [
   {
+    date: "2026-12-15",
+    label: "Tuesday, December 15, 2026",
+    items: [
+      {
+        headline:
+          "Nvidia halted China shipments of four export-compliant AI chips including the L20 and RTX Pro 6000D and cancelled December RTX Pro 5500 shipments, putting more than $35 billion in ByteDance, Alibaba and Tencent orders at risk, Reuters reported.",
+        web: "Chips (NVDA) + Cloud & Data Centers — China demand and export-control risk up; even legal, downgraded chips are now paused, strengthening the case for Huawei Ascend substitution.",
+        source: { name: "TechCrunch (Reuters)", url: "https://techcrunch.com/2026/12/15/nvidia-reportedly-pauses-ai-chip-shipments-to-china/" },
+        date: "Dec 15",
+      },
+      {
+        headline:
+          "Nvidia gave Amazon 364 days to pay for tens of billions of dollars of its most advanced GPUs and Meta 90 days in a separate deal, the Financial Times reported, as Nvidia receivables more than doubled and days sales outstanding rose to 64 from 51.",
+        web: "Chips (NVDA) + Cloud & Data Centers (AMZN, META) — financing and cash-conversion risk up; hyperscaler demand is increasingly vendor-funded, so revenue quality matters as much as order size.",
+        source: { name: "MarketWatch (Financial Times)", url: "https://www.marketwatch.com/story/nvidia-reportedly-gives-amazon-extra-time-to-pay-billions-for-ai-chips-testing-the-ai-boom-0b94a813" },
+        date: "Dec 15",
+      },
+      {
+        headline:
+          "Cloudflare signed a seven-year, more than $8.6 billion deal to provide mostly dedicated CPU compute to an unnamed frontier AI lab, requiring about $2.3 billion in extra capital spending with revenue starting in late 2027.",
+        web: "Edge / Cloud & Data Centers (NET) + CPUs — CPU inference and agent-orchestration demand up; the bottleneck is widening beyond GPUs, and edge networks are becoming compute landlords.",
+        source: { name: "Investor's Business Daily", url: "https://www.investors.com/news/technology/cloudflare-stock/" },
+        date: "Dec 15",
+      },
+      {
+        headline:
+          "Oracle rose 9.9% and Anthropic gained 4.9% on Tuesday despite expiry of its post-IPO lockup on up to 303 million shares, while Nvidia fell 3.6% and the S&P 500 dropped 1.3% on AI-spending concerns.",
+        web: "Cloud & Data Centers (ORCL) + Foundation Models (ANT) + Chips (NVDA) — contracted-revenue names rewarded, financing-exposed names penalized; the market is separating proven AI cash flow from buildout promises.",
+        source: { name: "Barron's", url: "https://www.barrons.com/articles/stock-movers-8909fb64" },
+        date: "Dec 15",
+      },
+      {
+        headline:
+          "Anthropic agreed to cover interest above an 8.6% yield on TeraWulf's $5.25 billion bond for its 401 MW Kentucky campus leased to Anthropic for 20 years, Bloomberg reported.",
+        web: "Cloud & Data Centers (ANT, GOOGL) + Power — credit-cost risk up; labs are now backstopping landlords' borrowing, a sign data-center debt no longer clears on the lease alone.",
+        source: { name: "The Daily Exponent (Bloomberg)", url: "https://thedailyexponent.com/2026-12-15/anthropic-reportedly-agrees-to-cover-interest-above-8-6-on-terawulfs/" },
+        date: "Dec 15",
+      },
+      {
+        headline:
+          "CoreWeave closed a $4.3 billion investment-grade loan at a 7.4% implied yield to buy 59,688 Nvidia GB300 GPUs for a Dalton, Georgia data center serving Meta under a take-or-pay-style contract.",
+        web: "Cloud & Data Centers (CRWV, META) + Chips (NVDA) — funded demand up, leverage risk up; GPU-backed debt still clears when a hyperscaler contract stands behind it.",
+        source: { name: "Data Center Dynamics", url: "https://www.datacenterdynamics.com/en/news/coreweave-secures-further-43-billion-credit-facility-for-gpu-purchases/" },
+        date: "Dec 15",
+      },
+      {
+        headline:
+          "Anthropic said about 43,000 Claude agents ran at once on its main internal platform in October against roughly 5,300 employees, writing over 90% of merged code, with bigger teams mainly buying speed rather than better answers.",
+        web: "Agents (ANT) + Cloud & Data Centers — inference demand up, supervision bottleneck tighter; agent swarms multiply token use while checking their output eats a growing share.",
+        source: { name: "TechCrunch", url: "https://techcrunch.com/2026/12/15/ai-agents-are-running-into-a-busywork-problem/" },
+        date: "Dec 15",
+      },
+      {
+        headline:
+          "Senators Elizabeth Warren and Lisa Blunt Rochester and Rep. Brad Schneider introduced a bill taxing large AI data centers $0.10 per kilowatt-hour at 20 MW peak demand and $0.20 above 500 MW, projected to raise over $440 billion in ten years.",
+        web: "Power + Cloud & Data Centers (ORCL, CRWV, MSFT, GOOGL, AMZN, META) — operating-cost and political risk up; efficiency, onsite generation and power procurement gain value if energy itself gets taxed.",
+        source: { name: "Sen. Elizabeth Warren", url: "https://www.warren.senate.gov/newsroom/press-releases/warren-blunt-rochester-schneider-introduce-bill-to-tax-ai-data-centers/" },
+        date: "Dec 15",
+      },
+      {
+        headline:
+          "OpenAI's Sam Altman and Greg Brockman pitched Congress and the Trump administration on Tuesday for a new federal AI agency, paired with an international body, that could set capability limits, inspect labs and halt noncompliant work.",
+        web: "Foundation Models (OpenAI, ANT, GOOGL, META) — regulatory risk up, compliance moat up; frontier labs are asking for the rulebook, likely one large incumbents can afford to follow.",
+        source: { name: "Nextgov/FCW", url: "https://www.nextgov.com/artificial-intelligence/2026/12/openai-proposes-new-federal-agency-ai-oversight/417797/" },
+        date: "Dec 15",
+      },
+      {
+        headline:
+          "The UK's Competition and Markets Authority ordered Meta to let rival AI agents operate on WhatsApp for UK users on terms no worse than other businesses while its antitrust probe continues.",
+        web: "Agents (META vs OpenAI, ANT) — distribution-moat risk up; regulators are treating messaging access as agent infrastructure that cannot be reserved for the owner's assistant.",
+        source: { name: "TechCrunch", url: "https://techcrunch.com/2026/12/15/uks-cma-orders-whatsapp-to-allow-other-ai-agents-after-it-blocked-instinct/" },
+        date: "Dec 15",
+      },
+      {
+        headline:
+          "Surge AI said it is winding down China sales and Mercor is exiting China work after a bipartisan House letter pressed four US training-data firms on sales to Chinese AI developers, a market estimated at about $500 million a year.",
+        web: "Data Layer (Surge AI, Mercor, Scale AI) + Foundation Models — China revenue risk up; export-control pressure is widening from chips to the human data that trains models.",
+        source: { name: "Chip Dispatch (Business Insider)", url: "https://chipdispatch.com/articles/surge-ai-exits-china-market-days-after-congressional-letter" },
+        date: "Dec 15",
+      },
+      {
+        headline:
+          "Apple began shipping Mac mini units assembled in Houston, doubling a site that already builds advanced AI servers for its US data centers, and pitched the M6/M5 Pro desktop for always-on agentic computing.",
+        web: "Devices (AAPL) + Cloud & Data Centers — on-device and desk-side agent compute demand up; US final assembly now covers both Apple's servers and its agent desktop.",
+        source: { name: "Apple Newsroom", url: "https://www.apple.com/newsroom/2026/12/apple-begins-mac-mini-final-assembly-in-houston/" },
+        date: "Dec 15",
+      },
+    ],
+  },
+  {
     date: "2026-12-14",
     label: "Monday, December 14, 2026",
     items: [
