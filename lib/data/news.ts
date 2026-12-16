@@ -22,6 +22,89 @@ export interface NewsEdition {
 
 export const NEWS_EDITIONS: NewsEdition[] = [
   {
+    date: "2026-12-16",
+    label: "Wednesday, December 16, 2026",
+    items: [
+      {
+        headline:
+          "Beijing said President Trump told President Xi the US is willing to export more chips to China and both sides agreed to cooperate on semiconductors, with no chip types or rule changes specified.",
+        web: "Chips (NVDA, AMD, AVGO) + Cloud & Data Centers — China demand hopes up, policy uncertainty still high; a leader-level signal is not an export license, and Congress is moving the other way.",
+        source: { name: "CNN", url: "https://www.cnn.com/2026/12/16/asia/china-xi-trump-ai-chips-intl?cid=external-feeds_iluminar_meta" },
+        date: "Dec 16",
+      },
+      {
+        headline:
+          "Anthropic is in early talks with Goldman Sachs, Apollo and Blackstone to raise about $17 billion to buy Nvidia chips, the first deal under Nvidia's $500 billion financing platform, Bloomberg reported via Reuters.",
+        web: "Foundation Models (ANT) + Chips (NVDA) + Private Credit (GS, APO, BX) — funded demand up, leverage risk up; frontier compute is now bought with structured debt, not just equity and cloud credits.",
+        source: { name: "Reuters (Bloomberg)", url: "https://www.reuters.com/legal/transactional/goldman-apollo-talks-anthropics-17-billion-chip-financing-bloomberg-news-reports-2026-12-16/" },
+        date: "Dec 16",
+      },
+      {
+        headline:
+          "Attorneys general from Rhode Island, Kentucky, New Mexico and New Hampshire sued Anthropic, OpenAI, Meta, Google, SpaceX and four Chinese labs Wednesday, seeking independent safety oversight and a halt to training or releasing high-risk models without adequate checks.",
+        web: "Foundation Models (ANT, OpenAI, META, GOOGL, SPCX, DeepSeek) — legal and pacing risk up; one proposed remedy would cap capability R&D at 10% of compute and require at least 10% for safety.",
+        source: { name: "Barron's", url: "https://www.barrons.com/articles/anthropic-spacex-openai-lawsuit-ai-safety-states-19aad6be" },
+        date: "Dec 16",
+      },
+      {
+        headline:
+          "AI stocks rallied Wednesday — Nasdaq +1.5%, S&P 500 +1.2%, Nvidia +3.4%, AMD and Arm about +9%, Micron +7.9% and CoreWeave +14% — after the China chip signal eased two days of AI-trade losses.",
+        web: "Chips (NVDA, AMD, ARM, MU) + Cloud & Data Centers (CRWV, NBIS) — sentiment and financing pressure eased for a day; the most leveraged capacity names bounced hardest, so relief is not resolution.",
+        source: { name: "Investopedia", url: "https://www.investopedia.com/stock-market-today-dow-jones-today-s-and-p-500-nasdaq-12162026-12383696" },
+        date: "Dec 16",
+      },
+      {
+        headline:
+          "Apple committed about $8.5 billion to buy Micron memory made in Manassas, Virginia for its in-house 5G modems, with Micron investing over $1 billion to expand the plant and production starting in 2028.",
+        web: "Memory (MU) + Devices (AAPL) — US memory capacity and long-term demand up; AI's HBM pull is forcing even modem DRAM into multi-year, onshore supply deals.",
+        source: { name: "Reuters", url: "https://www.reuters.com/business/retail-consumer/micron-apple-sign-85-billion-deal-us-made-memory-chips-2026-12-16/" },
+        date: "Dec 16",
+      },
+      {
+        headline:
+          "Jabil raised fiscal 2027 guidance to $50.4 billion in revenue and now expects about $27.6 billion in AI-related revenue, up 92%, after quarterly revenue jumped 51% to $12.55 billion.",
+        web: "Cloud & Data Centers / Manufacturing (JBL) — buildout demand up and broadening; the picks-and-shovels assembler is now majority-AI by forecast revenue.",
+        source: { name: "Jabil", url: "https://investors.jabil.com/news/news-details/2026/Jabil-Posts-First-Quarter-Results/default.aspx" },
+        date: "Dec 16",
+      },
+      {
+        headline:
+          "Databricks raised $4 billion at a $236 billion valuation, up 24% since August, and said its revenue run rate passed $8 billion with over 70% growth.",
+        web: "Data Layer + Agents (Databricks vs SNOW) — enterprise data-and-agent demand up; private capital is still paying up for the layer that connects company data to models.",
+        source: { name: "Reuters", url: "https://www.reuters.com/business/databricks-valued-236-billion-strategic-funding-round-2026-12-16/" },
+        date: "Dec 16",
+      },
+      {
+        headline:
+          "Google will pay a record $1 billion to settle FTC charges it turned Gemini on by default for children under 13 without parental consent, and must offer schools and parents Search without AI features.",
+        web: "Foundation Models (GOOGL) — distribution and compliance risk up; default-on AI in schools just acquired a billion-dollar price tag and an off switch.",
+        source: { name: "Federal Trade Commission", url: "https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-will-require-google-pay-record-1-billion-settle-charges-it-violated-childrens-privacy-law" },
+        date: "Dec 16",
+      },
+      {
+        headline:
+          "STMicroelectronics signed a second multiyear, multibillion-dollar deal to supply AWS with indium phosphide lasers for optical interconnects in AI data centers, granting AWS warrants for up to 13.6 million shares.",
+        web: "Networking / Optics (STM, LITE, COHR) + Cloud & Data Centers (AMZN) + Copper — optical demand up, copper's in-rack role down; light is replacing wire where AI data speeds outgrow copper.",
+        source: { name: "The Wall Street Journal", url: "https://www.wsj.com/tech/aws-stmicroelectronics-expand-multibillion-dollar-supply-deal-for-ai-data-centers-737879fd" },
+        date: "Dec 16",
+      },
+      {
+        headline:
+          "TeraWulf delivered its 168 MW CB-4 data center at Lake Mariner for Anthropic workloads, lifting revenue-generating capacity to 270 MW and average annual contracted lease revenue to about $500 million, with $1.8 billion in Google credit support now effective.",
+        web: "Cloud & Data Centers (WULF, ANT, GOOGL) + Power — delivered capacity up; a converted-miner landlord is converting Anthropic leases into contracted rent on schedule.",
+        source: { name: "TeraWulf", url: "https://investors.terawulf.com/news-events/press-releases/detail/151/terawulf-delivers-168-mw-ai-data-center-at-lake-mariner-increasing-average-annual-run-rate-lease-revenue-to-approximately-500-million" },
+        date: "Dec 16",
+      },
+      {
+        headline:
+          "Allstate told the SEC its weeks-long November outage was caused by AI-driven cyberattacks beginning November 18 that forced it to take applications offline, disrupting customer service, agent support and new sales.",
+        web: "Cybersecurity + Foundation Models — AI-offense risk up, defense demand up; a major insurer is now the public case study for continuous AI attack pressure.",
+        source: { name: "TechCrunch", url: "https://techcrunch.com/2026/12/15/allstate-finally-admits-massive-tech-outage-was-caused-by-ai-driven-cyberattacks/" },
+        date: "Dec 15",
+      },
+    ],
+  },
+  {
     date: "2026-12-15",
     label: "Tuesday, December 15, 2026",
     items: [
