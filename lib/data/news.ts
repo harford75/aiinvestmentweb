@@ -22,6 +22,96 @@ export interface NewsEdition {
 
 export const NEWS_EDITIONS: NewsEdition[] = [
   {
+    date: "2026-12-17",
+    label: "Thursday, December 17, 2026",
+    items: [
+      {
+        headline:
+          "Micron reported record fiscal Q1 revenue of $63.61 billion, guided next quarter to $68.0 billion at about 87% gross margin, and said HBM is sold out for calendar 2027 with the HBM market set to nearly triple toward $200 billion.",
+        web: "Memory (MU, Samsung, SK Hynix) + Chips (NVDA, AMD) — memory bottleneck tighter, pricing power up; the constraint on AI servers is now whether HBM exists at all.",
+        source: { name: "The Federal Examiner", url: "https://thefederalexaminer.com/markets/micron-mu-record-63-billion-quarter-earnings-beat-68-billion-guidance" },
+        date: "Dec 17",
+      },
+      {
+        headline:
+          "US stocks surged Thursday — Nasdaq +4.14%, S&P 500 +3.19%, Dow +2.21% and Nvidia +12%, its best day since Jensen Huang returned — as AI demand hopes and eased regulatory fears revived the trade.",
+        web: "Chips (NVDA, AVGO, AMD, ARM) + Cloud & Data Centers (CRWV, NBIS) — sentiment and financing pressure eased; a relief rally, with yields still rising, is not a funding fix.",
+        source: { name: "The Wall Street Journal", url: "https://www.wsj.com/finance/stocks/u-s-stocks-surge-as-ai-optimism-rekindles-4ada0905" },
+        date: "Dec 17",
+      },
+      {
+        headline:
+          "Commerce Secretary Howard Lutnick defended Nvidia export controls in a combative three-hour Senate Banking hearing Thursday, blamed other officials for the Megaspeed blacklist delay, and said Commerce is working on software to disable chips taken to China, while senators sought testimony from Nvidia board members.",
+        web: "Chips (NVDA) + Cloud & Data Centers — political and export-control risk still up; no new restriction landed today, but board-level scrutiny and a kill-switch rule are now in play.",
+        source: { name: "KSUT (NPR)", url: "https://www.ksut.org/2026-12-17/in-combative-senate-banking-committee-hearing-lutnick-defends-his-approach-to-nvidia" },
+        date: "Dec 17",
+      },
+      {
+        headline:
+          "Nvidia is pitching overseas cloud providers a revenue share under which it keeps ownership of Vera Rubin servers and takes roughly the first $5 per GPU rental hour, providers keep the $5–$8 band and anything above $8 is split, Bloomberg reported Thursday.",
+        web: "Chips (NVDA) + Cloud & Data Centers — recurring revenue up, balance-sheet and rental-price risk up; Nvidia's income would ride directly on hourly GPU rates it no longer just sells into.",
+        source: { name: "TradingView (Seeking Alpha / Bloomberg)", url: "https://www.tradingview.com/news/seekingalpha:dcfd592a8094b:0-nvidia-considers-revenue-sharing-with-cloud-firms-under-its-new-gpu-leasing-plan-report/" },
+        date: "Dec 17",
+      },
+      {
+        headline:
+          "Samsung will more than triple Texas chip investment to as much as $133 billion, including about $75 billion for three more Taylor fabs making 2nm-and-below logic and HBM base dies, as TSMC confirmed a $22.6 billion 2nm fab in Brazos County about 100 km away.",
+        web: "Foundries (TSM, Samsung) + Memory/HBM (MU, Samsung) + Chips (NVDA, TSLA) — US leading-edge capacity up long term, execution risk up; Texas is becoming the second front in the 2nm and HBM-packaging race.",
+        source: { name: "The Investor", url: "https://www.theinvestor.co.kr/article/10973033" },
+        date: "Dec 17",
+      },
+      {
+        headline:
+          "Evercore cut its 2028 Nvidia revenue forecast by $113 billion after Nscale paused its West Virginia campus, with lenders demanding chip resale guarantees beyond Nvidia's 25% offer and H100 rental rates down 16.5% in a month to $2.64 an hour.",
+        web: "Chips (NVDA) + Cloud & Data Centers (CRWV, NBIS) + Foundation Models (ANT) — neocloud financing risk up; falling rental rates undercut the resale premise behind every guarantee.",
+        source: { name: "Chip Dispatch", url: "https://chipdispatch.com/articles/113-billion-at-stake-as-nvidia-weighs-bigger-chip-loan-guarantees" },
+        date: "Dec 17",
+      },
+      {
+        headline:
+          "PJM, the largest US grid operator, warned Wednesday it may need authority to curtail new data centers or force them onto backup power to avoid temporary controlled outages as early as summer 2027 in Maryland, Washington, DC and Northern Virginia.",
+        web: "Power + Cloud & Data Centers — grid bottleneck tighter, curtailment risk up; flexible, throttleable load and onsite generation gain value where interconnection alone no longer guarantees power.",
+        source: { name: "The Register", url: "https://www.theregister.com/on-prem/2026/12/17/us-power-grid-operator-warns-of-rolling-blackouts-next-summer-due-to-datacenter-electricity-demand/5317437" },
+        date: "Dec 17",
+      },
+      {
+        headline:
+          "Louisiana regulators approved Entergy building seven natural gas plants, about 5.2 GW and an estimated $15 billion, to power Meta's up-to-5 GW Hyperion data center in Richland Parish, with Meta covering the costs.",
+        web: "Power (ETR) + Cloud & Data Centers (META) + Copper — dedicated gas demand up, grid-queue risk down for Meta; hyperscalers are buying power plants, not just power.",
+        source: { name: "The Bay Area Brief", url: "https://thebayareabrief.com/articles/louisiana-approves-entergy-seven-gas-plants-meta-hyperion-data-center-15-billion-dec-17-2026" },
+        date: "Dec 17",
+      },
+      {
+        headline:
+          "Google launched Gemini Titanium, its first dedicated frontier cyber model, restricted to vetted partners after five outside teams found 100+ zero-days in 48 hours and its Chrome team found 140 previously unknown Chromium flaws.",
+        web: "Foundation Models (GOOGL) + Cybersecurity (CRWD, PANW, ZS) — AI offense and defense demand up; access control, not capability, is now the product boundary for cyber models.",
+        source: { name: "TechCrunch", url: "https://techcrunch.com/2026/12/16/google-launches-titanium-its-first-dedicated-frontier-cyber-model/" },
+        date: "Dec 16",
+      },
+      {
+        headline:
+          "Amazon CEO Andy Jassy said AWS can reach $1 trillion in annual revenue in 10–20 years, with about $220 billion of 2026 capex and 'meaningfully more' next year, and servers typically paying back in two to three years.",
+        web: "Cloud & Data Centers (AMZN) + Chips (NVDA, AVGO) + Memory (MU) — hyperscaler capex demand up, cash-flow risk up; the buildout's payback case now rests on five-year capacity deals.",
+        source: { name: "Morningstar (MarketWatch)", url: "https://www.morningstar.com/news/marketwatch/2026121798/amazons-ceo-says-aws-can-become-a-1-trillion-business-if-it-can-stomach-a-220-billion-bill-first" },
+        date: "Dec 17",
+      },
+      {
+        headline:
+          "Anthropic and Arm expanded the Model Hardware Standard so AI agents can discover and operate fleets of robots, sensors and factory equipment through one interface with per-device safety limits, with AWS, Infineon, NXP and Oracle building on it.",
+        web: "Agents (ANT) + Chips (ARM, NXPI) + Robotics — physical-agent demand up; a shared driver layer could do for machines what MCP did for software tools.",
+        source: { name: "StockAnalysis", url: "https://stockanalysis.com/news/anthropic-arm-ai-agents-devices-standard/" },
+        date: "Dec 17",
+      },
+      {
+        headline:
+          "Meta launched Muse Video 2 and Muse Image 2, making 30-second clips with synchronized audio and improved image editing across Muse, Instagram, WhatsApp and Messenger, plus developer API access.",
+        web: "Foundation Models (META) + AI Applications/Media — inference demand up, creator-tool competition up; distribution across Meta's apps is the moat, GPU minutes are the cost.",
+        source: { name: "TechCrunch", url: "https://techcrunch.com/2026/12/16/metas-muse-can-now-make-images-and-videos-so-brace-for-holiday-ai-slop/" },
+        date: "Dec 16",
+      },
+    ],
+  },
+  {
     date: "2026-12-16",
     label: "Wednesday, December 16, 2026",
     items: [
