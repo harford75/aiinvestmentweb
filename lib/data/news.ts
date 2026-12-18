@@ -22,6 +22,96 @@ export interface NewsEdition {
 
 export const NEWS_EDITIONS: NewsEdition[] = [
   {
+    date: "2026-12-18",
+    label: "Friday, December 18, 2026",
+    items: [
+      {
+        headline:
+          "US stocks extended the AI rally Friday — Nasdaq +1.92%, S&P 500 +1.46%, Dow +1.23% — exiting correction territory, even as Micron fell 6.2% on a cautious outlook despite tight memory supply.",
+        web: "Chips (NVDA, MU) + Cloud & Data Centers — sentiment and financing pressure eased further; the split between broad AI optimism and memory-peak fears is now the trade's fault line.",
+        source: { name: "The Wall Street Journal", url: "https://www.wsj.com/finance/stocks/u-s-stocks-extend-rally-amid-improving-consumer-and-ai-sentiment-930a981b" },
+        date: "Dec 18",
+      },
+      {
+        headline:
+          "JPMorgan and Wells Fargo initiated Anthropic coverage overweight this week, projecting more than $1 trillion in annual revenue by 2031, with Wells Fargo modelling $400 billion a year in compute spending by then.",
+        web: "Foundation Models (ANT) + Chips (NVDA) + Cloud & Data Centers — long-run compute demand expectations up, execution risk up; the forecast assumes Claude keeps accelerating its own successors.",
+        source: { name: "CDS News (TechCrunch)", url: "https://cdsnews.com/article/wall-street-forecasts-1-trillion-in-annual-revenue-for-anthropic-615273/" },
+        date: "Dec 18",
+      },
+      {
+        headline:
+          "Nvidia is requiring neocloud partners to vet downstream users of their GPU capacity and report suspected export-control violations directly to Nvidia, CNBC documents show, with shipment delays expected.",
+        web: "Chips (NVDA) + Cloud & Data Centers (CRWV, NBIS) — compliance cost and delay risk up; Nvidia is becoming the export-control policeman for its own installed base.",
+        source: { name: "TradingView (Seeking Alpha / CNBC)", url: "https://www.tradingview.com/news/seekingalpha:b205a8cdc094b:0-nvidia-continues-to-add-new-compliance-measures-to-prevent-chip-diversions-report/" },
+        date: "Dec 18",
+      },
+      {
+        headline:
+          "FERC voted 5-0 Thursday to approve the 17.8-mile Green Chile gas pipeline for Oracle's up-to-$165 billion Project Jupiter campus for OpenAI in New Mexico, though the state air permit for its Bloom Energy fuel cells runs into 2027.",
+        web: "Power (ET, BE) + Cloud & Data Centers (ORCL, OpenAI) — dedicated-power risk down one gate, permitting bottleneck still tight; gas to the fence is not yet electricity.",
+        source: { name: "Energy Connects (Bloomberg)", url: "https://www.energyconnects.com/news/gas-lng/2026/december/oracle-openai-data-center-s-gas-pipeline-gets-us-approval/" },
+        date: "Dec 17",
+      },
+      {
+        headline:
+          "Micron will invest $25 billion in its first US advanced-packaging site for future HBM in Marcy, New York, alongside a $600 million Wolfspeed collaboration including a $200 million equity investment.",
+        web: "Memory/HBM (MU, WOLF) + Packaging — US HBM packaging capacity up long term, capex risk up; the memory bottleneck is being attacked at the packaging step, not just the wafer.",
+        source: { name: "The Wall Street Journal", url: "https://www.wsj.com/tech/micron-to-invest-25b-in-advanced-packing-site-in-new-york-64348149" },
+        date: "Dec 17",
+      },
+      {
+        headline:
+          "ERCOT confirmed 1.63 GW of Base Load power for Galaxy Digital's Helios campus in West Texas — 800 MW Helios I leased to CoreWeave and 830 MW Helios II — with energization phased through 2027-2028.",
+        web: "Cloud & Data Centers (GLXY, CRWV) + Power — confirmed-power value up; audited grid capacity, not land, is the scarce asset tenants pay for.",
+        source: { name: "Morningstar (PR Newswire)", url: "https://www.morningstar.com/news/pr-newswire/20261217to20658/ercot-confirms-163-gw-of-base-load-power-capacity-at-galaxys-helios-data-center-campus" },
+        date: "Dec 17",
+      },
+      {
+        headline:
+          "Mistral previewed open-weight Mistral 5 Nano (95B parameters, 7B active, runs on one Hopper GPU) and Flash (422B, 24B active), pretrained jointly with Nvidia and priced from $0.105 per million input tokens.",
+        web: "Foundation Models (Mistral, DeepSeek) + Chips (NVDA) — open-model price pressure up, inference efficiency up; frontier-adjacent capability keeps shrinking onto fewer GPUs.",
+        source: { name: "Technology.org", url: "https://www.technology.org/2026/12/18/mistral-5-nano-flash-open-weight-preview-nvidia-nemotron/" },
+        date: "Dec 18",
+      },
+      {
+        headline:
+          "Reddit extended its Google data-licensing deal by 120 days from January 1 on current terms — about $60 million a year by Citi's estimate — while negotiating a longer-term AI training and search partnership.",
+        web: "Data Layer (RDDT, GOOGL) — training-data value up, renewal risk still open; usage-based pricing by AI use is the next contract battleground.",
+        source: { name: "Barron's", url: "https://www.barrons.com/articles/reddit-stock-google-partnwership-ai-a20b3ff1" },
+        date: "Dec 18",
+      },
+      {
+        headline:
+          "Cybersecurity stocks surged Friday — Palo Alto Networks, Okta, Fortinet and CrowdStrike each up more than 4% — as Citi argued Microsoft's security business is underappreciated against AI-agent attacks.",
+        web: "Cybersecurity (PANW, CRWD, FTNT, OKTA, MSFT) — defense demand up; agent identity and least-privilege access are becoming the resilient AI budget line.",
+        source: { name: "Barron's", url: "https://www.barrons.com/articles/microsoft-stock-palo-alto-crowdstrike-ai-selling-7b9b92f7" },
+        date: "Dec 18",
+      },
+      {
+        headline:
+          "A Nature Climate Change comment warned AI data centers compete with the clean-energy transition for critical minerals, with 2024 copper demand already at 116% of expected 2030 mined supply and AI adding 2-8 points of gallium supply-ceiling demand.",
+        web: "Copper + Gallium/Rare Earths + Power — resource bottleneck tighter; AI's mineral pull is smaller than the transition's for copper but dominant for gallium.",
+        source: { name: "Tech Xplore", url: "https://techxplore.com/news/2026-12-ai-infrastructure-scaling-scientific-guardrails.html" },
+        date: "Dec 18",
+      },
+      {
+        headline:
+          "HSBC barred customers from connecting third-party AI agents such as Meta's Muse and OpenAI's Dots to their accounts, saying regulation is not yet mature enough to manage the risk.",
+        web: "Agents (META, OpenAI) + Finance — distribution risk up; banks are the gatekeeper agent commerce must pass, and identity/accountability rules come first.",
+        source: { name: "The Times", url: "https://www.thetimes.com/business/technology/article/hsbc-blocks-customers-from-linking-ai-tools-to-accounts-shvp989cf" },
+        date: "Dec 17",
+      },
+      {
+        headline:
+          "Anthropic published hundreds of Claude-generated biology conjectures and offered up to $100 million in grants for outside labs to test them, with preliminary internal evidence for four.",
+        web: "Foundation Models (ANT) + Healthcare AI — AI-for-science demand up, validation risk up; agent swarms now generate the hypotheses, wet labs decide which are real.",
+        source: { name: "Nature", url: "https://www.nature.com/articles/d41586-026-04156-y" },
+        date: "Dec 17",
+      },
+    ],
+  },
+  {
     date: "2026-12-17",
     label: "Thursday, December 17, 2026",
     items: [
