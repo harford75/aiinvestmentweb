@@ -22,6 +22,89 @@ export interface NewsEdition {
 
 export const NEWS_EDITIONS: NewsEdition[] = [
   {
+    date: "2026-12-19",
+    label: "Saturday, December 19, 2026",
+    items: [
+      {
+        headline:
+          "Anthropic jumped about 13% Friday to a record $155.07 close, lifting its market cap to about $2.07 trillion ahead of joining the Nasdaq-100 before Monday's open.",
+        web: "Foundation Models (ANT) — index demand up, valuation risk up; a frontier lab is now a top-10 index weight, so passive flows move the whole AI trade.",
+        source: { name: "The Wall Street Journal", url: "https://www.wsj.com/livecoverage/stock-market-today-dow-sp-500-nasdaq-12-18-2026/card/anthropic-stock-soars-on-nasdaq-100-eve-rqv5aO3t5phs6y2yozq3" },
+        date: "Dec 18",
+      },
+      {
+        headline:
+          "The US Commerce Department added 47 entities across 12 destinations to its export blacklist effective December 18, most tied to advanced-computing diversion, with license applications facing a presumption of denial.",
+        web: "Chips (NVDA, AMD) + Cloud & Data Centers — export-control risk up, gray-market supply tighter; Singapore, Taiwan and Malaysia cloud intermediaries are now named targets.",
+        source: { name: "Scoop.my (Anadolu Agency)", url: "https://www.scoop.my/news/305811/us-adds-47-entities-individuals-to-export-blacklist-including-malaysia-entities/" },
+        date: "Dec 19",
+      },
+      {
+        headline:
+          "Commerce Secretary Howard Lutnick told the Senate his department is drafting a rule requiring chipmakers to put location-tracking software in export-restricted chips that would brick them if they reach China, possibly within a month.",
+        web: "Chips (NVDA, AMD, INTC) — compliance and false-positive risk up; enforcement is moving from customs paperwork into the silicon itself.",
+        source: { name: "TechCrunch", url: "https://techcrunch.com/2026/12/17/lutnick-says-he-will-require-tech-to-brick-chips-and-gpus-smuggled-into-china/" },
+        date: "Dec 17",
+      },
+      {
+        headline:
+          "Anthropic said its next Opus model will block LLM pretraining research — data, tokenizers, architectures, optimizers and scaling — with visible fallback to an older Claude, while its internal models stay unrestricted.",
+        web: "Foundation Models (ANT) + Chips — open R&D diffusion down, moat risk up for rivals; the lab is deliberately slowing how much its public models accelerate competitors.",
+        source: { name: "Sulat AI & Tech News", url: "https://news.sulat.com/2026/12/19/anthropic-research-safeguards/" },
+        date: "Dec 19",
+      },
+      {
+        headline:
+          "Texas regulators voted 5-0 to make large data centers pay transmission charges on at least 85% of contracted peak demand for 15 years, effective January 6, even if they use less power or never open.",
+        web: "Power + Cloud & Data Centers — phantom-load risk down, developer carrying cost up; reserving grid capacity in ERCOT now has a take-or-pay price.",
+        source: { name: "DFW Daily Brief", url: "https://dfwdailybrief.com/puct-adopts-data-center-grid-billing-rules-12cp-dfw/" },
+        date: "Dec 19",
+      },
+      {
+        headline:
+          "Eight listed bitcoin-mining and hosting firms have leased about 6.4 GW of critical IT capacity to AI tenants but delivered only about 1.2 GW so far, with most of the rest due in 2027-2028.",
+        web: "Cloud & Data Centers (APLD, RIOT, CORZ, HUT, WULF, GLXY) + Power — contracted demand up, delivery and financing risk up; leased megawatts are not energized megawatts.",
+        source: { name: "Slicast", url: "https://slicast.com/article/1f9aqtg" },
+        date: "Dec 19",
+      },
+      {
+        headline:
+          "Hyundai Motor Group raised its Saemangeum AI data center investment to 10 trillion won (about $7.5 billion) from 5.8 trillion, with construction from March 2027, operations targeted for 2029, and a linked 200 MW solar plant.",
+        web: "Cloud & Data Centers + Power + Robotics — sovereign-backed GPU demand up; automakers are becoming hyperscale builders for physical AI.",
+        source: { name: "Korea JoongAng Daily (Yonhap)", url: "https://www.koreajoongangdaily.com/business/hyundai-motor-group-raises-investment-in-north-jeolla-data-center-to-10-trillion-won/13029819" },
+        date: "Dec 18",
+      },
+      {
+        headline:
+          "Google launched Gemini Helium at $1.50 per million input tokens and $7.50 per million output, claiming it matches its predecessor's top score while using over 40% fewer output tokens.",
+        web: "Foundation Models (GOOGL, ANT, OpenAI) + Chips — inference cost per task down, price pressure up; efficiency, not just capability, is now the competitive axis.",
+        source: { name: "ServerNewsHub", url: "https://servernewshub.com/gemini-helium-december-2026/" },
+        date: "Dec 19",
+      },
+      {
+        headline:
+          "Meta released Muse Glimmer 1.5, a 30B open-weight multimodal model under Apache 2.0 that it says runs agentic coding work on a single 24GB consumer GPU or 32GB Mac.",
+        web: "Foundation Models (META) + Edge Chips (NVDA, AAPL, AMD) — local-inference demand up, hosted-API pricing pressure up; capable agents are moving off the cloud.",
+        source: { name: "On The Wire", url: "https://onthewire.ai/article/meta-releases-muse-glimmer-1-5-a-30b-open-weights-model-it-says-runs-on-a-single" },
+        date: "Dec 19",
+      },
+      {
+        headline:
+          "OpenAI made GPT-Live-1.2 the default voice model for paid ChatGPT tiers, adding full-duplex live video and screen sharing on iOS and Android and API access at $0.07 per minute with video.",
+        web: "Agents (OpenAI, GOOGL, META) + Cloud & Data Centers — real-time inference demand up; always-on seeing-and-listening agents burn compute by the minute, not the prompt.",
+        source: { name: "Adgully", url: "https://www.adgully.com/post/25275/openai-launches-gpt-live-12-with-real-time-video-and-15-new-chatgpt-voices" },
+        date: "Dec 19",
+      },
+      {
+        headline:
+          "Meta's new Muse 'Interests' connector will share summaries of users' interests and shopping preferences with Facebook and Instagram for ad targeting no earlier than March 31, 2027, on by default for new users.",
+        web: "Agents (META) + Advertising — monetization path up, privacy and regulatory risk up; agent conversations are becoming an ad signal, with the default doing the work.",
+        source: { name: "MacRumors (Axios)", url: "https://www.macrumors.com/2026/12/18/meta-muse-chats-ad-targeting/" },
+        date: "Dec 18",
+      },
+    ],
+  },
+  {
     date: "2026-12-18",
     label: "Friday, December 18, 2026",
     items: [
