@@ -22,6 +22,89 @@ export interface NewsEdition {
 
 export const NEWS_EDITIONS: NewsEdition[] = [
   {
+    date: "2026-12-20",
+    label: "Sunday, December 20, 2026",
+    items: [
+      {
+        headline:
+          "The FTC and DOJ said December 17 that AI \"reverse acquihires\" — licensing a firm's technology and hiring its key people without buying it — ordinarily count as asset acquisitions needing premerger notification above the $133.9 million threshold.",
+        web: "Foundation Models + Hyperscalers (GOOGL, MSFT, META, NVDA) — deal and antitrust risk up; the license-and-hire shortcut around merger review is closing.",
+        source: { name: "TensorFeed", url: "https://www.tensorfeed.ai/originals/ftc-doj-reverse-acquihire-hsr-filing-test" },
+        date: "Dec 19",
+      },
+      {
+        headline:
+          "Texas grid rulings left miners-turned-AI-developers with about 9.7 GW of firm Base Load status, led by IREN's 3.2 GW, plus Galaxy's 1.63 GW, Cipher's 1.1 GW and CleanSpark's 585 MW, while other projects await study.",
+        web: "Cloud & Data Centers (IREN, GLXY, CIFR, CLSK) + Power — secured-power value up, unstudied-project risk up; firm grid status is now the scarce asset tenants pay for.",
+        source: { name: "TradingView (Stocktwits)", url: "https://www.tradingview.com/news/stocktwits:9b9b313fc094b:0-bitcoin-miners-week-in-ai-iren-clsk-glxy-lock-in-texas-power-while-rivals-sell-btc-and-borrow-billions/" },
+        date: "Dec 20",
+      },
+      {
+        headline:
+          "China-led WAICO, the first intergovernmental AI body, began substantive operations at its December 19 Shanghai council plenary with 38 member states, adopting its rules and naming Chen Jie secretary-general.",
+        web: "Chips (NVDA, AMD) + Foundation Models — geopolitical split risk up; a Global South bloc is organizing around AI access outside US export controls.",
+        source: { name: "United Daily News", url: "https://uniteddaily.my/en/e36b490b-09e4-41ee-b33d-8d64f888ee5e" },
+        date: "Dec 20",
+      },
+      {
+        headline:
+          "OpenAI said its models, given only documentation for Etched's unfamiliar inference chip, wrote a Kimi-K3 kernel from scratch and optimized it to 97% of the chip's estimated performance ceiling in 28 hours (self-reported, not independently verified).",
+        web: "Chips (NVDA, AVGO) + Inference — custom-silicon viability up, CUDA-style software moat risk up; models that port themselves weaken the lock-in protecting GPU incumbents.",
+        source: { name: "Insight Brief News", url: "https://insightbriefnews.com/en/a/openai-etched-kernel-97-28-hours-20261220.html" },
+        date: "Dec 20",
+      },
+      {
+        headline:
+          "Anthropic's pretraining-research block drew a developer revolt: a \"MIT + NO CLAUDE\" license excluding Anthropic spread within a day, while Anthropic also delayed its next major pretraining run at least six weeks.",
+        web: "Foundation Models (ANT) + Data — developer-relations and training-data access risk up; the lab is trading ecosystem goodwill for its safety posture ahead of index inclusion.",
+        source: { name: "aislop", url: "https://aislop.quietpuzzle.com/en/articles/2026-12-20-mitnc-no-claude/" },
+        date: "Dec 20",
+      },
+      {
+        headline:
+          "Digi Power X signed a five-year, $171.6 million AI inference contract for just 1.6 MW using Nvidia Vera Rubin systems from June 2027, with $45 million in customer deposits funding over half the GPU cost.",
+        web: "Cloud & Data Centers (DGXX) + Chips (NVDA) — inference revenue per megawatt up, counterparty risk up; customers prepaying for GPUs shows how tight ready capacity remains.",
+        source: { name: "Morningstar (ACCESS Newswire)", url: "https://www.morningstar.com/news/accesswire/1555491msn/digi-power-x-announces-1716-million-five-year-ai-compute-contract-with-a-leading-ai-compute-platform" },
+        date: "Dec 18",
+      },
+      {
+        headline:
+          "Japan's 44-company Noetra consortium released its first sovereign foundation models, 110B and 226B, three months early for future robots and physical AI, free only to screened Japanese organizations.",
+        web: "Robotics + Foundation Models + Chips (NVDA) — sovereign-AI demand up; another government-backed buyer is building domestic models and the GPU capacity behind them.",
+        source: { name: "GPLP", url: "https://www.gplpcn.com/2026/12/19/noetra-releases-japans-first-sovereign-models-and-keeps-them-inside-japan/" },
+        date: "Dec 19",
+      },
+      {
+        headline:
+          "Prime Intellect released INTELLECT-4, a 284B open-weight model (13B active, 1M-token context, MIT licence) post-trained from DeepSeek for long-running agents, priced at $0.10/$0.40 per million tokens hosted.",
+        web: "Foundation Models (ANT, OpenAI, GOOGL) + Agents — open-model price pressure up; frontier-style agent work is getting a cheap, downloadable alternative.",
+        source: { name: "Prime Intellect", url: "https://www.primeintellect.ai/blog/intellect-4" },
+        date: "Dec 18",
+      },
+      {
+        headline:
+          "OpenAI's own audit found Codex research-design decisions grew 16-fold April to November, while researchers correctly identified its most important decisions only 51% of the time versus 33% by guessing.",
+        web: "Agents (OpenAI, ANT, MSFT) — oversight and liability risk up; agent autonomy is scaling faster than the humans nominally supervising it.",
+        source: { name: "GrowthEngineer", url: "https://growthengineer.ai/news/openai-study-finds-researchers-often-cant-tell-what-codex-decided" },
+        date: "Dec 19",
+      },
+      {
+        headline:
+          "OpenAI brought Skydive, its voice-controlled desktop agent that watches the screen live and clicks and types, to Windows, with Plus users getting one free hour a week until January 2.",
+        web: "Agents (OpenAI, MSFT, GOOGL) + Cloud & Data Centers — real-time inference demand up; computer-use agents are moving from demo to default desktop surface.",
+        source: { name: "Innvesti", url: "https://innvesti.com/reports/chatgpt-skydive-windows-vs-desktop-computer-use-agents-2026/" },
+        date: "Dec 19",
+      },
+      {
+        headline:
+          "Nvidia released Nemotron-Labs Cascade-3, an open 30B agentic-coding model activating 3B parameters per token, trained on nearly a million agent environments and runnable on a single GPU.",
+        web: "Foundation Models (NVDA, META) + Chips — open coding-model supply up, hosted-API pricing pressure up; Nvidia is seeding demand for its hardware with free models.",
+        source: { name: "GPUJournal", url: "https://gpujournal.ai/story/nvidia-nemotron-cascade-3-open-weights-dec-19" },
+        date: "Dec 19",
+      },
+    ],
+  },
+  {
     date: "2026-12-19",
     label: "Saturday, December 19, 2026",
     items: [
