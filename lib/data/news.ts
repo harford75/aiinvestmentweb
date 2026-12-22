@@ -22,6 +22,96 @@ export interface NewsEdition {
 
 export const NEWS_EDITIONS: NewsEdition[] = [
   {
+    date: "2026-12-22",
+    label: "Tuesday, December 22, 2026",
+    items: [
+      {
+        headline:
+          "AI and chip stocks sold off broadly Tuesday after Congress passed tighter China chip-export controls, with the Nasdaq down 1.08%, Nvidia down 4.6%, AMD down 5.8% and the semiconductor ETF SMH down 4.74%.",
+        web: "Chips (NVDA, AMD, AVGO) + Chip Equipment (ASML, AMAT, LRCX, KLAC) + Networking (MRVL, LITE) — China and valuation risk up across the whole hardware stack, not just GPU makers.",
+        source: { name: "InvestingLive", url: "https://investinglive.com/stocks/us-stocks-fall-as-ai-and-chip-stocks-take-another-hit/" },
+        date: "Dec 22",
+      },
+      {
+        headline:
+          "ByteDance, Alibaba and Tencent have committed to buy more than 2 million Intel Crescent Island AI chips worth $16 billion to $22 billion, Reuters reported, though firm orders were not confirmed and mass production is not expected until Q2 2027.",
+        web: "Chips (INTC, NVDA, BABA) + Memory — China inference demand shifting toward Intel up, execution and export-rule risk up; Crescent Island uses LPDDR5X rather than scarce HBM.",
+        source: { name: "Reuters (StockAnalysis)", url: "https://stockanalysis.com/news/intel-china-ai-chip-commitments-crescent-island/" },
+        date: "Dec 22",
+      },
+      {
+        headline:
+          "S&P Global cut Nvidia's long-term credit rating to AA- from AA with a negative outlook Tuesday, citing management-oversight failures and investigations into potential export-control violations.",
+        web: "Chips (NVDA) + Cloud & Data Centers (CRWV, NBIS) — financing and governance risk up; further cuts could raise borrowing costs for Nvidia and partners relying on its support.",
+        source: { name: "Reuters", url: "https://www.reuters.com/technology/sp-downgrades-nvidia-rating-aa--2026-12-22/" },
+        date: "Dec 22",
+      },
+      {
+        headline:
+          "China's Commerce Ministry threatened countermeasures Tuesday if the US chip-export bill proceeds, lifting rare-earth stocks including MP Materials and USA Rare Earth ahead of the January 10 trade-truce expiry.",
+        web: "Rare Earths (MP, USAR, CRML) + Chips (NVDA, ASML) — critical-minerals bottleneck and retaliation risk up; Beijing has not said rare earths are the chosen response.",
+        source: { name: "StockAnalysis", url: "https://stockanalysis.com/news/china-countermeasures-us-chip-export-bill/" },
+        date: "Dec 22",
+      },
+      {
+        headline:
+          "Four senior Senate Democrats urged the Justice Department to scrutinize and, if unlawful, block Nvidia's roughly $13 billion acquisition of Hugging Face, while the European Commission confirmed it will review the deal.",
+        web: "Chips (NVDA) + Foundation Models / Open Models (Hugging Face) — antitrust and closing risk up; control of the main open-model hub is now a regulatory chokepoint.",
+        source: { name: "Gizmodo", url: "https://gizmodo.com/leading-dems-urge-doj-to-consider-blocking-nvidias-acquisition-of-hugging-face-2000854846" },
+        date: "Dec 21",
+      },
+      {
+        headline:
+          "Lenders are pushing OpenAI toward chip-backed loans repaid in as little as three years instead of the usual five, with full repayment by lease end, the Financial Times reported.",
+        web: "Foundation Models (OpenAI, ANT) + Chips (NVDA, AVGO) + Cloud & Data Centers — compute-financing cost and refinancing risk up; shorter terms raise annual cash demands on the buildout.",
+        source: { name: "Financial Times (FeedsMonitor)", url: "https://feedsmonitor.com/article/openai-faces-tougher-lending-terms-for-ai-chips-b7c3f2bdcc" },
+        date: "Dec 20",
+      },
+      {
+        headline:
+          "Singapore widened its Megaspeed investigation to three more companies and appointed a statutory inspector, with officials saying further action over alleged Nvidia chip diversion to China could come within days.",
+        web: "Chips (NVDA) + Cloud & Data Centers — export-compliance and Southeast Asia routing risk up; third-country cloud channels face tighter scrutiny.",
+        source: { name: "Reuters", url: "https://spillrphl.com/nvidia-chip-smuggling-probe-in-singapore-widens-to-three-more-companies/" },
+        date: "Dec 21",
+      },
+      {
+        headline:
+          "Meta launched Muse Network Monday, letting trusted users' personal Muse agents coordinate plans and follow-ups with each other over an encrypted channel, with WhatsApp support to come.",
+        web: "Agents (META) + AI Applications — agent-to-agent demand up, privacy and platform-control risk up; the social graph becomes distribution for personal agents.",
+        source: { name: "MacRumors", url: "https://www.macrumors.com/2026/12/21/meta-muse-network/" },
+        date: "Dec 21",
+      },
+      {
+        headline:
+          "Moonshot released Kimi K3.2 Flash Tuesday, a 1-million-token multimodal model planned at $0.30 per million input tokens and tuned for Huawei Ascend and Alibaba T-Head chips, with API and open weights due in coming weeks.",
+        web: "Foundation Models (Moonshot, BABA) + Chips (Huawei Ascend) — inference-price pressure up, China domestic-chip demand up; cheap Flash tiers compress everyday agent-work pricing.",
+        source: { name: "Tested Intelligence", url: "https://testedintelligence.com/moonshot-kimi-k3-2-flash/" },
+        date: "Dec 22",
+      },
+      {
+        headline:
+          "CoreWeave plans a more than $6.1 billion, 140 MW AI data center in Ellisville, Mississippi, says it will pay for required power infrastructure, and will hold a resident listening tour likely starting in February before permits.",
+        web: "Cloud & Data Centers (CRWV) + Power & Cooling + Copper — capacity demand up, permitting and grid-cost risk up; self-funded power is becoming the price of local acceptance.",
+        source: { name: "Pine Belt Guide", url: "https://pinebeltguide.com/2026/12/22/coreweave-ellisville-listening-tour-water-power-dec-21-2026/" },
+        date: "Dec 22",
+      },
+      {
+        headline:
+          "AI data provider micro1 agreed Monday to acquire open-source agent platform OpenHands for more than $100 million including retention, folding it into its Cortex evaluation platform.",
+        web: "Agents + Data / Evaluation (micro1, OpenHands) — agent-training-data demand up; real-world agent traces are becoming a priced input for frontier labs.",
+        source: { name: "Business Wire", url: "https://www.businesswire.com/news/home/20261221824553/en/micro1-Acquires-OpenHands" },
+        date: "Dec 21",
+      },
+      {
+        headline:
+          "New York's new training-data transparency law requires generative-AI developers to publish high-level dataset summaries by January 1, 2027, alongside a deepfake provenance-metadata law.",
+        web: "Foundation Models (OpenAI, ANT, GOOGL, META) + Data — compliance and copyright-disclosure risk up; dataset provenance is becoming a regulatory surface, not just a legal one.",
+        source: { name: "Chip Dispatch", url: "https://chipdispatch.com/articles/new-york-forces-ai-developers-to-publish-training-data-summaries" },
+        date: "Dec 22",
+      },
+    ],
+  },
+  {
     date: "2026-12-21",
     label: "Monday, December 21, 2026",
     items: [
