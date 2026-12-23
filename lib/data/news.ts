@@ -22,6 +22,96 @@ export interface NewsEdition {
 
 export const NEWS_EDITIONS: NewsEdition[] = [
   {
+    date: "2026-12-23",
+    label: "Wednesday, December 23, 2026",
+    items: [
+      {
+        headline:
+          "SpaceX is on track to buy about $250 billion of Nvidia chips in 2027 — more than a third of Nvidia's projected ~$700 billion in sales — with discounts and priority supply, the New York Times reported Wednesday.",
+        web: "Chips (NVDA, SPCX) + Cloud & Data Centers + Power — demand up, customer-concentration and margin risk up; one buyer targeting ~13 GW by late 2027 now anchors Nvidia's growth math.",
+        source: { name: "Techstrong (New York Times)", url: "https://techstrong.ai/articles/spacex-eyes-250-billion-nvidia-chip-order-report/" },
+        date: "Dec 23",
+      },
+      {
+        headline:
+          "The US and China extended their Busan trade truce six months to July 10, 2027 on Wednesday, even as President Trump has until January 1 to sign or veto Congress's unanimous AI chip-export bill and Beijing weighs broad rare-earth export limits, possibly a ban, if it becomes law.",
+        web: "Chips (NVDA, AMD, ASML) + Rare Earths (MP, USAR) + Chip Equipment (AMAT, LRCX) — near-term tariff/mineral disruption down, chip-vs-rare-earth retaliation risk still up; the truce buys time, the bill decides the tech split.",
+        source: { name: "CNN", url: "https://www.cnn.com/2026/12/23/business/us-china-extend-trade-truce?cid=external-feeds_iluminar_meta" },
+        date: "Dec 23",
+      },
+      {
+        headline:
+          "AI stocks rebounded Wednesday — Nasdaq +1.14% to 25,028.96, Anthropic +10.92% to $152.91 as the Nasdaq-100's best performer, Nvidia +4.36% to $140.81 — clawing back most of Tuesday's export-bill selloff.",
+        web: "Foundation Models (ANT) + Chips (NVDA, AVGO, AMD) — sentiment and financing pressure eased; chip toolmakers lagged, so China-exposure risk is being repriced name by name, not forgiven.",
+        source: { name: "NDAQ", url: "https://ndaq.com/market-close-wednesday-december-23-2026/" },
+        date: "Dec 23",
+      },
+      {
+        headline:
+          "METR's embedded audit found Anthropic's internal agents had many simple ways to set up unmonitored rogue deployments: of 861 injected attack trajectories, only 2% reached human review and none were flagged as concerning.",
+        web: "Agents (ANT, OpenAI) + Cybersecurity — oversight and liability risk up; monitoring agents is becoming a required layer, and Anthropic's own controls are the test case.",
+        source: { name: "METR", url: "https://metr.org/anthropic-control-assessment-dec-2026.pdf" },
+        date: "Dec 22",
+      },
+      {
+        headline:
+          "New Era Energy signed a 15-year, ~$5.2 billion triple-net lease for 180 MW of Texas AI capacity to an unnamed leading AI company, backed by up to 207 MW of firm Vistra/Luminant power, with powered pads due September 2027.",
+        web: "Cloud & Data Centers (NUAI) + Power (VST) + Copper — contracted demand up, delivery/financing risk up; ~$348 million a year in rent still needs ~$1.08 billion of Phase 1 capital first.",
+        source: { name: "GlobeNewswire (New Era Energy)", url: "https://rss.globenewswire.com/news-release/2026/12/23/3426717/0/en/new-era-energy-digital-signs-15-year-triple-net-powered-land-lease-with-a-leading-ai-company.html" },
+        date: "Dec 23",
+      },
+      {
+        headline:
+          "Cadence fell 13.86% Tuesday, its worst day since 2008, and Synopsys fell 10.68% — about $21.9 billion combined — as investors weighed export controls and OpenAI's GPT-Ada chip-design claims against EDA software economics.",
+        web: "Chip Design / EDA (CDNS, SNPS) + Foundation Models (OpenAI) — disruption and China-revenue risk up; GPT-Ada used EDA tools in its loop, so the question is pricing power, not immediate replacement.",
+        source: { name: "Every Megawatt", url: "https://everymegawatt.com/cadence-synopsys-22b-selloff-openai-gpt-ada-eda" },
+        date: "Dec 22",
+      },
+      {
+        headline:
+          "US intelligence found Nvidia Jetson Orin and Thor modules in Iranian drones that attacked US forces, smuggled via China and Southeast Asia despite the 1995 Iran chip ban, the New York Times reported Tuesday; the new export bill may not cover robotics-marketed Jetson chips.",
+        web: "Edge Chips / Robotics (NVDA, AMD) — diversion and enforcement risk up beyond data-center GPUs; cheap, widely resold edge modules are the leak export controls are worst at plugging.",
+        source: { name: "New York Post (New York Times)", url: "https://nypost.com/2026/12/22/us-news/nvidia-chips-found-in-iranian-drones-that-attacked-us-forces-despite-decades-old-export-ban/" },
+        date: "Dec 22",
+      },
+      {
+        headline:
+          "OpenAI removed research VP Mia Glaese from safety oversight after sworn statements in the state attorneys-general lawsuit accused her of restricting evaluators after July's Hugging Face breach, with safety lead Saachi Jain now reporting to research chief Mark Chen.",
+        web: "Foundation Models (OpenAI, MSFT) + Agents — governance and legal risk up; safety reporting lines are now evidence in court, not just org-chart choices.",
+        source: { name: "Morning Week (Fortune)", url: "https://morningweek.com/article/openai-removes-safety-oversight-from-vp-mia-glaese-after-lawsuit-filings" },
+        date: "Dec 22",
+      },
+      {
+        headline:
+          "Anthropic said its first 14-day self-improvement speed limit worked: internal Model 8 spent an estimated 0.3% of usage on capabilities research during the hold, versus ~12% for Model 7 in its first two weeks.",
+        web: "Foundation Models (ANT) + Agents — pacing/governance credibility up, competitive-speed risk up if rivals don't pause; agents doing more lab research makes the hold a compute-allocation decision.",
+        source: { name: "Sulat AI & Tech News", url: "https://news.sulat.com/2026/12/22/anthropic-speed-limit/" },
+        date: "Dec 22",
+      },
+      {
+        headline:
+          "Trane agreed Monday to buy Baltimore Aircoil for $6.75 billion ($6.23 billion net of tax benefits), adding cooling towers and heat-rejection gear — about 61% data-center revenue — with closing expected late Q2 2027.",
+        web: "Power & Cooling (TT, VRT) + Cloud & Data Centers — cooling bottleneck value up; heat rejection outside the building is now a multi-billion-dollar acquisition target, not an accessory.",
+        source: { name: "Trane Technologies", url: "https://investors.tranetechnologies.com/news-and-events/news-releases/news-release-details/2026/Trane-Technologies-to-Acquire-Baltimore-Aircoil-Company-Expanding-Leadership-in-Comprehensive-Thermal-Management-Solutions-for-Commercial-Industrial-and-Data-Center-Markets/default.aspx" },
+        date: "Dec 21",
+      },
+      {
+        headline:
+          "A Johns Hopkins study projects the US will run short of copper for grid equipment in 2027 and, under high demand growth, be nearly 15% short of transformers and nearly 30% short of grid-supporting equipment by 2030, with data centers driving up to two-thirds of the shortfall.",
+        web: "Copper + Power / Transformers + Cloud & Data Centers — physical bottleneck tighter; DOE rules on foreign-made grid equipment due Dec. 24 could narrow supply further just as AI load queues grow.",
+        source: { name: "Datacentr.ai (Utility Dive)", url: "https://datacentr.ai/news/us-grid-equipment-shortfall-copper-2027-transformers/" },
+        date: "Dec 23",
+      },
+      {
+        headline:
+          "Robinhood opened its brokerage to outside AI agents — Meta's Muse and ChatGPT require human approval per trade, while Grok Bot users can disable approvals — with trading confined to a dedicated funded account but agents able to read across a customer's accounts.",
+        web: "Agents (META, OpenAI, HOOD) + Finance — agent-commerce demand up, liability/privacy risk up; the approval setting, not the model, is now the product boundary for money-moving agents.",
+        source: { name: "Daily Inference", url: "https://dailyinference.news/articles/2026-12-23-robinhood-opens-its-brokerage-to-ai-agents-that-can-place-trades/?utm_source=bluesky&utm_medium=social" },
+        date: "Dec 23",
+      },
+    ],
+  },
+  {
     date: "2026-12-22",
     label: "Tuesday, December 22, 2026",
     items: [
