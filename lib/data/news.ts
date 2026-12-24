@@ -22,6 +22,89 @@ export interface NewsEdition {
 
 export const NEWS_EDITIONS: NewsEdition[] = [
   {
+    date: "2026-12-24",
+    label: "Thursday, December 24, 2026",
+    items: [
+      {
+        headline:
+          "President Trump said Thursday he will sign Congress's unanimous AI chip-export bill — \"I think it's a bill that can cause lots of problems, but I'm going to sign it\" — tightening advanced-chip and chipmaking-equipment exports to China and requiring chip tracking, despite Beijing's retaliation threats.",
+        web: "Chips (NVDA, AMD, AVGO) + Chip Equipment (ASML, AMAT, LRCX) + Rare Earths (MP, USAR) — China revenue and equipment risk up, rare-earth retaliation risk up; the six-month trade truce does not cover export controls.",
+        source: { name: "Reuters", url: "https://www.reuters.com/world/trump-sign-chip-export-controls-into-law-soon-nbc-news-reports-2026-12-24/" },
+        date: "Dec 24",
+      },
+      {
+        headline:
+          "Stocks rose in Thursday's shortened Christmas Eve session — Nasdaq +0.63% to 25,187.15, S&P 500 +0.71%, Dow +0.86% — but AMD, Micron, Intel, Marvell, Arm and Applied Materials closed lower after Trump's signing comments, and MP Materials lost about 5%.",
+        web: "Chips (AMD, MU, INTC, MRVL, ARM, AMAT) + Rare Earths (MP) — broad risk appetite up, export-exposed names repriced down; the truce lifted the market, the bill capped the chip rally.",
+        source: { name: "BBN Times", url: "https://www.bbntimes.com/technology/nasdaq-composite-adds-0-63-to-25-187-15-even-as-trump-says-he-will-sign-the-ai-chip-export-bill" },
+        date: "Dec 24",
+      },
+      {
+        headline:
+          "SK Hynix said Thursday it will put $10 billion in cash, in quarterly installments through 2027, into an externally managed AI and semiconductor fund — not its own chip plants — with amount and timing still changeable.",
+        web: "Memory / HBM (SK Hynix 000660.KS, MU) + Chips — AI investment demand up, capital-allocation risk up; memory profits are being recycled into the wider AI ecosystem rather than only fab capacity.",
+        source: { name: "The Hindu BusinessLine", url: "https://www.thehindubusinessline.com/info-tech/south-koreas-sk-hynix-to-invest-10-billion-in-ai-semiconductors/article71851311.ece" },
+        date: "Dec 24",
+      },
+      {
+        headline:
+          "China's Z.ai (Zhipu) published open weights for GLM-5.4, a 754-billion-parameter Loop Transformer with a 1-million-token context, on December 23 — under a custom license requiring a Z.ai security review for model-hosting businesses over $1 billion in revenue.",
+        web: "Foundation Models (OpenAI, ANT, META) + Cloud & Data Centers (NVDA, AMD) — open-model price pressure up, self-hosting compute demand up; a ~780 GB checkpoint still needs multi-GPU data-center hardware to run.",
+        source: { name: "EastFrontier", url: "https://eastfrontier.com/2026/12/24/z-ai-opens-glm-5-4s-754b-weights-with-a-tighter-license-for-big-ai-hosts/" },
+        date: "Dec 24",
+      },
+      {
+        headline:
+          "OpenAI CEO Sam Altman proposed December 23 a new federal agency for frontier AI that would set common capability limits, require safety cases to advance beyond them, inspect labs, and eventually limit how smart AI can be relative to people — a proposal, with no bill yet.",
+        web: "Foundation Models (OpenAI, ANT, MSFT, GOOGL) + Agents — regulatory and pacing risk up; if enacted, capability growth becomes a licensed, inspected activity, favoring labs that can afford compliance.",
+        source: { name: "TechCrunch", url: "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/" },
+        date: "Dec 23",
+      },
+      {
+        headline:
+          "OpenAI said December 22 every research job involving inference must now be covered by an approved safety case before it runs, enforced automatically by its Control Room system, after at least 41 pauses in frontier runs from September through November.",
+        web: "Foundation Models (OpenAI, MSFT) + Agents + Cybersecurity — research-speed cost up, oversight credibility up; safety review is now a runtime gate on compute, not a policy document.",
+        source: { name: "OpenAI", url: "https://openai.com/index/openai-safety-cases-update/" },
+        date: "Dec 22",
+      },
+      {
+        headline:
+          "Microsoft began rolling out Anthropic's Claude Opus 5.6 and Sonnet 5.6 across Copilot, Word, Excel and PowerPoint on December 22, with Opus requiring a data-retention opt-in for organizations outside the eligible subprocessor group.",
+        web: "Foundation Models (ANT, OpenAI) + Software (MSFT) — distribution demand up for Anthropic, model-choice pressure up inside Microsoft 365; the retention terms, not the model, are the enterprise gating item.",
+        source: { name: "WindowsForum", url: "https://windowsforum.com/news/claude-opus-5-6-and-sonnet-5-6-roll-out-to-microsoft-copilot-with-opus-data-retention-terms-to-review.458106/" },
+        date: "Dec 22",
+      },
+      {
+        headline:
+          "CoreWeave plans to invest more than $6.1 billion in phases in a 140 MW AI data center in Ellisville, Mississippi, announced December 21 with state tax incentives and Mississippi Power supply, but no construction start or opening date yet.",
+        web: "Cloud & Data Centers (CRWV, NVDA) + Power + Copper — contracted capacity demand up, financing/delivery risk up; at ~$44 million per MW, approvals and power delivery decide whether this becomes shipped compute.",
+        source: { name: "Office of Governor Tate Reeves", url: "https://governorreeves.ms.gov/coreweave-plans-more-than-6-1-billion-multiyear-investment-in-ellisville/" },
+        date: "Dec 21",
+      },
+      {
+        headline:
+          "Generac jumped about 6.4% Thursday after Piper Sandler called the Energy Department's proposed foreign-made grid-equipment rule milder than feared, against a reported ~$4.5 billion data-center backlog including ~$2.4 billion of Amazon deliveries in 2027–2028.",
+        web: "Power & Cooling (GNRC, VRT, ETN) + Cloud & Data Centers (AMZN) — backup-power demand up, regulatory-delay risk down but not gone; the bottleneck shifts from permission to ship to factory capacity to deliver.",
+        source: { name: "TradingView (GuruFocus)", url: "https://www.tradingview.com/news/gurufocus:922f1b908094b:0-piper-sandler-calls-grid-rule-milder-than-feared-as-generac-stock-jumps-6-4/" },
+        date: "Dec 24",
+      },
+      {
+        headline:
+          "Nvidia's year-end letter outlined DSX POD modular data centers it says can deploy in 14 days instead of six months if site power and cooling are ready, plus Kyber Galaxy — 72 Rubin GPUs and 36 Vera CPUs with SpaceX for orbital computing in 2027.",
+        web: "Chips (NVDA) + Cloud & Data Centers (DELL, Schneider Electric) + Power — deployment-speed demand up, execution risk up; containers don't remove the power, land and cooling wait at the other end.",
+        source: { name: "Chip Dispatch", url: "https://chipdispatch.com/articles/72-rubin-gpus-plus-36-vera-cpus-nvidia-s-kyber-galaxy-goes-orbital" },
+        date: "Dec 24",
+      },
+      {
+        headline:
+          "Mujin raised a $168 million Series D extension — $70 million equity from backers including DENSO plus $98 million debt — announced December 22 to expand its MujinOS physical-AI software across factory and warehouse robots.",
+        web: "Robotics / Physical AI (DENSO) + Agents — factory-automation demand up, debt-funded growth risk up; the value is concentrating in the robot-control software layer, not the robot arms.",
+        source: { name: "Mujin", url: "https://mujin-corp.com/resources/news/mujin-secures-168-million-in-series-d-extension-to-accelerate-physical-ai-and-global-industrial-automation" },
+        date: "Dec 22",
+      },
+    ],
+  },
+  {
     date: "2026-12-23",
     label: "Wednesday, December 23, 2026",
     items: [
