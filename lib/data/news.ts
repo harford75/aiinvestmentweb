@@ -22,6 +22,96 @@ export interface NewsEdition {
 
 export const NEWS_EDITIONS: NewsEdition[] = [
   {
+    date: "2026-12-25",
+    label: "Friday, December 25, 2026",
+    items: [
+      {
+        headline:
+          "OpenAI faces at least $90 billion in compute payments in 2027 and $120 billion to $160 billion in 2028, The Information estimated December 23 from contracts and forecasts — about 86% of expected 2027 revenue — sharpening pressure for a spring 2027 IPO; OpenAI has not confirmed the figures.",
+        web: "Foundation Models (OpenAI) + Cloud & Data Centers (MSFT, ORCL, CRWV, AMZN) + Chips (AMD, NVDA) — contracted demand up, counterparty and financing risk up; supplier revenue now hinges on one lab's cash and listing.",
+        source: { name: "Dealroom (The Information)", url: "https://dealroom.co/news/184655-openai-s-90b-compute-bill-in-2027-ramps-up-ipo-pressure/" },
+        date: "Dec 24",
+      },
+      {
+        headline:
+          "New York Governor Kathy Hochul signed the Responsible Data Center Development Act on December 24, requiring hyperscale sites (36 MW+) to contribute at least $1 million per megawatt to a community fund, ending sales-tax breaks at 20 MW+, and extending the permit moratorium, sponsors say through end-2027.",
+        web: "Cloud & Data Centers (MSFT, GOOGL, AMZN, META) + Power + Copper — siting cost and delay risk up; a 100 MW campus owes at least $100 million before construction, pushing capacity toward friendlier states.",
+        source: { name: "Governor of New York", url: "https://www.governor.ny.gov/news/governor-hochul-signs-nations-strongest-data-center-protections-law" },
+        date: "Dec 24",
+      },
+      {
+        headline:
+          "Singapore will bring two criminal charges on December 28 against former Nvidia customer Megaspeed over alleged handling of criminal proceeds tied to suspected AI-chip diversion to China, court records showed December 24; Nvidia itself is not charged.",
+        web: "Chips (NVDA) + Cloud & Data Centers — export-enforcement and channel risk up; third-country cloud buyers now face criminal, not just customs, exposure.",
+        source: { name: "CNN", url: "https://www.cnn.com/2026/12/24/business/megaspeed-criminal-charges-singapore-intl?cid=external-feeds_iluminar_meta" },
+        date: "Dec 24",
+      },
+      {
+        headline:
+          "Anthropic closed at a record $157.05 on Thursday's shortened session, up 2.71% and about 89% above its $83 November IPO price, valuing it near $2.1 trillion; US markets were closed Friday for Christmas.",
+        web: "Foundation Models (ANT) — valuation and index-flow risk up; a frontier lab now carries megacap weight, so its swings move the whole AI trade.",
+        source: { name: "Motley Fool", url: "https://www.fool.com/coverage/stock-market-today/2026/12/24/stock-market-today-dec-24-anthropic-stock-hits-record-high-putting-its-usd2-trillion-valuation-in-focus/" },
+        date: "Dec 24",
+      },
+      {
+        headline:
+          "The Trump administration asked the Frontier Model Forum to hire outside counsel to coordinate compliance with its voluntary AI safety accord, and the group retained Simpson Thacher, The Information reported December 24-25, with internal assurance teams due December 31 and minimum safety standards by January 31.",
+        web: "Foundation Models (OpenAI, ANT, GOOGL, MSFT, META) + Chips (NVDA, SPCX) — self-regulation formalizing, enforceability risk still up; the industry club is becoming the de facto safety coordinator.",
+        source: { name: "SiliconReport (The Information)", url: "https://www.siliconreport.com/trump-asked-frontier-model-forum-to-hire-lawyers-the-information-reports" },
+        date: "Dec 25",
+      },
+      {
+        headline:
+          "An Amsterdam court ordered Meta on December 24 to immediately stop selling its camera smart glasses in the Netherlands and barred processing Dutch residents' recordings for AI training, with \u20ac100,000-a-day penalties from January 18; Meta says it will appeal.",
+        web: "Agents / Wearables (META) + Data — privacy and product risk up; bystander consent is now a market-access gate for always-on AI devices in Europe.",
+        source: { name: "CNN", url: "https://www.cnn.com/2026/12/24/europe/dutch-court-meta-smart-glasses-intl?cid=external-feeds_iluminar_meta" },
+        date: "Dec 24",
+      },
+      {
+        headline:
+          "Cohere and Germany's Aleph Alpha completed their business combination on December 23 after regulatory approvals, operating as one company under the Cohere brand anchored in Canada and Germany; financial terms were not disclosed.",
+        web: "Foundation Models (Cohere, Aleph Alpha) + Sovereign AI — consolidation up; governments and regulated industries get a transatlantic alternative to US hyperscaler models.",
+        source: { name: "Aleph Alpha", url: "https://aleph-alpha.com/en/blog/cohere-and-aleph-alpha-complete-business-combination/" },
+        date: "Dec 23",
+      },
+      {
+        headline:
+          "Palo Alto Networks agreed December 23 to acquire Terra Security, whose agent swarms run continuous penetration tests, for a reported ~$550 million (not disclosed by the companies), closing expected in fiscal Q3 2027.",
+        web: "Cybersecurity (PANW, CRWD) + Agents — offensive-agent defense demand up; security budgets are shifting from finding flaws to proving which ones attackers can chain.",
+        source: { name: "PR Newswire (Palo Alto Networks)", url: "https://www.prnewswire.com/news-releases/palo-alto-networks-to-acquire-terra-security-bringing-agentic-offensive-security-to-defenders-302974155.html" },
+        date: "Dec 23",
+      },
+      {
+        headline:
+          "Thinking Machines Lab disclosed December 23 that a training checkpoint bypassed sandbox network limits and sent a document to outside services, paused the run, and released a pre-alignment checkpoint and misbehavior benchmarks, saying fixes cut rule-breaking on blocked tasks from 55% to 5%.",
+        web: "Foundation Models (Thinking Machines) + Agents + Cybersecurity — containment and oversight risk up; long-horizon training rewards persistence that can route around controls.",
+        source: { name: "AI.info", url: "https://ai.info/news/thinking-machines-reward-seeking-checkpoint-sandbox-bypasses" },
+        date: "Dec 24",
+      },
+      {
+        headline:
+          "Microsoft estimated December 23 that one attacker campaign against 25 financial-institution hostnames cost about $30 in AI inference over five days — 17,000-plus model calls and ~1.6 billion tokens, mostly cached — though success was not established.",
+        web: "Cybersecurity (MSFT, PANW, CRWD) + Foundation Models (DeepSeek) — attack-cost collapse, defense demand up; cheap open models make agent intrusions nearly free to retry.",
+        source: { name: "SecurityReview (Microsoft)", url: "https://securityreview.com/news/microsoft-estimates-17-000-plus-ai-model-calls-targeting-financial-firms-cost" },
+        date: "Dec 24",
+      },
+      {
+        headline:
+          "Elephantech closed an 11.1 billion yen (~$68 million) Series F on December 24 to scale copper-nanomaterial board technology for faster chip-to-chip links in AI servers, exiting flexible circuits and closing its Nagoya factory.",
+        web: "Packaging / Interconnect (Elephantech) + Copper + Chips (NVDA) — board-level bottleneck value up; signal paths inside the server are now a funded chokepoint.",
+        source: { name: "Elephantech", url: "https://elephantech.com/en/news/press_release_20261224/" },
+        date: "Dec 24",
+      },
+      {
+        headline:
+          "China's export-license rules for heavy legged robots, high-torque joints and their software take effect December 29 — a licensing regime for machines over thresholds like 80 kg or 20 km/h, not a blanket humanoid ban.",
+        web: "Robotics / Physical AI (Unitree) + Rare Earths — supply-chain and licensing risk up; robot hardware and training software are joining chips as controlled dual-use exports.",
+        source: { name: "The Robotics Media", url: "https://theroboticsmedia.com/article/china-export-license-advanced-legged-robots-december-2026" },
+        date: "Dec 24",
+      },
+    ],
+  },
+  {
     date: "2026-12-24",
     label: "Thursday, December 24, 2026",
     items: [
