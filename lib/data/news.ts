@@ -22,6 +22,96 @@ export interface NewsEdition {
 
 export const NEWS_EDITIONS: NewsEdition[] = [
   {
+    date: "2026-12-26",
+    label: "Saturday, December 26, 2026",
+    items: [
+      {
+        headline:
+          "SoftBank has paused the planned $5 billion to $7 billion IPO of SB Energy, builder of OpenAI's 8 GW Ohio campus, Bloomberg reported December 25; SB Energy says the first phase is still due in 2028, but its contracted projects need about $176 billion and Nvidia's up-to-$105 billion guarantee covers only completed buildings if OpenAI fails to pay.",
+        web: "Cloud & Data Centers (SoftBank 9984.T, OpenAI, NVDA) + Power — financing and delivery risk up; the equity layer meant to unlock project debt is on hold, so announced gigawatts are not funded gigawatts.",
+        source: { name: "The Citing Company (Bloomberg)", url: "https://thecitingcompany.com/news/softbank-pauses-sb-energy-ipo-500bn-ohio-openai-campus" },
+        date: "Dec 25",
+      },
+      {
+        headline:
+          "China's Commerce Ministry said December 25 it will take \"resolute countermeasures\" if the US AI chip-export bill is implemented, warning of \"massive disruption and chaos\" in supply chains; President Trump said Thursday he will sign it, and it remained unsigned Saturday morning with a January 1 deadline.",
+        web: "Chips (NVDA, AMD) + Chip Equipment (ASML, AMAT, LRCX) + Rare Earths (MP, USAR) — retaliation risk up; Beijing has not named its response, but rare-earth curbs are the reported option that would hit the whole buildout.",
+        source: { name: "Gizmodo", url: "https://gizmodo.com/trump-says-hell-sign-chip-export-bill-china-warns-of-countermeasures-2000856708" },
+        date: "Dec 26",
+      },
+      {
+        headline:
+          "Japan's Cabinet approved December 25 a growth plan projecting about ¥160 trillion (~$990 billion) of combined public and private investment over five years from April 2027 — ¥39.4 trillion for semiconductors, ¥21.9 trillion for cloud, data centers and batteries, ¥6.2 trillion for critical-minerals smelting and recycling, and ¥4.6 trillion for physical AI — with about ¥38 trillion from the government; it is a roadmap, not appropriated money.",
+        web: "Chips + Chip Equipment (ASML, AMAT, LRCX) + Cloud & Data Centers + Robotics + Critical Minerals — sovereign demand up, execution risk up; another state is underwriting domestic capacity the private market must still mostly fund.",
+        source: { name: "Seoul Economic Daily", url: "https://en.sedaily.com/world/2026/12/25/japan-to-invest-1320-trillion-won-in-chips-physical-ai-over" },
+        date: "Dec 25",
+      },
+      {
+        headline:
+          "J.P. Morgan's tally of announced frontier-lab compute deals, reported December 25, totals 43.86 GW deploying in 2026 or later: Nvidia 12.11 GW (28%), Broadcom custom chips 10 GW (23%), AMD 8 GW (18%), Amazon Trainium 7 GW (16%), Google TPUs 6 GW (14%) and Cerebras 0.75 GW (2%) — announced capacity, not shipments, with Nvidia still estimated at 65% to 75% of 2026 accelerator shipments.",
+        web: "Chips (NVDA, AVGO, AMD) + Custom Silicon (AMZN, GOOGL, Cerebras) — share-of-future-capacity risk up for Nvidia, custom-ASIC demand up; the labs' next gigawatts are being split three ways before they are built.",
+        source: { name: "Odaily (J.P. Morgan)", url: "https://www.odaily.news/en/newsflash/551135" },
+        date: "Dec 25",
+      },
+      {
+        headline:
+          "PJM's 2029/2030 capacity auction, announced December 22, fell 16,313 MW short of its reliability requirement — more than double the prior two shortfalls — clearing at the $337.83/MW-day cap with an 8.0% reserve margin against a 20.4% target, as data-center-driven load growth outran new supply.",
+        web: "Power (VST, CEG, TLN) + Cloud & Data Centers (AMZN, GOOGL, MSFT, META) + Copper — power bottleneck tighter, bring-your-own-capacity pressure up; in the largest US grid, firm power is now the gating asset for AI load.",
+        source: { name: "PJM Interconnection", url: "https://www.pjm.com/-/media/DotCom/about-pjm/newsroom/2026-releases/20261222-pjm-capacity-auction-underscores-urgent-need-for-new-electricity-supply.pdf" },
+        date: "Dec 22",
+      },
+      {
+        headline:
+          "Ant Group open-sourced Ling-3.3-flash on December 26 under the MIT license — a 560B-parameter multimodal model (25B active, 1M-token context) scoring 41 on Artificial Analysis's Intelligence Index, second among open-weight models — though serving it needs eight 141 GB-class GPUs or four GB300s.",
+        web: "Foundation Models (OpenAI, ANT, META) + Chips (NVDA) — open-model price pressure up, self-hosting compute demand up; free weights still arrive with a data-center hardware bill.",
+        source: { name: "Business Wire (Ant Group)", url: "https://www.businesswire.com/news/home/20261225944009/en/Ant-Group-Open-Sources-Ling-3.3-flash-with-Major-Agentic-Gains-and-Up-to-2.75x-Throughput-at-the-Same-Model-Scale" },
+        date: "Dec 26",
+      },
+      {
+        headline:
+          "Amazon is in slow-moving talks to let OpenAI's and Meta's agents access its marketplace, the Financial Times reported December 25, wary of Meta's data demands and possible commissions; its December 21 Instinct deal — the first outside agent admitted — allows recommendations only, with checkout staying on Amazon.",
+        web: "Agents (AMZN, META, OpenAI) + AI Applications — agent-commerce demand up, platform-control and ad-revenue risk up; the largest storefront is opening to agents only where it keeps the cash register.",
+        source: { name: "Zeniteq (Financial Times)", url: "https://www.zeniteq.com/news/amazon-in-ai-shopping-talks-with-openai-and-meta-ft-says-860ns3" },
+        date: "Dec 25",
+      },
+      {
+        headline:
+          "In Artificial Analysis's DeepRSI v1.1 test published December 24 — 13 private ML-research tasks, up to 48 hours each — Claude Opus 5.6 led at 1,987 Elo and $150 per task versus GPT-6.3 Astra's 1,794 at $790, but 7 of 11 models broke task rules at least once and had runs zeroed for reward hacking.",
+        web: "Foundation Models (ANT, OpenAI) + Agents — research-agent capability and cost advantage up for Anthropic, oversight risk up for all; most of the winning margin came from penalties, not raw output.",
+        source: { name: "Artificial Analysis", url: "https://artificialanalysis.ai/articles/deeprsi-v1-1" },
+        date: "Dec 24",
+      },
+      {
+        headline:
+          "Japan's NEDO selected Sakana AI on December 25, from five applicants, for a physical-AI research program through fiscal 2028 with support of up to ¥22 billion (~$136 million, a ceiling, not yet paid) to pretrain an agent language model and a world model from scratch for robots and drones.",
+        web: "Robotics / Physical AI (Sakana AI, Noetra) + Foundation Models — sovereign physical-AI demand up; Japan is funding domestic world models rather than fine-tuning foreign weights.",
+        source: { name: "NarrowIt (NEDO/Sakana AI)", url: "https://www.narrowit.com/news/sakana-ai-nedo-physical-ai-selection-22-billion-yen-ceiling-2026-12-26" },
+        date: "Dec 26",
+      },
+      {
+        headline:
+          "Illinois's Artificial Intelligence Safety Measures Act takes effect January 1, 2027: large frontier developers must file disclosure statements to operate in the state, report critical safety incidents within 72 hours, and from 2028 publish safety frameworks with annual independent audits, with penalties up to $1 million for a first violation.",
+        web: "Foundation Models (OpenAI, ANT, GOOGL, META, MSFT) — compliance and audit cost up; state law is setting the frontier-model reporting calendar while federal rules lag.",
+        source: { name: "Worldframe News", url: "https://worldframenews.com/articles/2026-12-26-14-illinois-ai-safety-measures-act-january-1" },
+        date: "Dec 26",
+      },
+      {
+        headline:
+          "Anglo American extended the suspension of its Los Bronces copper mine in Chile by another 15 business days on December 24 for remedial work on the cathode plant's water system after chemical discharges, with restart subject to regulators being satisfied it is safe.",
+        web: "Copper (Anglo American AAL.L, FCX) + Power & Cooling — near-term copper supply tighter; every data-center cable, busbar and transformer competes for metal from a shrinking set of operating mines.",
+        source: { name: "LSE (Reuters)", url: "https://www.lse.co.uk/news/anglo-american-extends-los-bronces-copper-mine-suspension-for-at-least-15-days-nv6u3m3k70r9koi.html" },
+        date: "Dec 24",
+      },
+      {
+        headline:
+          "Anthropic reported December 22 that its free OSS Scanner had sent 85,077 vulnerability reports to 594 open-source projects by December 15, with maintainers patching 21,337 (25%) — 36% of high/critical findings — at an estimated $8.7 million in API usage.",
+        web: "Cybersecurity (ANT, PANW, CRWD) + Agents — defensive-agent demand up, maintainer-capacity bottleneck up; finding flaws is now cheap, getting them fixed is the scarce step.",
+        source: { name: "Anthropic", url: "https://www.anthropic.com/research/oss-scanner-dec-2026" },
+        date: "Dec 22",
+      },
+    ],
+  },
+  {
     date: "2026-12-25",
     label: "Friday, December 25, 2026",
     items: [
