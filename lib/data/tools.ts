@@ -33,6 +33,7 @@ export const TOOL_SLUGS: Record<string, string> = {
   Perplexity: "perplexity",
   Grok: "grok",
   "Meta AI": "meta-ai",
+  Muse: "muse",
   Grammarly: "grammarly",
   Midjourney: "midjourney",
   "Adobe Firefly": "adobe-firefly",
@@ -148,6 +149,20 @@ export const TOOL_PROFILES: ToolProfile[] = [
     bestFor: "Casual questions, quick images, and anyone who lives in Meta's apps and wants zero setup.",
     skipIf: "Deep document work, long research, or professional writing — the specialists do those better.",
     starter: "In WhatsApp, open Meta AI and ask: “Plan a three-day weekend in Baltimore with one museum, one hike, and one great dinner.”",
+  },
+  {
+    slug: "muse",
+    name: "Muse",
+    url: "https://muse.ai",
+    tagline: "Meta's personal agent — it doesn't just answer, it does the errand.",
+    about:
+      "Meta's personal AI agent (muse.ai). Where a chatbot waits for your next message, Muse has its own computer and browser, a memory of you and your projects, and — with your permission — connections to your email, calendar, and accounts. It researches, compares and shops (asking your approval before it spends or sends anything), schedules and reminds, watches for things while you're away, and builds websites, apps, and documents. It is Lesson 5's agent, aimed at one person's life rather than a company's workflow. Not to be confused with Meta AI, the free chatbot inside Facebook, Instagram, and WhatsApp.",
+    pricing: "Free plan available; paid plans for more use — check muse.ai for current plans.",
+    freeTier: "A real free plan — enough to hand it everyday tasks and see how it works; heavier use is what the paid plans are for.",
+    difficulty: "Easy",
+    bestFor: "Anyone who wants an agent that remembers their life and finishes multi-step jobs — research, shopping, scheduling, reminders, building things — not just answers questions.",
+    skipIf: "You only want quick answers in a chat window (Meta AI or ChatGPT is simpler), or you're not comfortable connecting accounts — Muse's power comes from the access you grant it.",
+    starter: "“Watch for roundtrip flights from my airport under $100 and tell me when one appears — and check my calendar before you suggest dates.”",
   },
   {
     slug: "perplexity",

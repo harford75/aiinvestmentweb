@@ -39,18 +39,19 @@ export const COURSE_SYLLABUS: { number: number; title: string }[] = [
   { number: 4, title: "AI That Sees and Hears — Images, Video, and Voice" },
   { number: 5, title: "Agents — When AI Stops Answering and Starts Doing" },
   { number: 6, title: "Limits, Risks, and What AI Can't Do" },
-  { number: 7, title: "Inside the Transformer — Attention, In Depth" },
-  { number: 8, title: "Reinforcement Learning — Teaching Machines to Want" },
-  { number: 9, title: "How Frontier Models Are Really Built — The Full Training Pipeline" },
-  { number: 10, title: "Retrieval and Memory — RAG, Embeddings, and Vector Search" },
-  { number: 11, title: "Small and Fast — Distillation, Quantization, and AI on the Edge" },
-  { number: 12, title: "The Business of AI — Unit Economics and Moats" },
-  { number: 13, title: "Scaling Laws and Emergence" },
-  { number: 14, title: "Alignment — The Specification Problem" },
-  { number: 15, title: "Interpretability — Opening the Black Box" },
-  { number: 16, title: "Evaluation Science — Benchmarks and How They Lie" },
-  { number: 17, title: "Governance — Policy, Compute, and Control" },
-  { number: 18, title: "The Frontier — Open Problems and What Comes Next" },
+  { number: 7, title: "Personal Agents in Practice — An AI With Your Life in It" },
+  { number: 8, title: "Inside the Transformer — Attention, In Depth" },
+  { number: 9, title: "Reinforcement Learning — Teaching Machines to Want" },
+  { number: 10, title: "How Frontier Models Are Really Built — The Full Training Pipeline" },
+  { number: 11, title: "Retrieval and Memory — RAG, Embeddings, and Vector Search" },
+  { number: 12, title: "Small and Fast — Distillation, Quantization, and AI on the Edge" },
+  { number: 13, title: "The Business of AI — Unit Economics and Moats" },
+  { number: 14, title: "Scaling Laws and Emergence" },
+  { number: 15, title: "Alignment — The Specification Problem" },
+  { number: 16, title: "Interpretability — Opening the Black Box" },
+  { number: 17, title: "Evaluation Science — Benchmarks and How They Lie" },
+  { number: 18, title: "Governance — Policy, Compute, and Control" },
+  { number: 19, title: "The Frontier — Open Problems and What Comes Next" },
 ];
 
 export const LESSONS: Lesson[] = [
@@ -611,7 +612,7 @@ export const LESSONS: Lesson[] = [
       {
         type: "map",
         node: "openai",
-        text: "The chatbot is the storefront of the entire web. ChatGPT (OpenAI), Claude (Anthropic), Gemini (Google), Copilot (Microsoft), and Meta AI sit at the top of the Models and Apps layers, and they are the reason every layer beneath them gets paid. The strategic fight is distribution: Google slips Gemini into Search and Android, Microsoft puts Copilot into Windows and Office, and Apple rents other companies' models for its devices. Owning the shelf can matter as much as owning the model — which is why the storefronts are worth fighting over.",
+        text: "The chatbot is the storefront of the entire web. ChatGPT (OpenAI), Claude (Anthropic), Gemini (Google), Copilot (Microsoft), and Meta AI sit at the top of the Models and Apps layers — and Meta's Muse shows where the storefront is heading: a personal agent with its own computer, memory, and connected accounts, which is Lesson 5's subject, and they are the reason every layer beneath them gets paid. The strategic fight is distribution: Google slips Gemini into Search and Android, Microsoft puts Copilot into Windows and Office, and Apple rents other companies' models for its devices. Owning the shelf can matter as much as owning the model — which is why the storefronts are worth fighting over.",
       },
       { type: "part", title: "Check yourself", minutes: 0 },
       {
@@ -893,7 +894,7 @@ export const LESSONS: Lesson[] = [
       {
         type: "map",
         node: "openai",
-        text: "The labs raced to ship this first. OpenAI folded agent features into ChatGPT — a mode that browses, books, and fills in forms for you — while Anthropic taught Claude to operate a computer the way you do, mouse and all. On the map they sit in the Models layer, but agents are why the Apps layer is being rebuilt: every app is now asking whether it serves the human directly, or the human's agent.",
+        text: "The labs raced to ship this first. OpenAI folded agent features into ChatGPT — a mode that browses, books, and fills in forms for you — while Anthropic taught Claude to operate a computer the way you do, mouse and all. Meta's Muse is the personal version of the same idea: an agent with its own computer and browser, a memory of you, and connections to your email, calendar, and accounts, which researches, shops, schedules, and builds for one person — asking approval before it spends money or sends anything in your name. On the map they sit in the Models layer, but agents are why the Apps layer is being rebuilt: every app is now asking whether it serves the human directly, or the human's agent.",
       },
       { type: "part", title: "Tools: how a model touches the world", minutes: 6 },
       {
@@ -1169,6 +1170,151 @@ export const LESSONS: Lesson[] = [
           "It's Lesson 2's bill acting as a moat. Anyone can build on top of the frontier through an API; almost nobody can afford to build the frontier itself. That concentration is an economic fact first and a policy problem second.",
       },
     ],
+    nextTitle: "Personal Agents in Practice — An AI With Your Life in It",
+  },
+  {
+    slug: "lesson-7-personal-agents-in-practice",
+    number: 7,
+    title: "Personal Agents in Practice — An AI With Your Life in It",
+    subtitle:
+      "Lesson 5 explained agents in theory. This lesson is the lived version: a personal agent with its own computer, browser, memory, and — with your permission — your email, calendar, and accounts. Meta's Muse is the running example, because it is built for exactly one person's life.",
+    minutes: 30,
+    objectives: [
+      "Describe what a personal agent actually does day to day, and how it differs from a chatbot and from a work agent",
+      "Explain the four ingredients — its own computer and browser, memory, connected accounts, and background work — and why each matters",
+      "Say where approvals sit: what the agent may do alone, and what needs your yes before money moves or messages send",
+      "Name the honest limits and privacy trade-offs of giving an agent access to your life",
+    ],
+    blocks: [
+      { type: "part", title: "From pen pal to chief of staff", minutes: 5 },
+      {
+        type: "p",
+        text: "A chatbot knows the world. A personal agent knows **you** — or at least, it is built to learn. It remembers your projects, your people, your preferences, and what you decided last month, and it keeps that memory between conversations instead of starting from zero each time. That single difference changes the kind of request that makes sense. You stop asking “what's a good flight to Chicago?” and start saying “watch for a roundtrip under $100 from my airport, check it against my calendar, and tell me when one appears.” The first is a question. The second is a job.",
+      },
+      {
+        type: "term",
+        term: "Personal agent",
+        definition:
+          "An agent that works for one person across their whole life — with persistent memory of them, access they grant to their accounts, and the ability to keep working in the background between conversations. Muse, Meta's personal agent, is the current example.",
+      },
+      {
+        type: "p",
+        text: "Notice what it is not. It is not a work agent resolving support tickets for a company (Lesson 5's beachhead), and it is not the free chatbot inside a social app. A personal agent's territory is the unglamorous machinery of a life: email, calendar, shopping, research, reminders, documents, websites, and the hundred small follow-ups that otherwise live in your head.",
+      },
+      { type: "part", title: "The four ingredients", minutes: 7 },
+      {
+        type: "p",
+        text: "**Its own computer and browser.** The agent doesn't borrow yours. It has a machine of its own where it can open websites, fill in forms, download files, write and run code, and build things — a spreadsheet, a document, a whole website — then hand you the result. When a site needs you to sign in or approve something, it asks; the rest of the clicking is its problem, not yours.",
+      },
+      {
+        type: "p",
+        text: "**Memory.** Two kinds. Working memory is the conversation you're in. Long-term memory is the durable record: your home airport, your wife's name, the project you're building, the topics you've closed and don't want reopened. Good memory is what lets a one-line message — “check the usual flights” — carry a paragraph of shared context. It is also, as Part 5 covers, the part that deserves your closest attention.",
+      },
+      {
+        type: "term",
+        term: "Connected accounts",
+        definition:
+          "Services you deliberately link to your agent — email, calendar, music, finances, shopping — so it can read and act in them on your behalf. Each connection is a permission you grant, and the sum of them is what makes the agent useful and what makes its security matter.",
+      },
+      {
+        type: "p",
+        text: "**Connected accounts.** With your permission, the agent reads your email, sees your calendar, checks your accounts, and acts inside them: drafting replies, scheduling around your real availability, tracking a package, comparing prices in stores you actually use. **Background work** is the fourth ingredient: watches and reminders that run while you're not there. A daily traffic check, a price watch, a weekly scan for news that affects a case you're following — the agent works the night shift, and reports only when there's something to report.",
+      },
+      { type: "part", title: "A day with one: what the work looks like", minutes: 7 },
+      {
+        type: "p",
+        text: "Morning: a commute check and the day's news, already filtered to what you follow. A flight watch fires — a fare under your threshold, on dates your calendar says are free — and arrives with the catch named first: personal item only, awkward return time. You say book it or skip it; nothing is bought on silence. Midday, you send a photo of a part you need; the agent identifies it, compares prices across stores, and brings back the cheapest option that actually fits, with the buying strategy before the coupon codes. Evening, you ask for a change to your website; the agent edits the code, deploys it, checks the live page, and reports what changed. None of these is a conversation. Each is an errand with a beginning, a middle you didn't have to watch, and a result you can check.",
+      },
+      {
+        type: "map",
+        node: "meta",
+        text: "Muse is Meta's entry in this category, and it shows why the big platforms want it: whoever holds your memory, your accounts, and your daily errands holds the most valuable shelf in consumer AI — more valuable than any single app, because the agent chooses which apps to use. On the map, that fight sits between the Models layer, where Meta's Llama work lives, and the Consumer layer, where Muse meets its users.",
+      },
+      {
+        type: "p",
+        text: "Building deserves its own sentence, because it surprises people. A personal agent with a computer can make durable things: a website for a side project, a tracker for a goal, a document, a small app. The skill it replaces is not programming exactly — it is the whole chain of setting up, deploying, checking, and maintaining, which is where most personal projects used to die.",
+      },
+      { type: "part", title: "Approvals: where your yes lives", minutes: 6 },
+      {
+        type: "p",
+        text: "The design question that decides whether a personal agent is a convenience or a liability is simple: **what may it do without asking?** The sound answer, and the one Muse is built around, splits the world in two. Reading, researching, drafting, comparing, watching, and preparing are free — the agent does them on its own and shows its work. Spending money, sending messages in your name, booking, cancelling, and anything irreversible wait for your explicit approval of the exact item and price. Silence is not consent, and a reversal — “no, don't do it” — stops the errand cold.",
+      },
+      {
+        type: "p",
+        text: "This is Lesson 5's human-in-the-loop, applied to a life instead of a workflow. It works because the checkpoint sits at the moment of consequence, not at every step: you are spared the forty small decisions inside an errand and kept for the one that costs money or commits your name. An agent that asks about everything is a chatbot with extra steps. An agent that asks about nothing is a stranger with your password. The craft is in the line between.",
+      },
+      { type: "part", title: "Limits, privacy, and the honest trade", minutes: 5 },
+      {
+        type: "p",
+        text: "Now the other side, plainly. A personal agent is only as good as its memory and its access, and both cut two ways. It will sometimes misread a terse message, act on stale information, or bring you a confident answer that is wrong — Lesson 6's limits do not retire because the agent knows your name. Long errands still multiply error rates. And the privacy trade is real: an agent that reads your email and remembers your life concentrates, in one company's systems, a picture of you that no single app ever had. What it remembers, how long, who can see it, and how you delete it are not fine print; they are the product's most important features, and you should read them before you connect anything.",
+      },
+      {
+        type: "list",
+        items: [
+          "Connect accounts one at a time, and notice whether the help actually improves before adding the next.",
+          "Keep approvals on for spending and sending — the convenience you lose is seconds; the protection is the whole point.",
+          "Correct its memory when it's wrong. A personal agent that learns from corrections compounds in usefulness; one that doesn't, compounds in annoyance.",
+          "Ask what it remembers about you, and delete what you don't want kept. Memory you can't inspect isn't a feature.",
+        ],
+      },
+      {
+        type: "p",
+        text: "The honest summary: a personal agent is the first AI product whose value grows the longer you use it, because memory and access compound — and the first whose risks grow the same way, for the same reason. That pairing is why this category matters more than any single model release. The next lesson goes back under the hood, to the transformer itself — the machine that makes all of this, agents included, possible.",
+      },
+      { type: "part", title: "Check yourself", minutes: 0 },
+      {
+        type: "quiz",
+        question: "What most distinguishes a personal agent from a chatbot?",
+        options: [
+          "It uses a larger model with a friendlier voice",
+          "Persistent memory of you, access you grant to your accounts, its own computer, and background work between conversations",
+          "It is free, while chatbots cost money",
+          "It only works on a phone",
+        ],
+        answer: 1,
+        explanation:
+          "The model may be similar. The product around it is not: memory, connected accounts, a computer and browser of its own, and watches that run while you're away turn answers into errands.",
+      },
+      {
+        type: "quiz",
+        question: "In a sound approval design, which of these should wait for your explicit yes?",
+        options: [
+          "Reading your email to find a receipt",
+          "Comparing prices for a part you asked about",
+          "Buying the part, or sending an email in your name",
+          "Watching for a fare drop overnight",
+        ],
+        answer: 2,
+        explanation:
+          "Reading, researching, and preparing are free. Spending, sending, booking, and anything irreversible sit behind an approval checkpoint — with the exact item and price in front of you.",
+      },
+      {
+        type: "quiz",
+        question: "Why does a personal agent's privacy trade deserve more attention than a chatbot's?",
+        options: [
+          "Personal agents are illegal in most states",
+          "It concentrates memory of your life plus access to your accounts in one company's systems",
+          "Chatbots never store anything",
+          "Agents share your data with other users by default",
+        ],
+        answer: 1,
+        explanation:
+          "Usefulness and exposure come from the same source: durable memory and connected accounts. What it remembers, who can see it, and how you delete it are core features, not fine print.",
+      },
+      {
+        type: "quiz",
+        question: "You tell your agent to watch for flights under $100, and it finds one while you're asleep. What should happen?",
+        options: [
+          "It books immediately before the fare disappears",
+          "It reports the fare with its catches and waits for your yes — silence is not consent",
+          "It books, but only if the fare is under $50",
+          "Nothing — agents cannot work while you're away",
+        ],
+        answer: 1,
+        explanation:
+          "Background watches are the point of the product; background spending is not. The agent prepares everything and keeps the consequential click for you.",
+      },
+    ],
     nextTitle: "Inside the Transformer — Attention, In Depth",
   },
 ];
@@ -1372,5 +1518,17 @@ export const GLOSSARY: { term: string; definition: string; lesson: number }[] = 
     definition:
       "Attacking your own AI system before outsiders do: probing for dangerous knowledge, bias, and jailbreaks so the failures can be fixed before release.",
     lesson: 6,
+  },
+  {
+    term: "Personal agent",
+    definition:
+      "An agent that works for one person across their whole life — persistent memory, connected accounts, its own computer, and background work between conversations. Muse is the current example.",
+    lesson: 7,
+  },
+  {
+    term: "Connected accounts",
+    definition:
+      "Services you deliberately link to your agent — email, calendar, finances, shopping — so it can read and act in them for you. Each is a permission you grant.",
+    lesson: 7,
   },
 ];

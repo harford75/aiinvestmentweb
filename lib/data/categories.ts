@@ -172,9 +172,9 @@ export const CATEGORIES: Category[] = [
   {
     id: "consumer",
     name: "Consumer AI",
-    tagline: "Chatbots, AI search, image and video generation, and on-device AI.",
+    tagline: "Chatbots, personal agents, AI search, image and video generation, and on-device AI.",
     description:
-      "The consumer layer is where hundreds of millions of people meet AI directly: assistants, AI search engines, creative tools for images and video, education apps and AI features in phones and social platforms.",
+      "The consumer layer is where hundreds of millions of people meet AI directly: assistants, personal agents like Meta's Muse that carry out tasks with memory and connected accounts, AI search engines, creative tools for images and video, education apps and AI features in phones and social platforms.",
     investmentAngle:
       "Investors watch this layer because consumer attention is the top of the funnel for the whole industry — and because distribution (phones, search, social feeds) may matter as much as model quality in deciding who captures consumer AI revenue.",
     color: "#fb7185",
