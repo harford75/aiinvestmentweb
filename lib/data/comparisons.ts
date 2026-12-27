@@ -16,40 +16,41 @@ export interface Comparison {
 export const COMPARISONS: Comparison[] = [
   {
     slug: "chatgpt-vs-claude-vs-gemini",
-    title: "ChatGPT vs Claude vs Gemini",
+    title: "ChatGPT vs Claude vs Gemini vs Muse",
     question: "Which AI assistant should you actually use?",
     intro:
-      "The three general assistants are all excellent and all cost about the same — so the choice isn't quality, it's fit. They differ in personality, in what else they plug into, and in the one thing each does best.",
-    contenders: ["chatgpt", "claude", "gemini"],
+      "Three of these are chatbots and one is something else. ChatGPT, Claude, and Gemini are excellent general assistants at about the same price, differing in personality and what they plug into. Muse, Meta's personal agent, answers too — but its real job is carrying out errands with memory, connected accounts, and its own computer. The choice isn't quality, it's fit.",
+    contenders: ["chatgpt", "claude", "gemini", "muse"],
     rows: [
       {
         label: "Full version",
-        values: ["Plus, $20/month", "Pro, $20/month", "Advanced, ~$19.99/month (Google One)"],
+        values: ["Plus, $20/month", "Pro, $20/month", "Advanced, ~$19.99/month (Google One)", "Free plan; paid plans for more use"],
       },
       {
         label: "Free tier",
-        values: ["Generous, with limits", "Real, but capped daily", "Strong"],
+        values: ["Generous, with limits", "Real, but capped daily", "Strong", "Real — everyday tasks included"],
       },
       {
         label: "Writing",
-        values: ["Very good at everything", "The best prose of the three", "Very good, improving fast"],
+        values: ["Very good at everything", "The best prose of the group", "Very good, improving fast", "Good — and it remembers your voice and projects"],
       },
       {
         label: "Lives inside",
-        values: ["Its own apps, everywhere", "Its own apps", "Gmail, Docs, Drive, Android"],
+        values: ["Its own apps, everywhere", "Its own apps", "Gmail, Docs, Drive, Android", "Your email, calendar, and accounts — with your permission"],
       },
       {
         label: "Signature trick",
-        values: ["Does a bit of everything — text, images, voice, research", "Very long documents, handled gracefully", "Deep Research plus your Google life"],
+        values: ["Does a bit of everything — text, images, voice, research", "Very long documents, handled gracefully", "Deep Research plus your Google life", "Does the errand: shops, schedules, watches, builds — asking before it spends or sends"],
       },
     ],
     picks: [
       { slug: "chatgpt", when: "you want one assistant for everything and don't live in Google's apps." },
       { slug: "claude", when: "writing quality matters most — drafts, documents, anything long." },
       { slug: "gemini", when: "your email, files, and phone are already Google's." },
+      { slug: "muse", when: "you want tasks finished, not just answered — with memory of your life and approvals before anything is spent or sent." },
     ],
     bottomLine:
-      "Only picking one, with no other context? ChatGPT is the safest default. Writers should pick Claude. Google households get the most from Gemini. Plenty of people keep a free account on a second one for its signature trick.",
+      "Only picking one chatbot, with no other context? ChatGPT is the safest default. Writers should pick Claude. Google households get the most from Gemini. And if what you actually want is an agent that remembers you and finishes jobs — research, shopping, scheduling, building — that is Muse's category, and none of the three chatbots is really in it. Plenty of people keep a free account on a second one for its signature trick.",
   },
   {
     slug: "midjourney-vs-adobe-firefly",

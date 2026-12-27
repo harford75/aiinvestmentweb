@@ -23,7 +23,7 @@ export interface AiUseCategory {
   tools: AiTool[];
 }
 
-export const USES_UPDATED = "November 2026";
+export const USES_UPDATED = "December 2026";
 
 export const AI_USES: AiUseCategory[] = [
   {
@@ -32,6 +32,14 @@ export const AI_USES: AiUseCategory[] = [
     blurb:
       "The general assistants. One conversation can draft, explain, plan, summarize, and brainstorm — start here if you're new to all of this.",
     tools: [
+      {
+        name: "Muse",
+        url: "https://muse.ai",
+        best: "Meta's personal agent — it remembers you, connects to your email and calendar, and carries tasks through instead of just answering.",
+        cost: "Free · paid plans",
+        node: "meta",
+        nodeLabel: "Meta",
+      },
       {
         name: "ChatGPT",
         url: "https://chatgpt.com",
@@ -83,11 +91,47 @@ export const AI_USES: AiUseCategory[] = [
     ],
   },
   {
+    id: "agent",
+    title: "Have an agent do it for you",
+    blurb:
+      "Lesson 5, in real life. A personal agent has its own computer, memory, and — with your permission — your accounts. You state the goal; it does the steps and asks before it spends or sends.",
+    tools: [
+      {
+        name: "Muse",
+        url: "https://muse.ai",
+        best: "Meta's personal agent — research, shopping with your approval, scheduling, reminders and watches, and building websites and apps, all with memory of your life.",
+        cost: "Free · paid plans",
+        node: "meta",
+        nodeLabel: "Meta",
+      },
+      {
+        name: "Replit",
+        url: "https://replit.com",
+        best: "An agent for one job: describe an app and it builds and hosts it.",
+        cost: "Free · paid plans",
+      },
+      {
+        name: "Cursor",
+        url: "https://cursor.com",
+        best: "An agent inside a code editor — multi-file changes from one instruction, for developers.",
+        cost: "Free · paid plans",
+      },
+    ],
+  },
+  {
     id: "research",
     title: "Research, with sources",
     blurb:
       "Answers you can check. These search the live web for you and show where their claims came from — the antidote to Lesson 6's hallucination problem.",
     tools: [
+      {
+        name: "Muse",
+        url: "https://muse.ai",
+        best: "Hand it the question and it does the digging itself — searching, comparing, and reporting back with sources, and it can keep watching and update you later.",
+        cost: "Free · paid plans",
+        node: "meta",
+        nodeLabel: "Meta",
+      },
       {
         name: "Perplexity",
         url: "https://www.perplexity.ai",
@@ -120,6 +164,14 @@ export const AI_USES: AiUseCategory[] = [
     blurb: "First drafts, rewrites, and the email you've been avoiding.",
     tools: [
       {
+        name: "Muse",
+        url: "https://muse.ai",
+        best: "Drafts in your voice because it remembers your projects and past writing — and it can send the email for you once you approve it.",
+        cost: "Free · paid plans",
+        node: "meta",
+        nodeLabel: "Meta",
+      },
+      {
         name: "Claude",
         url: "https://claude.ai",
         best: "Drafts that sound like a person — letters, essays, applications, speeches.",
@@ -148,6 +200,14 @@ export const AI_USES: AiUseCategory[] = [
     title: "Make images and designs",
     blurb: "Lesson 4's diffusion engines, ready to use — no artistic training required.",
     tools: [
+      {
+        name: "Muse",
+        url: "https://muse.ai",
+        best: "Generates and edits images inside the same conversation where it knows your project — ask for the picture, then have it build the page around it.",
+        cost: "Free · paid plans",
+        node: "meta",
+        nodeLabel: "Meta",
+      },
       {
         name: "Midjourney",
         url: "https://www.midjourney.com",
@@ -178,6 +238,14 @@ export const AI_USES: AiUseCategory[] = [
     blurb: "Type a scene and get a clip, or let AI do the tedious half of editing.",
     tools: [
       {
+        name: "Muse",
+        url: "https://muse.ai",
+        best: "Makes short video clips with sound, and can assemble them into a finished piece rather than handing you raw footage.",
+        cost: "Free · paid plans",
+        node: "meta",
+        nodeLabel: "Meta",
+      },
+      {
         name: "Runway",
         url: "https://runwayml.com",
         best: "Text-to-video plus a serious editor — the tool filmmakers reach for first.",
@@ -207,6 +275,14 @@ export const AI_USES: AiUseCategory[] = [
     blurb: "Narration without a studio, songs without a band.",
     tools: [
       {
+        name: "Muse",
+        url: "https://muse.ai",
+        best: "Sends voice notes, narrates documents, and turns recordings into transcripts and summaries you can act on.",
+        cost: "Free · paid plans",
+        node: "meta",
+        nodeLabel: "Meta",
+      },
+      {
         name: "ElevenLabs",
         url: "https://elevenlabs.io",
         best: "Clone a voice or narrate a book — the most realistic synthetic speech there is. (Lesson 4's name to know.)",
@@ -231,6 +307,14 @@ export const AI_USES: AiUseCategory[] = [
     title: "Learn anything",
     blurb: "Patient tutors that meet you where you are — including on this site's own course.",
     tools: [
+      {
+        name: "Muse",
+        url: "https://muse.ai",
+        best: "A tutor with memory — it remembers what you're studying, quizzes you over time, and builds lessons and practice material around your level.",
+        cost: "Free · paid plans",
+        node: "meta",
+        nodeLabel: "Meta",
+      },
       {
         name: "NotebookLM",
         url: "https://notebooklm.google.com",
@@ -261,6 +345,14 @@ export const AI_USES: AiUseCategory[] = [
     blurb: "Lesson 5's coding agents, at work — for professionals and for people who just have an idea.",
     tools: [
       {
+        name: "Muse",
+        url: "https://muse.ai",
+        best: "Builds and deploys whole websites and apps from a description, then keeps maintaining them — this site's kind of job, done by an agent.",
+        cost: "Free · paid plans",
+        node: "meta",
+        nodeLabel: "Meta",
+      },
+      {
         name: "Cursor",
         url: "https://cursor.com",
         best: "The AI code editor — describe what you want changed and it rewrites the code with you.",
@@ -287,6 +379,14 @@ export const AI_USES: AiUseCategory[] = [
     title: "Get through the workday",
     blurb: "The office-suite assistants and the meeting scribe.",
     tools: [
+      {
+        name: "Muse",
+        url: "https://muse.ai",
+        best: "Runs the workday itself: email triage, calendar scheduling, reminders, and follow-ups, with approval before anything is sent.",
+        cost: "Free · paid plans",
+        node: "meta",
+        nodeLabel: "Meta",
+      },
       {
         name: "Copilot for Microsoft 365",
         url: "https://www.microsoft.com/en-us/microsoft-365/copilot",
@@ -316,6 +416,14 @@ export const AI_USES: AiUseCategory[] = [
     title: "Translate and be understood",
     blurb: "Across languages — for travel, work, and family.",
     tools: [
+      {
+        name: "Muse",
+        url: "https://muse.ai",
+        best: "Translates with your context in mind — tone, audience, and the thread it belongs to — and can draft the reply in the other language.",
+        cost: "Free · paid plans",
+        node: "meta",
+        nodeLabel: "Meta",
+      },
       {
         name: "DeepL",
         url: "https://www.deepl.com",

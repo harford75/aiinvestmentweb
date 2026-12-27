@@ -722,10 +722,10 @@ COMPANIES.push(
     ticker: "META",
     category: "models",
     description:
-      "Owner of Facebook, Instagram and WhatsApp. Builds the open-weight Llama models, runs AI across its social apps, and is spending at a hyperscaler scale on data centers and chips.",
-    role: "The open-weights champion and one of the largest AI infrastructure spenders.",
+      "Owner of Facebook, Instagram and WhatsApp. Builds the open-weight Llama models, runs AI across its social apps, and is spending at a hyperscaler scale on data centers and chips. Its consumer agent bet is Muse (muse.ai), a personal AI agent with its own computer, memory, and connected accounts that carries out tasks for one person — alongside Meta AI, the free chatbot inside its social apps.",
+    role: "The open-weights champion, one of the largest AI infrastructure spenders, and — through Muse — a leading bet on the personal-agent category.",
     investmentAngle:
-      "Watched for the return on its enormous AI capex — in ads, engagement and its open-model strategy — and as one of NVIDIA's and AMD's biggest customers.",
+      "Watched for the return on its enormous AI capex — in ads, engagement, its open-model strategy, and whether Muse turns personal agents into a subscription business — and as one of NVIDIA's and AMD's biggest customers.",
     links: ["nvidia", "amd", "scale-ai", "arista", "constellation-energy"],
   },
   {
@@ -2224,7 +2224,7 @@ export const THEMES: Theme[] = [
     id: "applied-ai",
     name: "Applied AI — Software & Agents",
     description:
-      "The layer where AI turns into revenue per seat: enterprise software with copilots and agents, developer tools, and security platforms. These companies already own customer relationships, so AI shows up in their results as pricing power and expansion.",
+      "The layer where AI turns into revenue per seat: enterprise software with copilots and agents, developer tools, and security platforms — with personal agents like Muse testing the same idea per person instead of per seat. These companies already own customer relationships, so AI shows up in their results as pricing power and expansion.",
     categoryIds: ["enterprise", "devtools", "cybersecurity"],
     companyIds: ["applovin"],
   },
@@ -2240,7 +2240,7 @@ export const THEMES: Theme[] = [
     id: "consumer-distribution",
     name: "Consumer Distribution",
     description:
-      "Whoever owns the phone, the feed and the search box owns the customer. This theme groups the consumer platforms and AI-native challengers fighting for the hundreds of millions of daily AI users.",
+      "Whoever owns the phone, the feed and the search box owns the customer — and personal agents like Meta's Muse, with memory and connected accounts, are the newest claim on that shelf. This theme groups the consumer platforms and AI-native challengers fighting for the hundreds of millions of daily AI users.",
     categoryIds: ["consumer"],
     companyIds: ["meta", "apple"],
   },
