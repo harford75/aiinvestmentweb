@@ -7,7 +7,7 @@ import { COMPARISONS } from "@/lib/data/comparisons";
 export const metadata: Metadata = {
   title: "What AI Can Do For You — AI Investment Web",
   description:
-    "The practical guide: the everyday jobs AI can do today — writing, research, images, video, voice, learning, coding, and more — and the actual websites that do each one, with full profiles and head-to-head comparisons.",
+    "The practical guide: the everyday jobs AI can do today — writing, research, images, video, voice, learning, coding, and handing whole errands to a personal agent like Muse — and the actual websites that do each one, with full profiles and head-to-head comparisons.",
 };
 
 export default function WhatAiCanDoPage() {
