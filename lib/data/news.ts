@@ -22,6 +22,89 @@ export interface NewsEdition {
 
 export const NEWS_EDITIONS: NewsEdition[] = [
   {
+    date: "2026-12-28",
+    label: "Monday, December 28, 2026",
+    items: [
+      {
+        headline:
+          "AI chip stocks fell Monday as the unsigned US chip-export law neared taking effect and China vowed countermeasures, with Nvidia down over 2% and the semiconductor ETF SOXX down over 1%.",
+        web: "Chips (NVDA, AMD, MU, ASML) + Rare Earths (MP, USAR) — China revenue and retaliation risk up across the hardware stack.",
+        source: { name: "Barchart", url: "https://www.barchart.com/story/news/9453889/stocks-retreat-on-china-chip-curbs-and-cuba-airstrike" },
+        date: "Dec 28",
+      },
+      {
+        headline:
+          "OpenAI reportedly missed internal fourth-quarter targets and burned $13.5 billion in its latest quarter, the Financial Times reported Monday, sending suppliers CoreWeave, Nebius and Oracle down over 3% premarket.",
+        web: "Foundation Models (OpenAI) + Cloud & Data Centers (CRWV, NBIS, ORCL) — counterparty and compute-financing risk up.",
+        source: { name: "TradingView (Stocktwits)", url: "https://www.tradingview.com/news/stocktwits:e7d6bb0fb094b:0-crwv-nbis-orcl-openai-suppliers-plunge-premarket-as-ai-lab-reportedly-misses-internal-q4-target/" },
+        date: "Dec 28",
+      },
+      {
+        headline:
+          "US rare-earth stocks rallied premarket Monday — Critical Metals up 12.9%, USA Rare Earth 8.5% and MP Materials 4.2% — on bets China will answer the chip law by limiting rare-earth exports.",
+        web: "Rare Earths (CRML, USAR, MP) + Chips (NVDA) — non-China supply value up, magnet bottleneck risk up; no Chinese curb is announced yet.",
+        source: { name: "MarketWatch", url: "https://www.marketwatch.com/livecoverage/stock-market-today-dow-s-p-500-and-nasdaq-poised-for-weaker-start-in-last-trading-week-of-2027/card/rare-earth-stocks-surge-on-worries-of-china-trade-retaliation-aEWZh7KZvHQBo4CFn5pD" },
+        date: "Dec 28",
+      },
+      {
+        headline:
+          "Singapore charged Megaspeed Monday over allegedly conspiring to transfer 576 illegally acquired servers containing Nvidia chips worth over $161 million, the first criminal charges against the firm.",
+        web: "Chips (NVDA) + Cloud & Data Centers (DELL) — export-enforcement and third-country channel risk up.",
+        source: { name: "CNN", url: "https://www.cnn.com/2026/12/28/business/singapore-criminal-charges-megaspeed-nvidia-chips-intl-hnk?cid=external-feeds_iluminar_meta" },
+        date: "Dec 28",
+      },
+      {
+        headline:
+          "Sworn declarations from seven current and former AI researchers allege OpenAI, Anthropic and Meta weakened safety checks, supporting a four-state lawsuit seeking to halt more advanced models until independent safety checks — claims the companies broadly dispute and Reuters could not verify.",
+        web: "Foundation Models (OpenAI, ANT, META, GOOGL) — legal, pacing and audit risk up for frontier releases.",
+        source: { name: "Reuters", url: "https://www.reuters.com/legal/litigation/former-openai-anthropic-researchers-detail-effort-lower-safety-standards-court-2026-12-28/" },
+        date: "Dec 28",
+      },
+      {
+        headline:
+          "Larsen & Toubro unveiled LTN Compute Monday, with Nvidia as a founding investor, planning a gigawatt-scale AI factory in India on Nvidia's DSX platform, with no total cost or completion date disclosed.",
+        web: "Cloud & Data Centers (Larsen & Toubro, NVDA) + Power + Copper — sovereign AI demand up, delivery and financing risk up until power and funding are named.",
+        source: { name: "Larsen & Toubro", url: "https://www.larsentoubro.com/pressreleases/2026/2026-12-28-lts-vyomaai-unveils-ltn-compute-ltn-with-nvidia" },
+        date: "Dec 28",
+      },
+      {
+        headline:
+          "Super Micro shares fell about 6% premarket Monday after it sought approval to raise authorized shares 75%, from 1 billion to 1.75 billion, in a February 4 shareholder vote that would not itself issue shares.",
+        web: "AI Servers (SMCI, DELL, HPE) + Chips (NVDA) — dilution and capital-raising risk up; server growth still needs equity headroom.",
+        source: { name: "GuruFocus", url: "https://www.gurufocus.com/news/9273123/super-micro-seeks-approval-for-750-million-more-shares-as-its-headroom-runs-low" },
+        date: "Dec 28",
+      },
+      {
+        headline:
+          "China's top legislature began a first reading Monday of an 81-article draft Artificial Intelligence Law covering development, governance and legal liability, with the full text not yet published and no vote taken.",
+        web: "Foundation Models (BABA, Tencent, OpenAI, ANT) — China compliance and market-access risk up; definitions and penalties are still unknown.",
+        source: { name: "TSN Media (Xinhua)", url: "https://tsnmedia.org/china-draft-ai-law-npc-first-reading/" },
+        date: "Dec 28",
+      },
+      {
+        headline:
+          "Mistral notified customers December 24 that an unidentified third party accessed a limited number of Vibe sandboxes created November 3-4, potentially exposing GitHub code, uploaded files, session history and stored secrets.",
+        web: "Agents (Mistral, MSFT) + Cybersecurity (PANW, CRWD) — agent-sandbox security and credential-rotation demand up.",
+        source: { name: "MahApps", url: "https://mahapps.com/security-privacy/mistral-ai-notifies-customers-of-unauthorized-vibe-sandbox-access/" },
+        date: "Dec 28",
+      },
+      {
+        headline:
+          "Google said Sunday it is rolling out safeguards on Gemini Carbon and Neon to block help breaking widely used cryptography, while still allowing defensive and post-quantum migration work.",
+        web: "Foundation Models (GOOGL, ANT, OpenAI) + Cybersecurity — post-quantum migration demand up, dual-use restriction cost up.",
+        source: { name: "The Hacker News", url: "https://thehackernews.com/2026/12/google-bans-use-of-gemini-to-crack.html" },
+        date: "Dec 28",
+      },
+      {
+        headline:
+          "Samsung said Monday its next TVs will use agentic AI to anticipate viewers' needs and act across devices and services, with products to be shown around CES 2027 in January.",
+        web: "Agents / Edge AI (Samsung 005930.KS, GOOGL) — on-device inference demand up, privacy and execution risk up until models, prices and launch dates are named.",
+        source: { name: "Samsung Newsroom", url: "https://news.samsung.com/global/reimagining-television-in-the-age-of-agentic-ai" },
+        date: "Dec 28",
+      },
+    ],
+  },
+  {
     date: "2026-12-27",
     label: "Sunday, December 27, 2026",
     items: [
