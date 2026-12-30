@@ -22,6 +22,89 @@ export interface NewsEdition {
 
 export const NEWS_EDITIONS: NewsEdition[] = [
   {
+    date: "2026-12-30",
+    label: "Wednesday, December 30, 2026",
+    items: [
+      {
+        headline:
+          "Oracle has arranged to borrow up to $15.7 billion from Broadcom to buy OpenAI's custom Jalapeño chips and lease them back to OpenAI, The Information reported, matching $15.7 billion facilities both companies disclosed without naming each other.",
+        web: "Chips (AVGO, NVDA) + Cloud & Data Centers (ORCL) + Foundation Models (OpenAI) — custom-silicon demand up, vendor-financing and counterparty risk up.",
+        source: { name: "The Hindu BusinessLine (Reuters)", url: "https://www.thehindubusinessline.com/info-tech/oracle-borrowing-up-to-16-billion-to-buy-openais-jalapeno-chips/article71871244.ece" },
+        date: "Dec 30",
+      },
+      {
+        headline:
+          "Google expects its 2027 TPU production at contract makers such as TSMC to roughly match Nvidia's AI-chip volume, Reuters reported, and Meta has reportedly agreed to lease most of Crux AI's 2027 TPU capacity.",
+        web: "Chips (GOOGL, NVDA, AMD, TSM) + Cloud & Data Centers (META, BX) — Nvidia share/pricing risk up, foundry and HBM bottleneck tighter.",
+        source: { name: "TechTimes (Reuters)", url: "https://www.techtimes.com/articles/333174/20261230/google-expects-2027-tpu-output-match-nvidia-rubin-chip-lists-nearly-triple-training-peak.htm" },
+        date: "Dec 30",
+      },
+      {
+        headline:
+          "US stocks fell Wednesday — Dow down 0.94%, S&P 500 down 0.96%, Nasdaq down 1.11% — as AI-trade uncertainty resurfaced and Fed minutes showed a solid majority of officials saw further 2027 rate hikes as likely.",
+        web: "Cloud & Data Centers (ORCL, CRWV) + Chips (NVDA, MU) + Foundation Models — debt-funded buildout financing cost and valuation risk up.",
+        source: { name: "Reuters (via LSE)", url: "https://www.lse.co.uk/news/us-stocks-wall-street-slumps-as-ai-uncertainty-flares-8kl6n3rby7haiq6.html" },
+        date: "Dec 30",
+      },
+      {
+        headline:
+          "SpaceX now has more than 1.2 million Nvidia Blackwell chips operational, including about 1 million GB300s, Elon Musk said Wednesday.",
+        web: "Chips (NVDA) + Cloud & Data Centers (SPCX) + Power + Copper — accelerator demand and power/cooling bottleneck up.",
+        source: { name: "Morningstar (Dow Jones)", url: "https://www.morningstar.com/news/dow-jones/202612303533/spacex-has-more-than-12-million-nvidia-blackwell-chips-operational-musk-says" },
+        date: "Dec 30",
+      },
+      {
+        headline:
+          "SpaceX engineers covertly used Anthropic's models to train Grok for over a year before access was cut off last month after Anthropic complained, the New York Times reported Wednesday; SpaceX shares fell over 3%.",
+        web: "Foundation Models (ANT, SPCX, TSLA) — distillation, IP-enforcement and compute-supplier relationship risk up.",
+        source: { name: "Reuters", url: "https://www.reuters.com/business/media-telecom/spacex-covertly-used-anthropic-ai-train-grok-new-york-times-reports-2026-12-30/" },
+        date: "Dec 30",
+      },
+      {
+        headline:
+          "Google confirmed Tuesday that an attacker used a vulnerability involving an employee credential on December 24-25 to copy code from Gemini 4 Hydrogen and Gemini 4 Carbon, with no sign of customer, user or training-data access.",
+        web: "Foundation Models (GOOGL, ANT, OpenAI) + Cybersecurity (CRWD, PANW) — model-IP theft and insider-credential risk up.",
+        source: { name: "The Hindu BusinessLine", url: "https://www.thehindubusinessline.com/info-tech/google-gemini-ai-models-hit-by-cyberattack-code-copies-stolen/article71870171.ece" },
+        date: "Dec 30",
+      },
+      {
+        headline:
+          "Cybersecurity stocks climbed again Wednesday — Rubrik up about 10%, Okta 6.6%, CrowdStrike 5.4% and Palo Alto Networks 4.7% in late-morning trading — after the Gemini code theft and other holiday attacks.",
+        web: "Cybersecurity (RBRK, OKTA, CRWD, PANW, FTNT) — AI-system defense demand up.",
+        source: { name: "Morningstar (Dow Jones)", url: "https://www.morningstar.com/news/dow-jones/202612302952/cybersecurity-stocks-climb-amid-high-profile-cyberattacks" },
+        date: "Dec 30",
+      },
+      {
+        headline:
+          "China processes at least half the supply of 15 of 19 minerals SemiAnalysis picked as most important for chips and data centers, including 99% of gallium and 94% of germanium.",
+        web: "Rare Earths (MP, USAR) + Copper + Chips (NVDA, AVGO) — refining bottleneck and export-control retaliation risk up.",
+        source: { name: "AI Source Now (SemiAnalysis)", url: "https://aisourcenow.com/feed/en/s/20261231-semianalysis-china-chip-minerals-processing" },
+        date: "Dec 30",
+      },
+      {
+        headline:
+          "The CEOs of Anthropic, Google, Meta, OpenAI and SpaceX will testify on AI safety before the House Energy and Commerce Committee on February 9, incoming chair Frank Pallone announced Tuesday.",
+        web: "Foundation Models (ANT, GOOGL, META, OpenAI, SPCX) — US regulation, audit and compliance risk up.",
+        source: { name: "House Energy and Commerce Democrats", url: "https://democrats-energycommerce.house.gov/media/press-releases/pallone-announces-february-9-hearing-ai-ceos" },
+        date: "Dec 29",
+      },
+      {
+        headline:
+          "Anthropic said its hidden Claude Desktop fraud-prevention device check ran December 15-27 on under 10% of personal accounts, is now off, its code is being removed and collected data is being deleted.",
+        web: "Foundation Models (ANT) + Agents — trust, privacy and enterprise-adoption risk up.",
+        source: { name: "Hackerlogs", url: "https://hackerlogs.com/blog/anthropic-claude-desktop-umber-finch/" },
+        date: "Dec 29",
+      },
+      {
+        headline:
+          "Ant Group-founded Robbyant raised 6 billion yuan (about $840 million) in a Series A from more than 20 investors to develop embodied-AI foundation models for robots and accelerate commercial deployment.",
+        web: "Robotics / Agents (Ant Group, China Telecom) + Chips + Rare Earths — robot-brain demand up, China embodied-AI competition up.",
+        source: { name: "The Hindu BusinessLine (Reuters)", url: "https://www.thehindubusinessline.com/info-tech/ant-group-founded-ai-firm-robbyantraises-840-million-in-funding-round/article71867858.ece" },
+        date: "Dec 29",
+      },
+    ],
+  },
+  {
     date: "2026-12-28",
     label: "Monday, December 28, 2026",
     items: [
