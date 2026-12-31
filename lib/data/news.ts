@@ -22,6 +22,89 @@ export interface NewsEdition {
 
 export const NEWS_EDITIONS: NewsEdition[] = [
   {
+    date: "2026-12-31",
+    label: "Thursday, December 31, 2026",
+    items: [
+      {
+        headline:
+          "The Export Controls Modernization Act becomes law January 1, barring licenses for advanced AI chips such as Nvidia Blackwell to China and raising maximum penalties to $1.2 million per violation, with Chinese critical-mineral retaliation the key spillover risk.",
+        web: "Chips (NVDA, AMD, MU, ASML) + Rare Earths (MP, USAR) + Copper — China revenue risk locked in, mineral-supply retaliation risk up.",
+        source: { name: "American News Group", url: "http://americannewsgroup.com/2026/12/31/ai-chip-export-ban-shifts-attention-china-mineral-risk/" },
+        date: "Dec 31",
+      },
+      {
+        headline:
+          "Nvidia closed the last trading day of 2026 down 1.33% at $134.85 as the S&P 500 fell 0.90% and the Nasdaq 0.96%, with AMD down 1.41% and Intel 1.86% amid export-compliance scrutiny and Fed rate-hike signals.",
+        web: "Chips (NVDA, AMD, INTC) + Cloud & Data Centers — valuation and financing-cost risk up across the AI trade.",
+        source: { name: "The Motley Fool", url: "https://www.fool.com/coverage/stock-market-today/2026/12/31/stock-market-today-dec-31-nvidia-ends-2026-down-amid-ai-chip-probe-fallout/" },
+        date: "Dec 31",
+      },
+      {
+        headline:
+          "Xcel Energy signed a 20-year electric service agreement with an unnamed hyperscaler for an AI data center backed by about 4,400 MW of new generation and roughly $8 billion of incremental capital, a day after NRG disclosed about 1 GW for a Texas hyperscaler in a planned $3.2 billion project.",
+        web: "Power (XEL, NRG, VST, CEG) + Cloud & Data Centers + Copper — contracted power demand up, grid and regulatory-approval bottleneck tighter.",
+        source: { name: "Reuters (via WTBX)", url: "https://wtbx.com/2026/12/31/xcel-energy-signs-ai-data-center-power-deal-with-hyperscaler-to-invest-8-billion/" },
+        date: "Dec 31",
+      },
+      {
+        headline:
+          "SK hynix committed about €6.53 billion (roughly $6.94 billion) to ASML deep-ultraviolet lithography scanners for delivery through the end of 2028, on top of its roughly $8 billion March EUV order.",
+        web: "Chips / Memory (SKHY, ASML, MU) + HBM — AI-memory capacity demand up, lithography bottleneck tighter.",
+        source: { name: "Barchart", url: "https://www.barchart.com/story/news/9497970/sk-hynix-just-agreed-to-buy-7-billion-of-asml-equipment-to-boost-ai-chip-output-why-i-see-this-as-a-major-sign-of-confidence" },
+        date: "Dec 31",
+      },
+      {
+        headline:
+          "Anthropic confirmed it foiled intrusion attempts around the time of Google's Gemini code theft, with CEO Dario Amodei saying security becomes its top priority in 2027 even if it slows model development.",
+        web: "Foundation Models (ANT, GOOGL) + Cybersecurity (CRWD, PANW, FTNT) — model-IP defense demand up, lab security-cost risk up.",
+        source: { name: "BleepingComputer", url: "https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/" },
+        date: "Dec 31",
+      },
+      {
+        headline:
+          "OpenAI hardware chief Richard Ho told Semafor he would not rule out building OpenAI's own chip fab, while its reported Ohio data center is planned to open in 2028 with Jalapeño accelerators scaling toward about 8 GW.",
+        web: "Foundation Models (OpenAI) + Chips (AVGO, NVDA, TSM) + Power — vertical-integration pressure up, foundry dependence risk in focus.",
+        source: { name: "Chip Dispatch (Semafor)", url: "https://chipdispatch.com/articles/openai-refuses-to-rule-out-its-own-wafer-fabs-as-ai-giants-eye-silicon" },
+        date: "Dec 30",
+      },
+      {
+        headline:
+          "Elon Musk named xAI's new model Grok 5 and opened a select beta, claiming it exceeds publicly released frontier models on some Tesla/SpaceX engineering benchmarks, with no API or release date yet.",
+        web: "Foundation Models (SPCX, TSLA, ANT, OpenAI) — frontier competition up, benchmark-verification risk up.",
+        source: { name: "Daily Post of AI (Medium)", url: "https://medium.com/daily-post-of-ai/spacex-reportedly-trained-grok-on-claude-for-more-than-a-year-daily-post-of-ai-87-5bb2152490bc" },
+        date: "Dec 31",
+      },
+      {
+        headline:
+          "Alibaba released Qwen-Image-3.5, claiming consistency across more than 100 consecutive edits, plus the Qwen-Audio-4 speech family with full-duplex live voice and text-to-speech in 138 languages.",
+        web: "Foundation Models (BABA) + Agents — multimodal capability and China model competition up.",
+        source: { name: "IntelligenceJet", url: "https://intelligencejet.com/articles/ai-news/ai-news-december-31-2026-spacex-claude-grok-distillation-qwen-image-3-5-xiaomi-robotics-2/" },
+        date: "Dec 31",
+      },
+      {
+        headline:
+          "Xiaomi unveiled Xiaomi-Robotics-2, a generalist robot foundation model it says works on more than 200 open tasks in unseen scenes and ran continuously for 20 hours on a factory station.",
+        web: "Robotics / Agents (Xiaomi) + Chips + Rare Earths — embodied-AI deployment demand up, vendor-claim verification risk up.",
+        source: { name: "Xiaomi Robotics", url: "https://robotics.xiaomi.com/" },
+        date: "Dec 30",
+      },
+      {
+        headline:
+          "California's AI Transparency Act platform duties take effect January 1: large platforms must surface AI provenance data and model-hosting sites must not knowingly offer generative systems without latent disclosures.",
+        web: "Foundation Models (GOOGL, META, OpenAI, ANT) + Agents — provenance, compliance and open-model distribution risk up.",
+        source: { name: "GrowthEngineer.ai", url: "https://growthengineer.ai/news/california-ai-provenance-rules-reach-platforms-and-model-hosts-january-1" },
+        date: "Dec 31",
+      },
+      {
+        headline:
+          "AWS opened Amazon Bedrock Managed Agents for OpenAI in preview, running OpenAI's Codex agent harness on Bedrock with IAM authentication in four regions and no separate harness fee during preview.",
+        web: "Cloud & Data Centers (AMZN) + Agents (OpenAI) — enterprise agent distribution up, cloud lock-in and preview-limit risk up.",
+        source: { name: "AgentsCamp", url: "https://agentscamp.com/news/2026-12-29-aws-bedrock-managed-agents-openai-preview" },
+        date: "Dec 29",
+      },
+    ],
+  },
+  {
     date: "2026-12-30",
     label: "Wednesday, December 30, 2026",
     items: [
