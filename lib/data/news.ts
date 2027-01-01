@@ -22,6 +22,96 @@ export interface NewsEdition {
 
 export const NEWS_EDITIONS: NewsEdition[] = [
   {
+    date: "2027-01-01",
+    label: "Friday, January 1, 2027",
+    items: [
+      {
+        headline:
+          "A 15% US tariff on refined copper imports took effect January 1 and rises to 30% on January 1, 2028, under a Section 232 proclamation signed December 30.",
+        web: "Copper + Power + Cloud & Data Centers — US buildout input-cost risk up, domestic refining incentive up.",
+        source: { name: "The White House", url: "https://www.whitehouse.gov/presidential-actions/2026/12/further-strengthening-actions-taken-to-adjust-imports-of-copper-into-the-united-states/" },
+        date: "Dec 30",
+      },
+      {
+        headline:
+          "South Korea's semiconductor exports hit a record $74.45 billion in December, up 258.5% year over year, taking full-year chip exports to $534.2 billion on AI infrastructure demand.",
+        web: "Chips / Memory (SKHY, MU) + HBM — AI memory demand confirmed at record scale, concentration risk up.",
+        source: { name: "Seoul Economic Daily", url: "https://en.sedaily.com/economy/2027/01/01/koreas-2026-exports-hit-record-119-trillion-on-chip-boom" },
+        date: "Jan 1",
+      },
+      {
+        headline:
+          "Ohio signed HB 176 on December 31: most large new data centers must supply or offset their own power, operators bear grid and infrastructure costs, and the equipment sales-tax break falls to 50%.",
+        web: "Cloud & Data Centers + Power + Copper — siting and power-procurement bottleneck tighter, ratepayer cost-shift risk down.",
+        source: { name: "Cincinnati.com", url: "https://www.cincinnati.com/story/news/politics/2026/12/31/mike-dewine-signs-bill-that-aims-to-regulate-ohio-data-centers/93441384007/" },
+        date: "Dec 31",
+      },
+      {
+        headline:
+          "TrendForce says lead times for high-end 1.6T optical DSP chips now exceed one year, with some Broadcom and Marvell customers waiting up to two years amid indium phosphide shortages.",
+        web: "Networking / Optical (AVGO, MRVL) + Cloud & Data Centers — interconnect bottleneck tighter, cluster deployment-delay risk up.",
+        source: { name: "Electronics Weekly", url: "https://www.electronicsweekly.com/news/business/opto-shortages-driving-1-6t-transceiver-prices-higher-2027-01/" },
+        date: "Jan 1",
+      },
+      {
+        headline:
+          "Gautam Adani outlined a roadmap pairing $100 billion for 5 GW of green-powered sovereign AI data centers by 2035 (3 GW by 2030) with over ₹2.5 lakh crore for 10 GW of nuclear power.",
+        web: "Cloud & Data Centers (GOOGL) + Power / Nuclear + Copper — sovereign compute demand up, execution and financing risk up.",
+        source: { name: "The Hindu BusinessLine", url: "https://www.thehindubusinessline.com/companies/adani-bets-25-lakh-cr-on-nuclear-power-100-bn-on-ai-data-centres-in-five-sector-push/article71879652.ece" },
+        date: "Jan 1",
+      },
+      {
+        headline:
+          "New York's RAISE Act took effect January 1, requiring frontier developers to report critical safety incidents within 72 hours, with Anthropic, Google, Meta, Microsoft, OpenAI and SpaceX Super Intelligence registered as large frontier developers.",
+        web: "Foundation Models (ANT, GOOGL, META, MSFT, OpenAI, SPCX) — binding incident-reporting and compliance risk up.",
+        source: { name: "App Developer Magazine", url: "https://appdevelopermagazine.com/new-york-raise-act-takes-effect/" },
+        date: "Jan 1",
+      },
+      {
+        headline:
+          "China published the full 81-article draft of its Artificial Intelligence Law for public comment through January 29, putting general-purpose critical AI under central-government supervision; it is not yet law.",
+        web: "Foundation Models (BABA) + Agents — China regulatory and state-control risk up, final-text uncertainty high.",
+        source: { name: "Digital Tech News", url: "https://digitaltechnews.com/china-draft-ai-law-public-comment.html" },
+        date: "Jan 1",
+      },
+      {
+        headline:
+          "Google doubled paid Gemini 3.8 Flash and 3.6 Flash API prices on January 1 to $1.50 per million input tokens and $7.50 per million output tokens as introductory pricing ended.",
+        web: "Foundation Models (GOOGL) + Agents — inference pricing power up, developer run-cost risk up.",
+        source: { name: "App Developer Magazine", url: "https://appdevelopermagazine.com/gemini-api-pricing-doubles-for-flash/" },
+        date: "Jan 1",
+      },
+      {
+        headline:
+          "Anthropic disclosed it unintentionally sent Claude chat, project and artifact titles to fraud vendor Sift from June 2024 to December 2026, plus limited mobile location data, and says Sift is deleting the data.",
+        web: "Foundation Models (ANT) + Cybersecurity (CRWD, PANW) — enterprise trust and vendor-audit risk up.",
+        source: { name: "Engadget", url: "https://www.engadget.com/2361715/anthropic-claude-user-data-unintentionally-sent-to-a-fraud-detection-vendor/" },
+        date: "Jan 1",
+      },
+      {
+        headline:
+          "OpenAI confirmed a June bug made its Codex desktop app upload local code diffs even with analytics off; it disabled the feature server-side and began deleting stored payloads.",
+        web: "Agents (OpenAI, MSFT) + Cybersecurity — coding-agent trust and enterprise adoption risk up.",
+        source: { name: "AgentsCamp", url: "https://agentscamp.com/news/2027-01-01-openai-codex-desktop-git-diff-analytics-bypass" },
+        date: "Jan 1",
+      },
+      {
+        headline:
+          "A Sydney AI cluster with 8,208 Nvidia HGX B300 GPUs began commercial operations January 1 under ESDS's roughly $1.26 billion, 60-month commitment to Sharon AI.",
+        web: "Chips (NVDA) + Cloud & Data Centers (SHAZ) — contracted GPU-cloud demand up, utilization risk unproven.",
+        source: { name: "Kotak Neo", url: "https://www.kotakneo.com/news/stocks/esds-software-begins-sydney-ai-cluster-operations-with-8208-nvidia-gpus/" },
+        date: "Jan 1",
+      },
+      {
+        headline:
+          "Microsoft raised its 25,000-credit Copilot Credit Capacity Pack 25% to $250 a month on January 1 for new purchases and renewals, ending the prepay discount versus pay-as-you-go.",
+        web: "Agents (MSFT) + Cloud & Data Centers — enterprise agent run-cost up, pricing power up.",
+        source: { name: "Models at Work", url: "https://modelsatwork.news/article/microsoft-copilot-credit-pack-price-up-25-percent-january-2027-prepaying-no-longer-saves" },
+        date: "Jan 1",
+      },
+    ],
+  },
+  {
     date: "2026-12-31",
     label: "Thursday, December 31, 2026",
     items: [
